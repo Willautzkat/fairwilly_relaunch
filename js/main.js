@@ -345,7 +345,9 @@
 
   /* Das Wort in der Überschrift tippt sich alle paar Sekunden neu.
      Screenreader lesen immer „fair“, bei angehaltener Bewegung steht das Wort still. */
-  var WORDS = ['fair', 'individuell', 'schnell', 'sicher', 'persönlich', 'DSGVO-konform'];
+  /* Jedes Wort muss im Satz „Websites, … gebaut.“ aufgehen. Deshalb kein „schnell“:
+     Das liest sich als schnell hingebaut, nicht als schnell geladen. */
+  var WORDS = ['fair', 'individuell', 'sorgfältig', 'sicher', 'DSGVO-konform'];
   var rot = $('rot'), rotBox = rot && rot.parentNode, rotI = 0, rotMode = 0, rotTimer = 0, heroVis = true;
   function rotNext(ms) { win.clearTimeout(rotTimer); rotTimer = win.setTimeout(rotStep, ms); }
   function rotStep() {
