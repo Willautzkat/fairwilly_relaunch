@@ -76,7 +76,7 @@
   /* Maße */
   --pad:clamp(1.25rem,5vw,4.5rem);
   --max:76rem;
-  --head-h:4rem;
+  --head-h:4.5rem;
   --tab-h:2rem;
   --sec:clamp(5.5rem,11vw,10rem);
   --gap:clamp(1.5rem,3vw,2.75rem);
@@ -189,7 +189,7 @@ button,input{font:inherit;color:inherit}
 .head__bar{position:relative;display:flex;align-items:center;gap:1.5rem;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--head-h);margin-inline:auto;padding-inline:var(--pad)}
 /* Logo: die Originaldatei von fairwilly.de, unverändert. Grün, Grau und Weiß tragen auf hellem und dunklem Grund. */
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
-.logo img{display:block;height:2.625rem;width:auto}
+.logo img{display:block;height:2.125rem;width:auto}
 .nav{display:flex;gap:.125rem;margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .75rem;white-space:nowrap;border-radius:var(--r-pill);font-size:var(--fs-small);text-decoration:none;color:var(--c-ink);transition:color .35s,background-color var(--t-fast),box-shadow var(--t-fast)}
 .nav a:hover{background:var(--c-soft)}
@@ -487,7 +487,8 @@ button,input{font:inherit;color:inherit}
 }
 /* Niedrige Desktop-Fenster: Hero und Szene rücken zusammen */
 @media (min-width:64rem) and (max-height:43rem){
-  .hero__in{gap:min(1.25rem,2.4svh);padding-block:1.5svh}
+  .hero__in{gap:min(1rem,2svh);padding-block:1svh}
+  .hero__sub{font-size:min(1.0625rem,2.7svh)}
   .scan__txt{gap:min(.75rem,1.4svh)}
   .scan__lead{line-height:1.5}
   .checks li{min-height:min(2.25rem,4.8svh)}
@@ -496,7 +497,6 @@ button,input{font:inherit;color:inherit}
 @media (min-width:64rem) and (max-width:74.99rem){
   .head__bar{gap:.75rem}
   .nav a{padding:0 .4375rem;font-size:.8125rem}
-  .logo img{height:2.25rem}
 }
 
 /* Tablet und kleiner */
@@ -532,8 +532,8 @@ button,input{font:inherit;color:inherit}
 
 /* Handy */
 @media (max-width:47.99rem){
-  :root{--head-h:3.75rem;--tab-h:1.875rem}
-  .logo img{height:2.25rem}
+  :root{--head-h:4rem;--tab-h:1.875rem}
+  .logo img{height:1.875rem}
   .head__cta{display:none}
   .burger{margin-left:auto}
   .hero__in{padding-top:20svh;gap:min(1.25rem,2.4svh)}
