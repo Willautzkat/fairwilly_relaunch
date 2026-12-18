@@ -255,7 +255,43 @@
   var LET = ['G', 'G', 'F', 'E', 'D', 'C', 'B', 'A'];
   var M = { top: 0, h: 0, mid: 0, vh: 0, pin: false, pw: 0, heroH: 0 }, curN = -1, curQ = -1;
 
-  var headEl = $('head'), darkEls = all('.scan, .contact'), darkR = [], headMid = 42, isDark = false;
+  var headEl = $('head'), darkEls = all('.scan, .contact'), darkR = [], headMid = 42, headH = 84, isDark = false;
+
+  /* Abschnitts-Reiter: der Reiter des Abschnitts, in dem man gerade ist, bleibt oben im
+     Menuebalken stehen. Er liegt im Kopf selbst, damit Menue und Reiter eine Flaeche
+     mit einer Kante sind. Die Reiter im Text werden dafuer ausgeblendet (nur mit JS). */
+  var tabEls = [], tabSecs = [], tabTops = [], curTab = -2;
+  (function () {
+    var rows = all('.tabrow'), strip, innen;
+    if (!headEl || !rows.length) return;
+    strip = doc.createElement('div');
+    strip.className = 'strip';
+    strip.setAttribute('aria-hidden', 'true');
+    innen = doc.createElement('div');
+    innen.className = 'strip__in';
+    strip.appendChild(innen);
+    headEl.appendChild(strip);
+    rows.forEach(function (row) {
+      var vor = row.querySelector('.tab'), sec = row.closest ? row.closest('section') : null, t, cs;
+      if (!vor) return;
+      sec = sec || row.parentNode;
+      t = vor.cloneNode(true);
+      cs = win.getComputedStyle(sec);
+      t.style.setProperty('--tab-bg', cs.getPropertyValue('--tab-bg').trim());
+      t.style.setProperty('--tab-fg', cs.getPropertyValue('--tab-fg').trim());
+      innen.appendChild(t);
+      tabEls.push(t); tabSecs.push(sec);
+    });
+  }());
+
+  function tabApply(y) {
+    var i, cur = -1, grenze = y + headH + 1;
+    if (!tabEls.length) return;
+    for (i = 0; i < tabTops.length; i++) if (tabTops[i] <= grenze) cur = i;
+    if (cur === curTab) return;
+    curTab = cur;
+    for (i = 0; i < tabEls.length; i++) tabEls[i].classList.toggle('is-on', i === cur);
+  }
 
   function measure() {
     var y = win.pageYOffset, r, p;
@@ -264,7 +300,8 @@
     if (panel) { p = panel.getBoundingClientRect(); M.pw = p.width; if (!M.pin) M.mid = p.top + y + p.height / 2; }
     if (heroEl) M.heroH = heroEl.offsetHeight;
     darkR = darkEls.map(function (s) { var b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; });
-    if (headEl) headMid = headEl.offsetHeight / 2;
+    if (headEl) { headH = headEl.offsetHeight; headMid = headH / 2; }
+    tabTops = tabSecs.map(function (s) { return s.getBoundingClientRect().top + y; });
   }
 
   function scanApply(y) {
@@ -307,9 +344,10 @@
     }
     scanApply(y);
     navApply(y);
+    tabApply(y);
   }
   win.addEventListener('scroll', function () { if (!ticking) { ticking = true; win.requestAnimationFrame(update); } }, { passive: true });
-  function relayout() { measure(); curQ = -1; update(); }
+  function relayout() { measure(); curQ = -1; curTab = -2; update(); }
   win.addEventListener('resize', relayout);
   win.addEventListener('load', relayout);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(relayout);

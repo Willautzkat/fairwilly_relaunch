@@ -76,7 +76,9 @@
   /* Maße */
   --pad:clamp(1.25rem,5vw,4.5rem);
   --max:76rem;
-  --head-h:4.5rem;
+  --bar-h:4.5rem;
+  --strip-h:0rem;
+  --head-h:calc(var(--bar-h) + var(--strip-h));
   --tab-h:2rem;
   --sec:clamp(5.5rem,11vw,10rem);
   --gap:clamp(1.5rem,3vw,2.75rem);
@@ -176,6 +178,14 @@ button,input{font:inherit;color:inherit}
 .tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--r-tab) - .5px),var(--tab-bg) var(--r-tab))}
 .tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--r-tab) - .5px),var(--tab-bg) var(--r-tab))}
 .tab i{width:.375rem;height:.375rem;border-radius:50%;background:var(--g-fill)}
+/* Reiterzeile im Menuebalken: zeigt den Reiter des Abschnitts, in dem man gerade ist.
+   Sie liegt im Kopf selbst, damit Menue und Reiter eine Flaeche mit einer Kante sind. */
+.js{--strip-h:var(--tab-h)}
+.js .tabrow{display:none}
+.strip{pointer-events:none}
+.strip__in{position:relative;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--tab-h);margin-inline:auto;padding-inline:var(--pad);overflow:hidden}
+.js .strip .tab{position:absolute;bottom:0;left:var(--pad);max-width:calc(100% - 2 * var(--pad));opacity:0;transform:translateY(105%);transition:opacity .25s var(--ease),transform .4s var(--ease)}
+.js .strip .tab.is-on{opacity:1;transform:none}
 .js .tab{transform:translateY(105%)}
 .js .tabrow.is-in .tab{transform:none;transition:transform .9s var(--ease)}
 
@@ -186,7 +196,7 @@ button,input{font:inherit;color:inherit}
   .head{background:var(--c-head);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
   .head.is-dark{background:var(--c-head-dark)}
 }
-.head__bar{position:relative;display:flex;align-items:center;gap:1.5rem;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--head-h);margin-inline:auto;padding-inline:var(--pad)}
+.head__bar{position:relative;display:flex;align-items:center;gap:1.5rem;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--bar-h);margin-inline:auto;padding-inline:var(--pad)}
 /* Logo: die Originaldatei von fairwilly.de, unverändert. Grün, Grau und Weiß tragen auf hellem und dunklem Grund. */
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
 .logo img{display:block;height:2.125rem;width:auto}
@@ -220,7 +230,7 @@ button,input{font:inherit;color:inherit}
 .phead .btn{margin-top:.5rem}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:var(--head-h);overflow:hidden;background:var(--c-bg)}
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;padding-top:var(--bar-h);overflow:hidden;background:var(--c-bg)}
 .hero__wave{position:absolute;inset:0;width:100%;height:100%}
 .hero__veil{position:absolute;inset:0;background:linear-gradient(90deg,var(--c-bg) 0,var(--c-bg) 30%,rgba(255,255,255,.7) 46%,rgba(255,255,255,0) 64%);pointer-events:none}
 .hero__in{position:relative;will-change:transform,opacity;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:min(1.75rem,3svh);padding-block:3svh}
@@ -472,6 +482,7 @@ button,input{font:inherit;color:inherit}
 
 /* Bewegung angehalten (Knopf im Hero oder im Fuß): alles steht, nichts fehlt */
 .is-still [data-rv],.is-still .tab{opacity:1;transform:none;transition:none}
+.is-still .strip .tab:not(.is-on){opacity:0;transform:translateY(105%)}
 .is-still .rot__c{display:none}
 .is-still .flow ol::after{animation:none;opacity:0}
 .is-still .scan__beam{transition:none}
@@ -544,7 +555,7 @@ button,input{font:inherit;color:inherit}
 
 /* Handy */
 @media (max-width:47.99rem){
-  :root{--head-h:4rem;--tab-h:1.875rem}
+  :root{--bar-h:4rem;--tab-h:1.875rem}
   .logo img{height:1.875rem}
   .head__cta{display:none}
   .burger{margin-left:auto}
