@@ -1,0 +1,49 @@
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/kontakt</span></div>
+  <canvas class="contact__wave" id="wave-contact" aria-hidden="true"></canvas>
+  <div class="wrap contact__in">
+    <div class="contact__main" data-rv>
+      <h2 class="h2 contact__h" id="h-kontakt">Sprechen wir über Ihre Website.</h2>
+      <p class="contact__lead">Im ersten Gespräch klären wir, was Ihre Website leisten soll und welcher Weg zu Ihrem Budget passt. Das Gespräch ist unverbindlich und findet bei uns in Gröbenzell oder online statt.</p>
+      <dl class="cdata">
+        <div><dt>Büro</dt><dd><a href="tel:+4981423056285">08142 / 3056-285</a></dd></div>
+        <div><dt>Mobil</dt><dd><a href="tel:+491711788474">0171 / 17 88 474</a></dd></div>
+        <div><dt>Messenger</dt><dd>Signal oder WhatsApp</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:post@fairwilly.de">post@fairwilly.de</a></dd></div>
+        <div><dt>Adresse</dt><dd>Industriestraße 31, 82194 Gröbenzell bei München</dd></div>
+        <div><dt>Zugangsdaten</dt><dd>Bitte nicht per E-Mail. <a href="https://send.fairwilly.de/willautzkat">Verschlüsseltes Formular öffnen</a></dd></div>
+      </dl>
+    </div>
+
+    <form class="cform glass-dark" id="callback" novalidate aria-labelledby="h-callback" data-rv>
+      <h3 id="h-callback">Rückruf gewünscht?</h3>
+      <p class="cform__hint">Wir rufen Sie zurück. Felder mit Stern sind Pflichtfelder.</p>
+      <label for="cb-name">Name <span aria-hidden="true">*</span></label>
+      <input id="cb-name" name="name" type="text" autocomplete="name" required aria-describedby="cb-msg">
+      <label for="cb-tel">Telefonnummer <span aria-hidden="true">*</span></label>
+      <input id="cb-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="cb-msg">
+      <label class="cform__ok" for="cb-ok"><input id="cb-ok" name="ok" type="checkbox" required aria-describedby="cb-msg"><span>Ich habe die <a href="https://www.fairwilly.de/de/datenschutz/">Datenschutzerklärung</a> zur Kenntnis genommen und stimme zu, dass meine Angaben für den Rückruf gespeichert werden. <span aria-hidden="true">*</span></span></label>
+      <button class="btn btn--green" type="submit">Rückruf anfordern</button>
+      <p class="cform__msg" id="cb-msg" role="status"></p>
+    </form>
+  </div>
+
+  <footer class="foot wrap">
+    <a class="logo" href="{{u:}}">
+      <img src="{{a:assets/logo-fairwilly.svg}}" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>
+    </a>
+    <nav class="foot__nav" aria-label="Seiten">
+      <a href="{{u:dienstleistung/}}">Leistungen</a>
+      <a href="{{u:dienstleistung/headless-cms/}}">Headless CMS</a>
+      <a href="{{u:dienstleistung/dsgvo-report/}}">DSGVO-Report</a>
+      <a href="{{u:projektreferenzen/}}">Referenzen</a>
+      <a href="{{u:ueber-uns/}}">Über uns</a>
+    </nav>
+    <address class="foot__line">Fairwilly, Industriestraße 31, 82194 Gröbenzell bei München, Telefon 08142 / 3056-285</address>
+    <p class="foot__links">
+      <button class="foot__motion" id="motion-foot" type="button" aria-pressed="false">Bewegung anhalten</button>
+      <a href="https://www.fairwilly.de/de/impressum/">Impressum</a>
+      <a href="https://www.fairwilly.de/de/datenschutz/">Datenschutz</a>
+    </p>
+  </footer>
+</section>

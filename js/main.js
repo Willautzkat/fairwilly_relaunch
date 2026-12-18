@@ -1,4 +1,4 @@
-/* Fairwilly: Startseite und Unterseiten, Entwurf 6
+/* Fairwilly: Startseite und Unterseiten, Entwurf 7
    Ein IIFE, keine Bibliothek. Bewegung nur über transform, opacity und Canvas.
    Effekte laufen nur, solange ihr Abschnitt im Bild ist. Messwerte werden gecacht. */
 (function () {
@@ -186,35 +186,41 @@
   }
 
   var heroEl = $('top'), heroIn = $('hero-in');
-  var waveHero = makeWave('wave-hero', {
-    seed: 11, speed: .85, lw: .9,
-    ribbons: [
-      { n: 40, sh: 1, al: .62, a: E(.52, .22, .46, .17, 2.5, .05, 1.7, .26, .7), b: E(.84, .17, .55, .21, 3.5, .05, 1.4, .22, 2.1) },
-      { n: 30, sh: .82, al: .46, a: E(.68, .18, .58, .2, .5, .05, 1.5, .3, 1.2), b: E(.92, .13, .64, .16, 1.6, .06, 1.2, .25, .2) },
-      { n: 26, sh: 1.1, al: .6, a: E(.22, .14, .5, .14, 4.4, .04, 1.9, .28, .4), b: E(.44, .19, .42, .19, 5.2, .04, 1.3, .21, 3.0) }
-    ],
-    narrow: [
-      { n: 22, sh: 1, al: .62, a: E(.105, .045, .7, .2, 2.5, .012, 1.9, .3, .7), b: E(.19, .04, .85, .23, 3.5, .012, 1.5, .25, 2.1) },
-      { n: 16, sh: .82, al: .46, a: E(.14, .035, .9, .22, .5, .012, 1.6, .3, 1.2), b: E(.21, .03, 1.0, .18, 1.6, .012, 1.3, .26, .2) },
-      { n: 14, sh: 1.1, al: .6, a: E(.06, .03, .8, .16, 4.4, .01, 2.0, .28, .4), b: E(.115, .035, .65, .2, 5.2, .01, 1.4, .22, 3.0) }
-    ]
-  }, heroEl);
+  /* Die Linien entstehen erst nach dem ersten Bild der Seite. So steht der Text sofort,
+     und das Zeichnen hält den Aufbau nicht auf. */
+  var waveHero = null, waveScan = null;
+  function startWaves() {
+    waveHero = makeWave('wave-hero', {
+      seed: 11, speed: .85, lw: .9,
+      ribbons: [
+        { n: 40, sh: 1, al: .62, a: E(.52, .22, .46, .17, 2.5, .05, 1.7, .26, .7), b: E(.84, .17, .55, .21, 3.5, .05, 1.4, .22, 2.1) },
+        { n: 30, sh: .82, al: .46, a: E(.68, .18, .58, .2, .5, .05, 1.5, .3, 1.2), b: E(.92, .13, .64, .16, 1.6, .06, 1.2, .25, .2) },
+        { n: 26, sh: 1.1, al: .6, a: E(.22, .14, .5, .14, 4.4, .04, 1.9, .28, .4), b: E(.44, .19, .42, .19, 5.2, .04, 1.3, .21, 3.0) }
+      ],
+      narrow: [
+        { n: 22, sh: 1, al: .62, a: E(.105, .045, .7, .2, 2.5, .012, 1.9, .3, .7), b: E(.19, .04, .85, .23, 3.5, .012, 1.5, .25, 2.1) },
+        { n: 16, sh: .82, al: .46, a: E(.14, .035, .9, .22, .5, .012, 1.6, .3, 1.2), b: E(.21, .03, 1.0, .18, 1.6, .012, 1.3, .26, .2) },
+        { n: 14, sh: 1.1, al: .6, a: E(.06, .03, .8, .16, 4.4, .01, 2.0, .28, .4), b: E(.115, .035, .65, .2, 5.2, .01, 1.4, .22, 3.0) }
+      ]
+    }, heroEl);
 
-  var waveScan = makeWave('wave-scan', {
-    seed: 23, speed: 1.1, lw: .9, d: 1, dark: true, grey: [196, 200, 192], dim: .15,
-    ribbons: [
-      { n: 26, sh: 1, al: .6, a: E(.36, .07, .8, .3, 1.2, .02, 1.8, .4, .3), b: E(.56, .07, .9, .26, 2.6, .02, 1.5, .36, 1.9) },
-      { n: 20, sh: 1.08, al: .42, a: E(.5, .06, 1.0, .28, 3.9, .02, 2.0, .42, 2.2), b: E(.66, .06, .85, .32, 5.0, .02, 1.6, .34, .9) }
-    ]
-  }, $('scan-panel'));
+    waveScan = makeWave('wave-scan', {
+      seed: 23, speed: 1.1, lw: .9, d: 1, dark: true, grey: [196, 200, 192], dim: .15,
+      ribbons: [
+        { n: 26, sh: 1, al: .6, a: E(.36, .07, .8, .3, 1.2, .02, 1.8, .4, .3), b: E(.56, .07, .9, .26, 2.6, .02, 1.5, .36, 1.9) },
+        { n: 20, sh: 1.08, al: .42, a: E(.5, .06, 1.0, .28, 3.9, .02, 2.0, .42, 2.2), b: E(.66, .06, .85, .32, 5.0, .02, 1.6, .34, .9) }
+      ]
+    }, $('scan-panel'));
 
-  makeWave('wave-contact', {
-    seed: 5, speed: .8, lw: .9, dark: true, fadeLeft: .66, t0: 40,
-    ribbons: [
-      { n: 28, sh: 1, al: .42, a: E(.3, .2, .5, .16, 1.1, .05, 1.6, .25, .9), b: E(.62, .2, .6, .2, 2.2, .05, 1.3, .22, 2.4) },
-      { n: 22, sh: 1.08, al: .3, a: E(.5, .18, .62, .19, 4.0, .05, 1.4, .3, 1.5), b: E(.78, .14, .7, .15, 5.1, .05, 1.1, .24, .1) }
-    ]
-  }, $('kontakt'));
+    makeWave('wave-contact', {
+      seed: 5, speed: .8, lw: .9, dark: true, fadeLeft: .66, t0: 40,
+      ribbons: [
+        { n: 28, sh: 1, al: .42, a: E(.3, .2, .5, .16, 1.1, .05, 1.6, .25, .9), b: E(.62, .2, .6, .2, 2.2, .05, 1.3, .22, 2.4) },
+        { n: 22, sh: 1.08, al: .3, a: E(.5, .18, .62, .19, 4.0, .05, 1.4, .3, 1.5), b: E(.78, .14, .7, .15, 5.1, .05, 1.1, .24, .1) }
+      ]
+    }, $('kontakt'));
+    curQ = -1; update();
+  }
 
   doc.addEventListener('visibilitychange', function () { waves.forEach(function (w) { w.last = 0; w.run(); }); });
 
@@ -249,7 +255,6 @@
   var LET = ['G', 'G', 'F', 'E', 'D', 'C', 'B', 'A'];
   var M = { top: 0, h: 0, mid: 0, vh: 0, pin: false, pw: 0, heroH: 0 }, curN = -1, curQ = -1;
 
-  var navLinks = all('#nav a'), views = all('[data-view]'), curView = null;
   var headEl = $('head'), darkEls = all('.scan, .contact'), darkR = [], headMid = 42, isDark = false;
 
   function measure() {
@@ -310,102 +315,7 @@
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(relayout);
   if (pinMQ.addEventListener) pinMQ.addEventListener('change', relayout);
   relayout();
-
-  /* ------------------------------------------------------------------------
-     Ansichten: In der Vorschau liegen Startseite und Unterseiten in einer Datei.
-     Der Anker in der Adresse (#leistungen, #headless-cms …) wählt die Ansicht.
-     Zeigt er auf ein Element in einer Ansicht, wird diese gezeigt und dorthin gescrollt.
-     Für den Livegang wird jede Ansicht eine eigene Seite, dieser Teil entfällt dann.
-     ------------------------------------------------------------------------ */
-  function jump(el, smooth) {
-    var top = el ? el.getBoundingClientRect().top + win.pageYOffset - (el.hasAttribute('data-view') ? 0 : headEl.offsetHeight) : 0;
-    top = Math.max(0, top);
-    try { win.scrollTo({ top: top, left: 0, behavior: smooth && !paused ? 'smooth' : 'instant' }); } catch (e) { win.scrollTo(0, top); }
-    return top;
-  }
-  /* Nach einem Seitenwechsel die Position kurz festhalten: Lief beim Klick noch ein weiches Scrollen
-     (zum Beispiel vom Mausrad), würde es die neue Seite sonst um seinen Rest verschieben.
-     Jede Eingabe des Besuchers beendet das Festhalten sofort. */
-  var holdId = 0;
-  function hold(top) {
-    var id = ++holdId, until = win.performance.now() + 450;
-    function free() { if (id === holdId) holdId++; }
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { win.addEventListener(t, free, { once: true, passive: true }); });
-    (function tick() {
-      if (id !== holdId || win.performance.now() > until) { if (id === holdId) holdId++; root.style.scrollBehavior = ''; return; }
-      var want = Math.min(top, root.scrollHeight - win.innerHeight);
-      if (Math.abs(win.pageYOffset - want) > 1) win.scrollTo(0, want);
-      win.requestAnimationFrame(tick);
-    })();
-  }
-  /* Blöcke, die nach einem Seitenwechsel schon im Bild stehen, blenden nicht einzeln ein:
-     Die ganze Seite blendet über, das reicht und spart Rechenzeit. */
-  function settle(v) {
-    var vh = win.innerHeight;
-    v.classList.add('is-fresh');
-    all('[data-rv], .tabrow', v).forEach(function (el) {
-      var b = el.getBoundingClientRect();
-      if (b.top < vh && b.bottom > 0) el.classList.add('is-in');
-    });
-    win.requestAnimationFrame(function () { win.requestAnimationFrame(function () { v.classList.remove('is-fresh'); }); });
-  }
-  function showView(v) {
-    if (v === curView) return false;
-    views.forEach(function (x) { x.classList.toggle('is-on', x === v); });
-    curView = v;
-    navLinks.forEach(function (a) { if (a.getAttribute('href') === '#' + v.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    relayout();
-    return true;
-  }
-  function route(first) {
-    var name = '', el, v, next;
-    try { name = decodeURIComponent(win.location.hash.slice(1)); } catch (e) { name = ''; }
-    el = name ? $(name) : null;
-    if (!el) el = views[0];
-    if (!el) return;
-    v = el.closest('[data-view]');
-    next = v || curView || views[0];
-    function go() {
-      /* Beim Seitenwechsel springt die Position sofort. Ein noch laufendes weiches Scrollen würde sie sonst verziehen. */
-      var swap = next !== curView;
-      if (swap) root.style.scrollBehavior = 'auto';
-      var changed = showView(next), top;
-      if (v === el) {
-        top = jump(null, false);
-        var h = el.querySelector('.h1');
-        if (h && first !== true) h.focus({ preventScroll: true });
-      } else top = jump(el, !changed && first !== true);
-      if (changed && first !== true) settle(next);
-      update();
-      if (swap) hold(top);
-    }
-    /* Wechsel zwischen zwei Seiten: der Browser blendet weich über, wo er das kann */
-    if (first !== true && curView && next !== curView && !paused && doc.startViewTransition) doc.startViewTransition(go);
-    else go();
-  }
-  if (views.length) {
-    /* Die Position setzt immer route(), der Browser soll beim Zurückgehen nicht dazwischenscrollen */
-    try { win.history.scrollRestoration = 'manual'; } catch (e) { /* ältere Browser */ }
-    win.addEventListener('hashchange', route);
-    doc.addEventListener('click', function (e) {
-      var a = e.target.closest('a[href^="#"]');
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (a.getAttribute('href') === win.location.hash) { e.preventDefault(); route(); }
-    });
-    route(true);
-    /* Bilder der anderen Seiten in einer ruhigen Sekunde vorab laden, damit sie beim Wechsel sofort stehen */
-    win.addEventListener('load', function () {
-      var conn = win.navigator.connection;
-      if (conn && conn.saveData) return;
-      (win.requestIdleCallback || win.setTimeout)(function () {
-        all('[data-view]:not(.is-on) img').forEach(function (im) {
-          var pre = new Image();
-          pre.src = im.getAttribute('src');
-          if (pre.decode) pre.decode().catch(function () { /* Bild lädt dann beim Wechsel */ });
-        });
-      }, win.requestIdleCallback ? { timeout: 5000 } : 2500);
-    });
-  }
+  win.requestAnimationFrame(function () { win.requestAnimationFrame(startWaves); });
 
   /* ------------------------------------------------------------------------
      Einblenden beim Scrollen, Reiter der Abschnitte

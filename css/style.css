@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fairwilly: Startseite und Unterseiten, Entwurf 6
+   Fairwilly: Startseite und Unterseiten, Entwurf 7
    Alle Design-Werte stehen als Custom Properties in :root.
    Haltung: ruhig und edel. Viel Weißraum, feine Linien statt Kästen, kleine Schrift
    mit klarer Ordnung. Grün läuft von Limette nach Smaragd und kommt sparsam vor.
@@ -128,7 +128,7 @@ button,input{font:inherit;color:inherit}
 .note--gap{margin-top:clamp(2rem,4vw,3rem)}
 .h3{font:var(--fw-d) 1.125rem/1.3 var(--ff-display);letter-spacing:-.015em;margin-bottom:1rem}
 .sub{font:var(--fw-d) 1.125rem/1.3 var(--ff-display);letter-spacing:-.015em;margin-top:clamp(4rem,8vw,7rem);margin-bottom:1.75rem}
-.link{display:inline-block;font-weight:500;font-size:var(--fs-small);color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--g-b);text-decoration-thickness:.09375rem;text-underline-offset:.4em;transition:text-decoration-color var(--t-fast)}
+.link{display:inline-block;padding-block:.125rem;font-weight:500;font-size:var(--fs-small);color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--g-b);text-decoration-thickness:.09375rem;text-underline-offset:.4em;transition:text-decoration-color var(--t-fast)}
 .link:hover{text-decoration-color:var(--c-ink)}
 
 /* Das wechselnde Wort im Hero: Mono-Schrift mit grünem Verlauf. Kommt nur dort vor. */
@@ -204,15 +204,14 @@ button,input{font:inherit;color:inherit}
 .head.is-dark .burger{background:var(--c-ink-3)}
 .head.is-dark .burger span{background:var(--c-white)}
 
-/* ---------- Ansichten: Startseite und Unterseiten liegen in der Vorschau in einer Datei ---------- */
-.js [data-view]:not(.is-on){display:none}
-/* Seitenwechsel: kurzes Überblenden der ganzen Seite. Das Menü ist vorher und nachher gleich und bleibt dadurch ruhig stehen. */
+/* ---------- Unterseiten ---------- */
+/* Seitenwechsel: kurzes Überblenden der ganzen Seite, wo der Browser das kann. Das Menü ist vorher und nachher gleich und bleibt dadurch ruhig stehen. */
+@view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
-.is-fresh [data-rv],.is-fresh .tab{transition:none!important}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 .phead{padding:calc(var(--head-h) + clamp(3.5rem,8vw,6.5rem)) 0 calc(var(--tab-h) + clamp(2.75rem,5vw,4.5rem));background:var(--c-bg)}
 .phead .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:1.125rem}
 .h1{font:var(--fw-d) clamp(2.125rem,1.5rem + 3vw,3.875rem)/1.06 var(--ff-display);letter-spacing:var(--ls-d);text-wrap:balance;max-width:17em}
-.h1:focus{outline:none}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;font-size:var(--fs-small);color:var(--c-muted)}
 .crumbs li{display:flex;align-items:center;min-height:1.75rem}
 .crumbs li+li::before{content:"/";margin:0 .625rem;color:var(--c-line-btn)}
@@ -233,6 +232,8 @@ button,input{font:inherit;color:inherit}
 .rot__c{display:inline-block;width:.055em;height:.78em;margin-left:.07em;border-radius:.02em;background:var(--g-tb);transform:translateY(.07em);animation:blink 1.1s steps(1) infinite}
 .rot.is-typing .rot__c{animation:none}
 @keyframes blink{0%,54%{opacity:1}55%,100%{opacity:0}}
+/* Die H1 der Startseite: sagt, was Fairwilly anbietet und wo. Der große Slogan darüber ist Gestaltung. */
+.hero__sub{font:500 min(clamp(1.125rem,.9rem + .9vw,1.5rem),3.6svh)/1.3 var(--ff-display);letter-spacing:-.015em;max-width:24em;text-wrap:balance}
 .hero__lead{font-size:min(var(--fs-lead),2.9svh);line-height:1.55;max-width:31em;color:var(--c-muted)}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.625rem;margin-top:min(.25rem,.6svh)}
 .hero__foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-bottom:calc(var(--tab-h) + max(.875rem,2svh))}
@@ -282,17 +283,19 @@ button,input{font:inherit;color:inherit}
 .listing{columns:2;column-gap:var(--gap);border-bottom:1px solid var(--c-line-strong)}
 .listing li{break-inside:avoid;padding:1rem 0;border-top:1px solid var(--c-line-strong);font-weight:500}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.packs li{display:flex;flex-direction:column;gap:.375rem;padding-top:1.5rem;border-top:1px solid var(--c-line-strong)}
+.packs>li{display:flex;flex-direction:column;gap:.375rem;padding-top:1.5rem;border-top:1px solid var(--c-line-strong)}
 .packs h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em;margin-bottom:.75rem}
 .packs__price{font:var(--fw-d) clamp(2.25rem,4vw,3.25rem)/1 var(--ff-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .packs__unit{font-size:var(--fs-small);color:var(--c-muted);margin-bottom:.75rem}
-.packs li>p:last-child{color:var(--c-muted);font-size:.9375rem;max-width:26em}
+.packs__list{max-width:26em;color:var(--c-muted);font-size:.9375rem;line-height:1.5}
+.packs__list li{padding:.625rem 0;border-top:1px solid var(--c-line)}
 
 /* Leistungen: sechs Felder, nur von Linien getrennt */
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap)}
 .cells li{display:flex;flex-direction:column;gap:.625rem;padding:1.5rem 0 clamp(2.25rem,4vw,3.25rem);border-top:1px solid var(--c-line-strong)}
 .cells h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
 .cells p{color:var(--c-muted);font-size:.9375rem;line-height:1.6;max-width:27em}
+.cells .link{align-self:flex-start}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);max-width:21rem;padding:.1875rem;margin:.25rem 0;border-radius:var(--r-pill);background:var(--c-soft);box-shadow:var(--sh-inset)}
 .seg__thumb{position:absolute;top:.1875rem;bottom:.1875rem;left:.1875rem;width:calc((100% - .375rem) / 3);border-radius:var(--r-pill);background:var(--c-ink);transition:transform .32s var(--ease)}
 .seg[data-on="wl"] .seg__thumb{transform:translateX(100%)}
@@ -369,6 +372,7 @@ button,input{font:inherit;color:inherit}
 .ref .ph{margin-bottom:1rem}
 .ref h3{font:var(--fw-d) 1rem/1.3 var(--ff-display);letter-spacing:-.015em}
 .ref p{font-size:var(--fs-small);color:var(--c-muted)}
+.ref .link{align-self:flex-start;margin-top:.5rem}
 .clients{margin-top:clamp(4rem,8vw,7rem);padding-top:1.5rem;border-top:1px solid var(--c-line-strong);display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:1rem var(--gap)}
 .clients h3{font:var(--fw-d) 1rem/1.4 var(--ff-display);letter-spacing:-.015em}
 .clients ul{columns:3;column-gap:var(--gap);font-size:.9375rem;line-height:1.5;color:var(--c-muted)}
@@ -566,7 +570,8 @@ button,input{font:inherit;color:inherit}
   .hero__cta .btn{min-height:2.75rem}
 }
 @media (max-width:47.99rem) and (max-height:37rem){
-  .hero__in{padding-top:3svh;gap:1.6svh}
+  .hero__in{padding-top:1.5svh;gap:1.4svh}
+  .hero__sub{font-size:1rem}
   .hero__trust li:nth-child(n+2){display:none}
 }
 @media (max-width:24rem){
@@ -575,12 +580,13 @@ button,input{font:inherit;color:inherit}
 
 /* Sehr niedrige Fenster, etwa ein Handy quer: der Hero zeigt nur das Nötigste */
 @media (max-height:30rem){
-  .hero__in{padding-top:0;gap:.625rem}
+  .hero__in{padding-top:0;gap:.375rem}
+  .hero__sub{font-size:min(1rem,4.2svh)}
   .hero__h{font-size:min(var(--fs-h1),13svh)}
   .hero__lead{font-size:min(1rem,4.4svh);max-width:40em}
   .hero__cta{flex-direction:row}
   .hero__cta .btn{min-height:2.5rem}
   .hero__trust,.motion{display:none}
-  .hero__h{font-size:min(var(--fs-h1),10.5svh)}
+  .hero__h{font-size:min(var(--fs-h1),9.4svh)}
   .hero__foot{padding-bottom:calc(var(--tab-h) + .5rem)}
 }
