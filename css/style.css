@@ -239,6 +239,13 @@ button,input{font:inherit;color:inherit}
 .hero__foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-bottom:calc(var(--tab-h) + max(.875rem,2svh))}
 .hero__trust{display:flex;flex-wrap:wrap;gap:.25rem 0;font-size:var(--fs-small);line-height:1.5;color:var(--c-muted)}
 .hero__trust li+li{margin-left:1.25rem;padding-left:1.25rem;border-left:1px solid var(--c-line-strong)}
+/* Bewertung im Hero: eigene Sterne als SVG, kein Abruf bei ProvenExpert. So lädt die Seite nichts von fremden Servern. */
+.trust__rate{display:flex;align-items:baseline;gap:.5rem}
+.trust__rate .stars{transform:translateY(.09em)}
+.trust__rate a{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-line-strong);text-underline-offset:.3em;transition:text-decoration-color var(--t-fast)}
+.trust__rate a:hover{text-decoration-color:var(--c-ink)}
+.stars{display:inline-flex;gap:.09375rem;flex:none}
+.stars svg{width:.8125rem;height:.8125rem;fill:var(--c-green-deep)}
 .motion{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border:1px solid var(--c-line-strong);border-radius:50%;background:var(--c-veil);cursor:pointer;transition:border-color var(--t-fast),box-shadow var(--t-press)}
 .motion:hover{border-color:var(--c-ink)}
 .motion svg{width:1.125rem;height:1.125rem;fill:none;stroke:var(--c-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -398,8 +405,13 @@ button,input{font:inherit;color:inherit}
 /* ---------- Kundenstimmen ---------- */
 .voices{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2.5rem,8vw,8rem);align-items:start}
 .voices__rate{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
-.voices__num{margin-top:clamp(1.5rem,3vw,2.5rem);font:var(--fw-d) clamp(4.5rem,9vw,7.5rem)/.9 var(--ff-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.voices__what{font-size:var(--fs-lead);margin-bottom:.75rem}
+.voices__num{display:flex;align-items:baseline;gap:.75rem;margin-top:clamp(1.5rem,3vw,2.5rem);font:var(--fw-d) clamp(4.5rem,9vw,7.5rem)/.9 var(--ff-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.voices__num .stars{align-self:center}
+.voices__num .stars svg{width:clamp(1rem,1.6vw,1.375rem);height:clamp(1rem,1.6vw,1.375rem)}
+.voices__what{font-size:var(--fs-lead);max-width:26em;margin-bottom:.75rem}
+.voices__facts{margin-bottom:1rem;border-top:1px solid var(--c-line-strong)}
+.voices__facts li{display:flex;align-items:baseline;gap:.625rem;padding:.625rem 0;border-bottom:1px solid var(--c-line-strong);font-size:.9375rem;color:var(--c-muted)}
+.voices__facts b{min-width:1.75rem;font:var(--fw-d) 1.125rem/1 var(--ff-display);color:var(--c-ink);font-variant-numeric:tabular-nums}
 .voices__faq{display:flex;flex-direction:column}
 .voices__faq .body{margin-top:1.5rem}
 .voices__news{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -540,7 +552,7 @@ button,input{font:inherit;color:inherit}
   .hero__h{font-size:min(var(--fs-h1),11.4vw,7svh)}
   .hero__lead{font-size:min(1.0625rem,2.3svh)}
   .hero__cta{flex-direction:column;align-self:stretch}
-  .hero__trust{flex-direction:column;gap:0}
+  .hero__trust{flex-direction:column;gap:0;font-size:.8125rem;line-height:1.4}
   .hero__trust li+li{margin-left:0;padding-left:0;border-left:0}
   .hero__foot{align-items:flex-end}
   .sec__head--row{flex-direction:column;align-items:flex-start}
