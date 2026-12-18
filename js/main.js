@@ -47,6 +47,8 @@
     s.w = 0; s.h = 0; s.dpr = 1; s.k = 1; s.S = 72; s.set = null; s.noise = [];
     s.tick = function (now) {
       s.raf = 0;
+      /* Bildschirme mit 120 oder 144 Hz: nicht öfter als rund 70-mal pro Sekunde zeichnen */
+      if (s.last && now - s.last < 12) { s.run(); return; }
       var dt = s.last ? Math.min(.05, (now - s.last) / 1000) : .016;
       s.last = now;
       s.t += dt * (cfg.speed || 1);
@@ -65,7 +67,10 @@
     s.dpr = Math.min(win.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / (cw * ch)));
     s.w = Math.round(cw * s.dpr); s.h = Math.round(ch * s.dpr);
     s.cv.width = s.w; s.cv.height = s.h;
-    s.S = cw < 700 ? 44 : 76;
+    /* Stützpunkte je Linie: S für weiche Kurven im Normalfall, SH nur solange eine Klick-Welle läuft.
+       Wenige Punkte halten das Zeichnen billig, die Kurven bleiben rund. */
+    s.SH = cw < 700 ? 44 : 76;
+    s.S = cw < 700 ? 20 : 34;
     s.k = clamp(parseFloat(win.getComputedStyle(root).fontSize) / 16, 1, 1.7);
     var set = (s.cfg.narrow && cw < 768) ? s.cfg.narrow : s.cfg.ribbons;
     if (set !== s.set) {
@@ -77,17 +82,18 @@
         return a;
       });
     }
-    s.ya = new Float32Array(s.S + 1); s.yb = new Float32Array(s.S + 1); s.xs = new Float32Array(s.S + 1); s.xn = new Float32Array(s.S + 1);
+    s.ya = new Float32Array(s.SH + 1); s.yb = new Float32Array(s.SH + 1); s.xs = new Float32Array(s.SH + 1); s.xn = new Float32Array(s.SH + 1); s.yy = new Float32Array(s.SH + 1);
     s.draw();
   };
 
   Wave.prototype.draw = function () {
-    var s = this, ctx = s.ctx, W = s.w, H = s.h, S = s.S, cfg = s.cfg;
+    var s = this, ctx = s.ctx, W = s.w, H = s.h, S, cfg = s.cfg, xs = s.xs, yy = s.yy;
     if (!W) return;
     var t = s.t + s.shift, d = s.d, r, i, j, x, y, u, nz, dx, dy, g, k, rp, age, front, R, al;
     var sig = Math.min(W * .12, 170 * s.dpr), inv = 1 / (2 * sig * sig), fall = H * .2, push = H * .055 * s.ps, soft = 10 * s.dpr;
     var GR = cfg.grey || GREY, dim = cfg.dim == null ? .3 : cfg.dim, now = s.t, pal = PAL[cfg.dark ? 'dark' : 'light'], grad, sh;
     for (k = s.rip.length - 1; k >= 0; k--) if (now - s.rip[k].t > 3.2) s.rip.splice(k, 1);
+    S = s.rip.length ? s.SH : s.S;
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = (cfg.lw || 1) * s.dpr * s.k;
     for (r = 0; r < s.set.length; r++) {
@@ -108,7 +114,7 @@
         u = R.n > 1 ? i / (R.n - 1) : 0; nz = s.noise[r][i];
         ctx.beginPath();
         for (j = 0; j <= S; j++) {
-          x = s.xs[j];
+          x = xs[j];
           y = s.ya[j] + (s.yb[j] - s.ya[j]) * u;
           if (d > .001) y += d * H * (nz.amp * Math.sin(TAU * nz.k * s.xn[j] + nz.ph + t * nz.w) + nz.off);
           if (s.ps > .002) {
@@ -120,7 +126,14 @@
             front = Math.abs(x - rp.x) - age * 620 * s.dpr;
             y += 15 * s.dpr * Math.exp(-age * 1.35) * Math.exp(-(front * front) / (2 * 70 * 70 * s.dpr * s.dpr)) * Math.sin(front * .045 / s.dpr);
           }
-          if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          yy[j] = y;
+        }
+        ctx.moveTo(xs[0], yy[0]);
+        if (S === s.S) {
+          for (j = 1; j < S; j++) ctx.quadraticCurveTo(xs[j], yy[j], (xs[j] + xs[j + 1]) * .5, (yy[j] + yy[j + 1]) * .5);
+          ctx.lineTo(xs[S], yy[S]);
+        } else {
+          for (j = 1; j <= S; j++) ctx.lineTo(xs[j], yy[j]);
         }
         ctx.stroke();
       }
@@ -306,7 +319,35 @@
      ------------------------------------------------------------------------ */
   function jump(el, smooth) {
     var top = el ? el.getBoundingClientRect().top + win.pageYOffset - (el.hasAttribute('data-view') ? 0 : headEl.offsetHeight) : 0;
-    try { win.scrollTo({ top: Math.max(0, top), left: 0, behavior: smooth && !paused ? 'smooth' : 'instant' }); } catch (e) { win.scrollTo(0, Math.max(0, top)); }
+    top = Math.max(0, top);
+    try { win.scrollTo({ top: top, left: 0, behavior: smooth && !paused ? 'smooth' : 'instant' }); } catch (e) { win.scrollTo(0, top); }
+    return top;
+  }
+  /* Nach einem Seitenwechsel die Position kurz festhalten: Lief beim Klick noch ein weiches Scrollen
+     (zum Beispiel vom Mausrad), würde es die neue Seite sonst um seinen Rest verschieben.
+     Jede Eingabe des Besuchers beendet das Festhalten sofort. */
+  var holdId = 0;
+  function hold(top) {
+    var id = ++holdId, until = win.performance.now() + 450;
+    function free() { if (id === holdId) holdId++; }
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (t) { win.addEventListener(t, free, { once: true, passive: true }); });
+    (function tick() {
+      if (id !== holdId || win.performance.now() > until) { if (id === holdId) holdId++; root.style.scrollBehavior = ''; return; }
+      var want = Math.min(top, root.scrollHeight - win.innerHeight);
+      if (Math.abs(win.pageYOffset - want) > 1) win.scrollTo(0, want);
+      win.requestAnimationFrame(tick);
+    })();
+  }
+  /* Blöcke, die nach einem Seitenwechsel schon im Bild stehen, blenden nicht einzeln ein:
+     Die ganze Seite blendet über, das reicht und spart Rechenzeit. */
+  function settle(v) {
+    var vh = win.innerHeight;
+    v.classList.add('is-fresh');
+    all('[data-rv], .tabrow', v).forEach(function (el) {
+      var b = el.getBoundingClientRect();
+      if (b.top < vh && b.bottom > 0) el.classList.add('is-in');
+    });
+    win.requestAnimationFrame(function () { win.requestAnimationFrame(function () { v.classList.remove('is-fresh'); }); });
   }
   function showView(v) {
     if (v === curView) return false;
@@ -317,21 +358,34 @@
     return true;
   }
   function route(first) {
-    var name = '', el, v, changed;
+    var name = '', el, v, next;
     try { name = decodeURIComponent(win.location.hash.slice(1)); } catch (e) { name = ''; }
     el = name ? $(name) : null;
     if (!el) el = views[0];
     if (!el) return;
     v = el.closest('[data-view]');
-    changed = showView(v || curView || views[0]);
-    if (v === el) {
-      jump(null, false);
-      var h = el.querySelector('.h1');
-      if (h && first !== true) h.focus({ preventScroll: true });
-    } else jump(el, !changed && first !== true);
-    win.requestAnimationFrame(update);
+    next = v || curView || views[0];
+    function go() {
+      /* Beim Seitenwechsel springt die Position sofort. Ein noch laufendes weiches Scrollen würde sie sonst verziehen. */
+      var swap = next !== curView;
+      if (swap) root.style.scrollBehavior = 'auto';
+      var changed = showView(next), top;
+      if (v === el) {
+        top = jump(null, false);
+        var h = el.querySelector('.h1');
+        if (h && first !== true) h.focus({ preventScroll: true });
+      } else top = jump(el, !changed && first !== true);
+      if (changed && first !== true) settle(next);
+      update();
+      if (swap) hold(top);
+    }
+    /* Wechsel zwischen zwei Seiten: der Browser blendet weich über, wo er das kann */
+    if (first !== true && curView && next !== curView && !paused && doc.startViewTransition) doc.startViewTransition(go);
+    else go();
   }
   if (views.length) {
+    /* Die Position setzt immer route(), der Browser soll beim Zurückgehen nicht dazwischenscrollen */
+    try { win.history.scrollRestoration = 'manual'; } catch (e) { /* ältere Browser */ }
     win.addEventListener('hashchange', route);
     doc.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="#"]');
@@ -339,6 +393,18 @@
       if (a.getAttribute('href') === win.location.hash) { e.preventDefault(); route(); }
     });
     route(true);
+    /* Bilder der anderen Seiten in einer ruhigen Sekunde vorab laden, damit sie beim Wechsel sofort stehen */
+    win.addEventListener('load', function () {
+      var conn = win.navigator.connection;
+      if (conn && conn.saveData) return;
+      (win.requestIdleCallback || win.setTimeout)(function () {
+        all('[data-view]:not(.is-on) img').forEach(function (im) {
+          var pre = new Image();
+          pre.src = im.getAttribute('src');
+          if (pre.decode) pre.decode().catch(function () { /* Bild lädt dann beim Wechsel */ });
+        });
+      }, win.requestIdleCallback ? { timeout: 5000 } : 2500);
+    });
   }
 
   /* ------------------------------------------------------------------------
