@@ -290,6 +290,7 @@
     for (i = 0; i < tabTops.length; i++) if (tabTops[i] <= grenze) cur = i;
     if (cur === curTab) return;
     curTab = cur;
+    headEl.classList.toggle('has-tab', cur >= 0);
     for (i = 0; i < tabEls.length; i++) tabEls[i].classList.toggle('is-on', i === cur);
   }
 
