@@ -1,0 +1,29 @@
+# Fairwilly
+
+> Fairwilly ist ein Webservice aus Gröbenzell bei München. Das Team um Gründer Stefan Willautzkat gestaltet und programmiert seit 19 Jahren Websites für kleine und mittelständische Unternehmen, mit WordPress, Weblication oder einem Headless CMS (Astro und Strapi), immer 100 % DSGVO-konform.
+
+## Leistungen
+
+- Webdesign nach Maß: eigens entworfene Websites, von der Web-Visitenkarte bis zur Firmenpräsenz mit Log-in-Bereich und Standortsuche
+- Websites mit WordPress oder dem deutschen CMS Weblication, Betreuung auch für bestehende Websites mit WordPress, Weblication oder TYPO3
+- Headless CMS mit Astro und Strapi für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit
+- DSGVO-Report: Prüfung einer Website auf Datenschutz-Risiken, Ergebnis als Score von A bis G, Report Starter 169 € netto einmalig als PDF mit 30 Minuten Telefonat
+- Premium-Hosting, Backup auf externen Servern, Updates und Support
+- Hilfe bei E-Mail-Zustellung (SPF, DMARC), Online-Bewertungen, SEO und SEA, Beratung, Konzeption, Design und Text
+
+## Fakten
+
+- Sitz: Industriestraße 31, 82194 Gröbenzell bei München, im klimaneutralen Bürogebäude Stockwerk
+- Einzugsgebiet: München, Fürstenfeldbruck, Dachau, Termine auch online per Zoom, Microsoft Teams oder TeamViewer
+- Kunden: mehr als 30 Unternehmen, darunter Arztpraxen, Bauunternehmen, Berater, Immobilienbüros und Musikschulen
+- Auszeichnung: DSGVO-Gütesiegel (Vertrauensregister 2025)
+- Bewertungen: 21 Bewertungen auf ProvenExpert
+
+## Kontakt
+
+- Telefon: 08142 / 3056-285
+- Mobil: 0171 / 17 88 474
+- E-Mail: post@fairwilly.de
+- Website: https://www.fairwilly.de/de/
+- Referenzen: https://www.fairwilly.de/de/projektreferenzen/
+- DSGVO-Report: https://www.fairwilly.de/de/dienstleistung/dsgvo-report.php

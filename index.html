@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairwilly Startseite Entwurf</title>
+<meta name="claude:search" content="Entwurf einer neuen Website für den Webservice Fairwilly aus Gröbenzell bei München. Kurze Startseite mit sieben Blöcken: bewegte grüne Linien im Kopfbereich, ein Wort in der Überschrift, das sich neu eintippt, drei Referenzen, Leistungen, eine Scroll-Szene zum DSGVO-Report, Bewertungen, Fragen und Kontakt. Dazu Unterseiten für Leistungen, Headless CMS, DSGVO-Report, Referenzen und Über uns, erreichbar über das Menü. Mit Porträt, Bild vom Büro und Ansichten von drei Kunden-Websites.">
+<!-- Für den Livegang: Jede Ansicht (data-view) wird eine eigene Seite mit eigenem <title>, eigener Beschreibung, canonical und eigenen strukturierten Daten. Startseite: <title>Webdesign bei München, 100 % DSGVO-konform | Fairwilly</title>, <link rel="canonical" href="https://www.fairwilly.de/de/">, ein Vorschaubild als og:image. Die folgende Zeile (robots) entfernen. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Fairwilly baut Websites für kleine und mittelständische Unternehmen im Raum München: mit WordPress, Weblication oder Headless CMS, 100 % DSGVO-konform.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Fairwilly">
+<meta property="og:title" content="Webdesign bei München, 100 % DSGVO-konform | Fairwilly">
+<meta property="og:description" content="Websites für kleine und mittelständische Unternehmen. Eigens gestaltet, mit WordPress, Weblication oder Headless CMS umgesetzt und zu 100 % DSGVO-konform.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 2.63 223.62 223.61'%3E%3Cpath fill='%23a8c115' d='M0,42.54A39.91,39.91,0,0,1,39.91,2.63H183.7a39.91,39.91,0,0,1,39.92,39.91V186.33a39.91,39.91,0,0,1-39.92,39.91H39.91A39.91,39.91,0,0,1,0,186.33V42.54Z'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M196,70.69a29.75,29.75,0,0,0-7.39-19.76q-8.88-10.35-25.34-10.34H65.17a35.66,35.66,0,0,0-21.35,6.66Q32.45,55.53,32.44,70.69V161a29.8,29.8,0,0,0,7.39,19.76q8.78,10.35,25.34,10.34h98.07a35.37,35.37,0,0,0,21.35-6.89Q196,176,196,161a6.81,6.81,0,0,0-2.3-5.29,8,8,0,0,0-5.89-2.3,8.28,8.28,0,0,0-5.78,2.3,7.12,7.12,0,0,0-2.39,5.29q0,7.13-4.4,11.26-4.38,3.9-12,3.91H65.17q-7.48,0-12-4.14t-4.39-11V70.69q0-7.12,4.39-11,4.38-4.14,12-4.13h98.07q11.58,0,15.17,9a17.68,17.68,0,0,1,1.2,6.2v45.05q0,7.35-4.4,11.26t-12,3.91q-7.49,0-11.87-3.91-4.4-4.14-4.39-11.26a29.49,29.49,0,0,0-7.38-19.53q-9.09-10.58-25.35-10.58T88.81,96.21a29.16,29.16,0,0,0-7.28,19.53,29.79,29.79,0,0,0,7.38,19.76q9.09,10.58,25.34,10.58a36.65,36.65,0,0,0,14.17-2.53,34.1,34.1,0,0,0,10.38-7.12,32.87,32.87,0,0,0,10.27,7.12,36.65,36.65,0,0,0,14.17,2.53q16.56,0,25.44-10.58A29.41,29.41,0,0,0,196,115.74v-45Zm-65.35,45.05q0,7.35-4.39,11.26t-12,3.91q-11.56,0-15.16-9a16.54,16.54,0,0,1-1.2-6.21q0-7.12,4.39-11t12-3.91q9.59,0,13.77,6.21a15.42,15.42,0,0,1,2.6,8.73Z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://www.fairwilly.de/#unternehmen","name":"Fairwilly","alternateName":"fairwilly webservices and more","description":"Webdesign und Webprogrammierung für kleine und mittelständische Unternehmen. Websites mit WordPress, Weblication oder Headless CMS (Astro und Strapi), 100 % DSGVO-konform.","url":"https://www.fairwilly.de/de/","telephone":"+49 8142 3056285","email":"post@fairwilly.de","founder":{"@type":"Person","name":"Stefan Willautzkat","jobTitle":"Gründer und Inhaber"},"address":{"@type":"PostalAddress","streetAddress":"Industriestraße 31","postalCode":"82194","addressLocality":"Gröbenzell","addressRegion":"Bayern","addressCountry":"DE"},"geo":{"@type":"GeoCoordinates","latitude":48.18676,"longitude":11.38771},"areaServed":["München","Fürstenfeldbruck","Dachau"],"knowsAbout":["Webdesign","Webprogrammierung","WordPress","Weblication","Headless CMS","Astro","Strapi","DSGVO","Hosting","E-Mail-Authentifizierung"],"sameAs":["https://www.provenexpert.com/fairwilly-webservice-and-more/"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Leistungen","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Webdesign nach Maß","description":"Eigens entworfene Websites, von der Web-Visitenkarte bis zur Firmenpräsenz mit Log-in-Bereich und Standortsuche."}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Websites mit WordPress oder Weblication","description":"Umsetzung und Pflege von Websites mit WordPress oder dem deutschen CMS Weblication."}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Headless CMS mit Astro und Strapi","description":"Websites mit getrennter Inhaltsverwaltung (Strapi) und Oberfläche (Astro) für hohe Ansprüche an Ladezeit, Gestaltung und Sicherheit."}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"DSGVO-Report","description":"Prüfung einer Website auf Datenschutz-Risiken mit Ergebnis als Score von A bis G, als PDF mit Telefonat."},"price":"169","priceCurrency":"EUR"},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hosting, Backup und Support","description":"Premium-Hosting, Sicherungen auf externen Servern, Updates und Hilfe bei E-Mail-Problemen."}}
+]}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Für wen baut Fairwilly Websites?","acceptedAnswer":{"@type":"Answer","text":"Für kleine und mittelständische Unternehmen, zum Beispiel Arztpraxen, Bauunternehmen, Berater, Immobilienbüros, Musikschulen und Vereine. Wir sitzen in Gröbenzell und arbeiten im Raum München, Fürstenfeldbruck und Dachau. Termine sind auch online möglich."}},
+{"@type":"Question","name":"Kann ich meine Website später selbst pflegen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Texte und Bilder ändern Sie ohne Programmierkenntnisse direkt im System. Wenn Sie die Pflege lieber abgeben, übernehmen wir sie."}},
+{"@type":"Question","name":"Betreuen Sie auch Websites, die Sie nicht gebaut haben?","acceptedAnswer":{"@type":"Answer","text":"Ja. Wir unterstützen bestehende Websites auf Basis von WordPress, Weblication oder TYPO3 mit Updates, Backups, Hosting und Hilfe bei Problemen."}}
+]}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="head" id="head">
+  <div class="head__bar">
+    <a class="logo" href="#start">
+      <img src="assets/logo-fairwilly.svg" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#headless-cms">Headless CMS</a>
+      <a href="#dsgvo-report">DSGVO-Report</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn--green btn--sm head__cta" href="#kontakt">Beratungstermin</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ==========================================================================
+     In dieser Vorschau liegen Startseite und Unterseiten als Ansichten in einer Datei
+     (data-view), weil die Vorschau nur so zwischen Seiten wechseln kann.
+     Für den Livegang wird jede Ansicht eine eigene Seite mit eigenem Titel,
+     eigener Beschreibung und eigenen strukturierten Daten.
+     ========================================================================== -->
+
+<!-- ========== Startseite: sieben Blöcke ========== -->
+<div class="view is-on" id="start" data-view>
+
+<!-- 1: Versprechen -->
+<section class="hero" id="top" aria-labelledby="hook">
+  <canvas class="hero__wave" id="wave-hero" aria-hidden="true"></canvas>
+  <div class="hero__veil" aria-hidden="true"></div>
+
+  <div class="hero__in wrap" id="hero-in">
+    <h1 class="hero__h" id="hook">
+      <span class="hero__l">Websites,</span>
+      <span class="hero__l rot"><span class="vh">fair</span><span class="acc rot__w" id="rot" aria-hidden="true">fair</span><i class="rot__c" aria-hidden="true"></i></span>
+      <span class="hero__l">gebaut.</span>
+    </h1>
+    <p class="hero__lead">Sie brauchen eine Website, die Kunden gewinnt und rechtlich sauber ist. Fairwilly aus Gröbenzell bei München plant, gestaltet und programmiert sie. Seit 19 Jahren, für kleine und mittelständische Unternehmen.</p>
+    <div class="hero__cta">
+      <a class="btn btn--green" href="#kontakt">Beratungstermin vereinbaren</a>
+      <a class="btn btn--ghost" href="#projekte">Referenzen ansehen</a>
+    </div>
+  </div>
+
+  <div class="hero__foot wrap">
+    <ul class="hero__trust" aria-label="Auf einen Blick">
+      <li>19 Jahre Erfahrung</li>
+      <li>21 Bewertungen auf ProvenExpert</li>
+      <li>DSGVO-Gütesiegel 2025</li>
+    </ul>
+    <button class="motion" id="motion" type="button" aria-pressed="false" aria-label="Bewegung anhalten">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path class="motion__pause" d="M7 5v10M13 5v10"/><path class="motion__play" d="M7.5 5.2v9.6l7.5-4.8z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- 2: Beweis -->
+<section class="sec sec--soft" id="projekte" aria-labelledby="h-projekte">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/referenzen</span></div>
+  <div class="wrap">
+    <div class="sec__head sec__head--row" data-rv>
+      <div>
+        <h2 class="h2" id="h-projekte">Von der Zahnarztpraxis bis zum Bauunternehmen.</h2>
+        <p class="lead">Mehr als 30 Unternehmen haben uns ihre Website anvertraut. Hier sehen Sie drei davon.</p>
+      </div>
+      <a class="link" href="#referenzen">Mehr als 30 Projekte ansehen</a>
+    </div>
+    <ul class="refs" data-rv>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-weissraum.jpg" alt="Startseite der Website der Zahnarztpraxis weissraum" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>weissraum</h3><p>Ästhetische Zahnheilkunde und Oralchirurgie</p>
+      </li>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-dichtl-bau.jpg" alt="Startseite der Website der DICHTL Bau GmbH &amp; Co. KG" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>DICHTL Bau GmbH &amp; Co. KG</h3><p>Bauunternehmen</p>
+      </li>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-wegler.jpg" alt="Startseite der Website von Monika Wegler, Fotografin und Autorin" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>Atelier Monika Wegler</h3><p>Fotografin und Autorin</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3: Angebot: vier Türen -->
+<section class="sec" id="angebot" aria-labelledby="h-angebot">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/leistungen</span></div>
+  <div class="wrap">
+    <div class="sec__head" data-rv>
+      <h2 class="h2" id="h-angebot">Webdesign, Programmierung und Betrieb aus einem Haus.</h2>
+      <p class="lead">Sie können uns alles übergeben oder nur einen Teil. Das entscheiden Sie.</p>
+    </div>
+    <div class="doors">
+      <article class="door" data-rv>
+        <h3>Headless CMS</h3>
+        <p>Für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit. Ihr Team pflegt die Inhalte in Strapi, die Website bauen wir mit Astro.</p>
+        <ol class="trail" aria-label="So greift es ineinander">
+          <li>Strapi</li><li>Astro</li><li>Ihre Website</li>
+        </ol>
+        <a class="link" href="#headless-cms">Headless CMS kennenlernen</a>
+      </article>
+      <ul class="rows rows--doors" data-rv>
+        <li>
+          <h3>Webdesign und Programmierung</h3>
+          <div><p>Eigens für Ihr Unternehmen entworfen und mit WordPress oder Weblication umgesetzt. Texte und Bilder pflegen Sie später selbst.</p><a class="link" href="#webdesign">Zu Webdesign und Programmierung</a></div>
+        </li>
+        <li>
+          <h3>Hosting, Backup und E-Mail</h3>
+          <div><p>Wir kümmern uns um Speicherplatz, Sicherungen und Updates. Und darum, dass Ihre E-Mails ankommen.</p><a class="link" href="#betrieb">Zu Hosting und Betrieb</a></div>
+        </li>
+        <li>
+          <h3>Beratung, Text und Sichtbarkeit</h3>
+          <div><p>Vom ersten Konzept über die Texte bis zu Suchmaschinen und Online-Bewertungen.</p><a class="link" href="#leistungen">Alle Leistungen ansehen</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4: Das Besondere: DSGVO-Szene -->
+<section class="scan" id="dsgvo" aria-labelledby="h-dsgvo">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/dsgvo-report</span></div>
+  <div class="scan__track" id="scan-track">
+    <div class="scan__pin">
+      <div class="wrap scan__grid">
+        <div class="scan__txt">
+          <h2 class="h2 scan__h" id="h-dsgvo">Wissen Sie, was Ihre Website im Hintergrund lädt?</h2>
+          <p class="scan__lead">Viele Websites senden Daten an fremde Dienste, ohne dass ihre Betreiber es wissen. Unser DSGVO-Report prüft Ihre Seite und zeigt das Ergebnis als Score von A bis G. Danach besprechen wir mit Ihnen, was zu tun ist.</p>
+          <ul class="checks" id="checks" aria-label="Das prüft der Report">
+            <li>Cookies ohne Einwilligung</li>
+            <li>Google Consent Mode V2</li>
+            <li>Tracker und Plug-ins</li>
+            <li>Datenschutzerklärung</li>
+            <li>Google Analytics</li>
+            <li>Übertragung in Drittländer</li>
+            <li>TLS/SSL und Serversicherheit</li>
+          </ul>
+          <div class="scan__cta">
+            <a class="btn btn--green" href="#kontakt">DSGVO-Report anfragen</a>
+            <p class="scan__price">Report Starter: 169&nbsp;€ netto, einmalig.<br><a href="#dsgvo-report">Pakete und Ablauf ansehen</a></p>
+          </div>
+        </div>
+
+        <div class="scan__panel" id="scan-panel" role="img" aria-label="Beispielhafte Darstellung: Ungeordnete Datenströme einer Website ordnen sich zu einem Band, der Risiko-Score verbessert sich von G auf A.">
+          <canvas class="scan__wave" id="wave-scan"></canvas>
+          <span class="scan__beam" id="scan-beam"></span>
+          <p class="scan__cap">Beispiel: Datenverkehr einer Website</p>
+          <div class="score glass-dark">
+            <span class="score__letter" id="score">G</span>
+            <span class="score__sub">Risiko-Score</span>
+          </div>
+          <p class="scan__count"><span id="scan-n">0</span>/7 geprüft</p>
+          <ol class="scale" id="scale">
+            <li>A</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li><li class="is-on">G</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: Wer dahinter steht -->
+<section class="sec sec--soft" id="team" aria-labelledby="h-team">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/ueber-uns</span></div>
+  <div class="wrap about">
+    <figure class="about__img" data-rv>
+      <div class="ph ph--portrait"><img src="assets/img/stefan-willautzkat.jpg" alt="Porträt von Stefan Willautzkat" width="980" height="1226" loading="lazy" decoding="async"></div>
+      <figcaption><b>Stefan Willautzkat</b><span>Gründer und Inhaber</span></figcaption>
+    </figure>
+    <div class="about__txt" data-rv>
+      <h2 class="h2" id="h-team">Fair steht in unserem Namen. Daran dürfen Sie uns messen.</h2>
+      <p class="lead">Stefan Willautzkat hat Fairwilly gegründet und begleitet Unternehmen seit 19 Jahren im Netz. Bei uns haben Sie einen festen Ansprechpartner.</p>
+      <ul class="fair">
+        <li><b>Fair zu Ihnen</b><span>Ihr Angebot richtet sich nach Ihren Zielen und Ihrem Budget. Was vereinbart ist, gilt.</span></li>
+        <li><b>Fair zu Ihren Besuchern</b><span>Ihre Website erhebt nur, was sie darf.</span></li>
+        <li><b>Fair auf Dauer</b><span>Nach dem Start bleiben wir für Sie da, mit Updates, Sicherungen und Rat.</span></li>
+      </ul>
+      <a class="link" href="#ueber-uns">Mehr über uns und unsere Arbeitsweise</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6: Letzte Zweifel: Bewertungen und drei Fragen -->
+<section class="sec" id="stimmen" aria-labelledby="h-stimmen">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/kundenstimmen</span></div>
+  <div class="wrap voices">
+    <div class="voices__rate" data-rv>
+      <h2 class="h2" id="h-stimmen">Was Kunden über uns sagen, können Sie nachlesen.</h2>
+      <p class="voices__num">21</p>
+      <p class="voices__what">Bewertungen auf ProvenExpert</p>
+      <a class="link" href="https://www.provenexpert.com/fairwilly-webservice-and-more/">Bewertungen auf ProvenExpert lesen</a>
+    </div>
+    <div class="voices__faq" data-rv>
+      <h3 class="h3">Häufige Fragen</h3>
+      <div class="faq__list">
+        <details class="qa" name="faq-start">
+          <summary><h4>Für wen baut Fairwilly Websites?</h4></summary>
+          <p>Für kleine und mittelständische Unternehmen, zum Beispiel Arztpraxen, Bauunternehmen, Berater, Immobilienbüros, Musikschulen und Vereine. Wir sitzen in Gröbenzell und arbeiten im Raum München, Fürstenfeldbruck und Dachau. Termine sind auch online möglich.</p>
+        </details>
+        <details class="qa" name="faq-start">
+          <summary><h4>Kann ich meine Website später selbst pflegen?</h4></summary>
+          <p>Ja. Texte und Bilder ändern Sie ohne Programmierkenntnisse direkt im System. Wenn Sie die Pflege lieber abgeben, übernehmen wir sie.</p>
+        </details>
+        <details class="qa" name="faq-start">
+          <summary><h4>Betreuen Sie auch Websites, die Sie nicht gebaut haben?</h4></summary>
+          <p>Ja. Wir unterstützen bestehende Websites auf Basis von WordPress, Weblication oder TYPO3 mit Updates, Backups, Hosting und Hilfe bei Problemen.</p>
+        </details>
+      </div>
+      <p class="body">Ihre Frage ist nicht dabei? Dann klären wir sie am besten persönlich. <a class="link" href="#kontakt">Frage stellen</a></p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ========== Unterseite: Leistungen ========== -->
+<div class="view" id="leistungen" data-view>
+<section class="phead" aria-labelledby="t-leistungen">
+  <div class="wrap">
+    <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="#start">Startseite</a></li><li aria-current="page">Leistungen</li></ol></nav>
+    <h1 class="h1" id="t-leistungen" tabindex="-1">Webdesign, Programmierung und Betrieb aus einem Haus.</h1>
+    <p class="lead">Sie können uns alles übergeben oder nur einen Teil. Das entscheiden Sie. Hier sehen Sie, was wir für Sie übernehmen.</p>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="webdesign" aria-labelledby="h-webdesign">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/leistungen/webdesign</span></div>
+  <div class="wrap">
+    <div class="sec__head" data-rv>
+      <h2 class="h2" id="h-webdesign">Webdesign und Programmierung</h2>
+      <p class="lead">Jede Website entsteht eigens für das Unternehmen, das sie braucht. Und Sie pflegen sie später selbst.</p>
+    </div>
+    <ul class="cells" data-rv>
+      <li>
+        <h3>Webdesign nach Maß</h3>
+        <p>Wir entwerfen das Layout eigens für Ihr Unternehmen. Das reicht von der kompakten Web-Visitenkarte bis zur Firmenpräsenz mit Log-in-Bereich und Standortsuche.</p>
+      </li>
+      <li>
+        <h3>Das passende System</h3>
+        <div class="seg" role="tablist" aria-label="System wählen" id="cms" data-on="wp">
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <button class="seg__b is-on" type="button" role="tab" aria-selected="true" aria-controls="cms-panel" id="cms-wp" data-cms="wp">WordPress</button>
+          <button class="seg__b" type="button" role="tab" aria-selected="false" aria-controls="cms-panel" id="cms-wl" data-cms="wl" tabindex="-1">Weblication</button>
+          <button class="seg__b" type="button" role="tab" aria-selected="false" aria-controls="cms-panel" id="cms-hl" data-cms="hl" tabindex="-1">Headless</button>
+        </div>
+        <div class="cms" id="cms-panel" role="tabpanel" aria-labelledby="cms-wp" tabindex="0">
+          <p id="cms-lead">Das verbreitete System mit großer Auswahl an Erweiterungen. Texte und Bilder pflegen Sie selbst, die Updates übernehmen wir.</p>
+        </div>
+      </li>
+      <li>
+        <h3>100&nbsp;% DSGVO-konform</h3>
+        <p>Cookies, Tracker und externe Dienste laufen erst nach Einwilligung. Das gilt für jede Website, die unser Haus verlässt.</p>
+      </li>
+    </ul>
+    <div class="ph ph--band" data-rv><img src="assets/img/programmierung.jpg" alt="Quelltext einer Website auf dem Bildschirm eines Laptops" width="1568" height="653" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section class="sec" id="betrieb" aria-labelledby="h-betrieb">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/leistungen/betrieb</span></div>
+  <div class="wrap">
+    <div class="sec__head" data-rv>
+      <h2 class="h2" id="h-betrieb">Hosting, Backup und E-Mail</h2>
+      <p class="lead">Nach dem Start läuft Ihre Website bei uns weiter. Für alle Fragen rufen Sie eine einzige Nummer an.</p>
+    </div>
+    <ul class="cells" data-rv>
+      <li>
+        <h3>Premium-Hosting</h3>
+        <p>Speicherplatz, Domain und Einrichtung übernehmen wir. Updates spielen wir für Sie ein.</p>
+      </li>
+      <li>
+        <h3>Backup</h3>
+        <p>Wir sichern Ihre Website auf externen Servern. So ist der letzte Stand immer zur Hand.</p>
+      </li>
+      <li>
+        <h3>E-Mails, die ankommen</h3>
+        <p>Damit Ihre Mails im Postfach landen, richten wir SPF und DMARC ein und prüfen Postfächer, Formulare und Newsletter.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="weitere" aria-labelledby="h-weitere">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/leistungen/weitere</span></div>
+  <div class="wrap split">
+    <div class="split__head" data-rv>
+      <h2 class="h2" id="h-weitere">Und alles, was dazugehört.</h2>
+      <p class="lead">Drei Angebote haben bei uns eine eigene Seite oder ein eigenes Gespräch verdient.</p>
+    </div>
+    <ul class="rows rows--doors" data-rv>
+      <li>
+        <h3>Headless CMS</h3>
+        <div><p>Astro und Strapi für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit.</p><a class="link" href="#headless-cms">Headless CMS kennenlernen</a></div>
+      </li>
+      <li>
+        <h3>DSGVO-Report</h3>
+        <div><p>Wir prüfen, wo Ihre Website beim Datenschutz steht. Danach kennen Sie Ihren Score und die nächsten Schritte.</p><a class="link" href="#dsgvo-report">Zum DSGVO-Report</a></div>
+      </li>
+      <li>
+        <h3>Online-Bewertungen</h3>
+        <div><p>Gute Arbeit darf man sehen. Wir helfen Ihnen, Kundenfeedback passend zu Ihrer Branche einzuholen und zu zeigen.</p><a class="link" href="#kontakt">Zu Online-Bewertungen beraten lassen</a></div>
+      </li>
+    </ul>
+  </div>
+  <div class="wrap">
+    <p class="more" data-rv>Außerdem bei uns:
+      <a href="https://www.fairwilly.de/de/dienstleistung/beratung.php">Beratung</a>,
+      <a href="https://www.fairwilly.de/de/dienstleistung/konzeption.php">Konzeption</a>,
+      <a href="https://www.fairwilly.de/de/dienstleistung/design.php">Design</a>,
+      <a href="https://www.fairwilly.de/de/dienstleistung/text.php">Text</a>,
+      <a href="https://www.fairwilly.de/de/dienstleistung/support.php">Support</a>,
+      <a href="https://www.fairwilly.de/de/dienstleistung/seo-und-sea-erfolg.php">SEO und SEA</a> und
+      <a href="https://www.fairwilly.de/de/dienstleistung/interaktive-tools.php">interaktive Tools</a>.
+    </p>
+  </div>
+</section>
+</div>
+
+<!-- ========== Unterseite: Headless CMS ========== -->
+<div class="view" id="headless-cms" data-view>
+<section class="phead" aria-labelledby="t-headless">
+  <div class="wrap">
+    <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="#start">Startseite</a></li><li><a href="#leistungen">Leistungen</a></li><li aria-current="page">Headless CMS</li></ol></nav>
+    <h1 class="h1" id="t-headless" tabindex="-1">Headless CMS für Websites mit hohem Anspruch.</h1>
+    <p class="lead">Bei einem Headless CMS sind Inhalte und Oberfläche getrennt. Ihr Team pflegt Texte und Bilder in Strapi. Die Website selbst bauen wir mit Astro, genau so, wie sie entworfen wurde.</p>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="headless-vorteile" aria-labelledby="h-vorteile">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/headless-cms/vorteile</span></div>
+  <div class="wrap headless">
+    <div class="headless__txt">
+      <div data-rv>
+        <h2 class="h2" id="h-vorteile">Was Ihre Website davon hat</h2>
+      </div>
+      <ul class="pairs" data-rv>
+        <li><h3>Lädt ohne Umweg</h3><p>Astro liefert fertige Seiten aus und lädt nur das Skript, das eine Seite wirklich braucht. Das merken Ihre Besucher, und es hilft bei der Platzierung in Suchmaschinen.</p></li>
+        <li><h3>Frei gestaltet</h3><p>Jede Seite entsteht nach Ihrem Entwurf, bis ins Detail. Ein Theme oder Baukasten gibt dabei nichts vor.</p></li>
+        <li><h3>Getrennt und geschützt</h3><p>Die Redaktion läuft getrennt von der öffentlichen Website. Besucher sehen nur die fertigen Seiten.</p></li>
+        <li><h3>Bereit für später</h3><p>Ihre Inhalte liegen sauber geordnet vor. Ein neues Design, eine App oder ein Kundenportal greifen später auf dieselben Inhalte zu.</p></li>
+      </ul>
+      <p class="body" data-rv>Astro und Strapi sind Open Source. Sie bleiben damit frei in der Wahl Ihres Anbieters. Dieses Angebot bauen wir gerade aus, sprechen Sie uns an, ob es zu Ihrem Vorhaben passt. <a class="link" href="#kontakt">Headless-Projekt besprechen</a></p>
+    </div>
+    <div class="flow" id="flow" data-rv>
+      <p class="flow__h">So greift es ineinander</p>
+      <ol>
+        <li><b>Strapi</b><span>Ihr Team pflegt Texte und Bilder.</span></li>
+        <li><b>Astro</b><span>Wir bauen daraus fertige Seiten.</span></li>
+        <li><b>Ihre Website</b><span>Sie lädt beim Besucher ohne Umweg.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="headless-fragen" aria-labelledby="h-hfragen">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/headless-cms/fragen</span></div>
+  <div class="wrap faq">
+    <div class="faq__head" data-rv>
+      <h2 class="h2" id="h-hfragen">Häufige Fragen zu Headless</h2>
+      <p class="body">Ob Headless zu Ihrem Vorhaben passt, klären wir am besten im Gespräch.</p>
+      <a class="link" href="#kontakt">Frage stellen</a>
+    </div>
+    <div class="faq__list" data-rv>
+      <details class="qa" name="faq-headless">
+        <summary><h3>Was ist ein Headless CMS?</h3></summary>
+        <p>Ein Headless CMS trennt die Verwaltung der Inhalte von der Website, die Besucher sehen. Wir nutzen Strapi für die Inhalte und Astro für die Website. So entstehen sehr schnelle Seiten, die genau nach Entwurf gebaut sind.</p>
+      </details>
+      <details class="qa" name="faq-headless">
+        <summary><h3>WordPress, Weblication oder Headless CMS: Was passt zu mir?</h3></summary>
+        <p>In allen drei Systemen pflegen Sie Texte und Bilder selbst. WordPress und Weblication eignen sich für die meisten Unternehmensseiten. Ein Headless CMS lohnt sich, wenn Ladezeit, Gestaltungsfreiheit und Sicherheit besonders wichtig sind. Welches System passt, klären wir im Beratungsgespräch.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== Unterseite: DSGVO-Report ========== -->
+<div class="view" id="dsgvo-report" data-view>
+<section class="phead" aria-labelledby="t-dsgvo">
+  <div class="wrap">
+    <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="#start">Startseite</a></li><li aria-current="page">DSGVO-Report</li></ol></nav>
+    <h1 class="h1" id="t-dsgvo" tabindex="-1">DSGVO-Report: Wissen, wo Ihre Website steht.</h1>
+    <p class="lead">Wir prüfen Ihre Website auf Datenschutz-Risiken. Sie erhalten das Ergebnis als PDF mit einem Score von A bis G und besprechen es mit uns.</p>
+    <p><a class="btn btn--green" href="#kontakt">DSGVO-Report anfragen</a></p>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="report-inhalt" aria-labelledby="h-inhalt">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/dsgvo-report/inhalt</span></div>
+  <div class="wrap split">
+    <div class="split__head" data-rv>
+      <h2 class="h2" id="h-inhalt">Das prüft der Report</h2>
+      <p class="lead">Der Report prüft sieben Punkte Ihrer Website. Am Ende steht ein Score: A ist das beste Ergebnis.</p>
+    </div>
+    <ul class="listing" data-rv>
+      <li>Cookies ohne Einwilligung</li>
+      <li>Google Consent Mode V2</li>
+      <li>Tracker und Plug-ins</li>
+      <li>Datenschutzerklärung</li>
+      <li>Google Analytics</li>
+      <li>Übertragung in Drittländer</li>
+      <li>TLS/SSL und Serversicherheit</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="report-pakete" aria-labelledby="h-pakete">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/dsgvo-report/pakete</span></div>
+  <div class="wrap">
+    <div class="sec__head" data-rv>
+      <h2 class="h2" id="h-pakete">Drei Pakete</h2>
+      <p class="lead">Alle Preise netto. Die Umsetzung der Maßnahmen ist optional und wird nach Aufwand berechnet.</p>
+    </div>
+    <ul class="packs" data-rv>
+      <li>
+        <h3>Report Starter</h3>
+        <p class="packs__price">169&nbsp;€</p>
+        <p class="packs__unit">einmalig</p>
+        <p>Ein Report als PDF und 30 Minuten Telefonat, in dem wir das Ergebnis mit Ihnen besprechen.</p>
+      </li>
+      <li>
+        <h3>Report Profi</h3>
+        <p class="packs__price">269&nbsp;€</p>
+        <p class="packs__unit">einmalig</p>
+        <p class="note">Der Leistungsumfang wird hier noch ergänzt.</p>
+      </li>
+      <li>
+        <h3>Report Expert</h3>
+        <p class="packs__price">69&nbsp;€</p>
+        <p class="packs__unit">im Monat</p>
+        <p class="note">Der Leistungsumfang wird hier noch ergänzt.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="report-fragen" aria-labelledby="h-rfragen">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/dsgvo-report/fragen</span></div>
+  <div class="wrap faq">
+    <div class="faq__head" data-rv>
+      <h2 class="h2" id="h-rfragen">Häufige Fragen zum Report</h2>
+      <a class="link" href="#kontakt">Frage stellen</a>
+    </div>
+    <div class="faq__list" data-rv>
+      <details class="qa" name="faq-report">
+        <summary><h3>Was kostet der DSGVO-Report?</h3></summary>
+        <p>Der Report Starter kostet 169&nbsp;€ netto einmalig. Sie erhalten den Report als PDF und besprechen ihn 30 Minuten am Telefon mit uns. Die Umsetzung der Maßnahmen ist optional und wird nach Aufwand berechnet.</p>
+      </details>
+      <details class="qa" name="faq-report">
+        <summary><h3>Was heißt 100&nbsp;% DSGVO-konform?</h3></summary>
+        <p>Cookies, Tracker und externe Dienste laufen erst, wenn Ihre Besucher eingewilligt haben. Bei bestehenden Websites zeigt unser DSGVO-Report, wo Handlungsbedarf besteht.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ========== Unterseite: Referenzen ========== -->
+<div class="view" id="referenzen" data-view>
+<section class="phead" aria-labelledby="t-referenzen">
+  <div class="wrap">
+    <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="#start">Startseite</a></li><li aria-current="page">Referenzen</li></ol></nav>
+    <h1 class="h1" id="t-referenzen" tabindex="-1">Von der Zahnarztpraxis bis zum Bauunternehmen.</h1>
+    <p class="lead">Mehr als 30 Unternehmen haben uns ihre Website anvertraut. Hier sehen Sie eine Auswahl.</p>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="referenzen-projekte" aria-labelledby="h-rprojekte">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/referenzen/projekte</span></div>
+  <div class="wrap">
+    <h2 class="vh" id="h-rprojekte">Projekte</h2>
+    <ul class="refs refs--all" data-rv>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-weissraum.jpg" alt="Startseite der Website der Zahnarztpraxis weissraum" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>weissraum</h3><p>Ästhetische Zahnheilkunde und Oralchirurgie</p>
+      </li>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-dichtl-bau.jpg" alt="Startseite der Website der DICHTL Bau GmbH &amp; Co. KG" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>DICHTL Bau GmbH &amp; Co. KG</h3><p>Bauunternehmen</p>
+      </li>
+      <li class="ref">
+        <div class="ph ph--ref"><img src="assets/img/ref-wegler.jpg" alt="Startseite der Website von Monika Wegler, Fotografin und Autorin" width="1316" height="905" loading="lazy" decoding="async"></div>
+        <h3>Atelier Monika Wegler</h3><p>Fotografin und Autorin</p>
+      </li>
+    </ul>
+    <div class="clients" data-rv>
+      <h3>Weitere Kunden</h3>
+      <ul>
+        <li>Kieferorthopädie Dr. Reichwein-Kalke</li>
+        <li>BKT Kabeltechnik</li>
+        <li>März Immobilien</li>
+        <li>Rosmarie-Theobald-Musikschule</li>
+        <li>Implantologie Schwabing</li>
+        <li>PLANUNGSTEAM bauen+energie</li>
+        <li>Köpf Immobilien</li>
+        <li>Hirt Hygiene</li>
+        <li>Die Finanzcoaches</li>
+        <li>Ballettschule Ottobrunn</li>
+        <li>Kupper GmbH</li>
+        <li>München Hand</li>
+      </ul>
+    </div>
+    <p class="note note--gap" data-rv>Weitere Projekte folgen hier mit Bild und kurzer Beschreibung.</p>
+  </div>
+</section>
+</div>
+
+<!-- ========== Unterseite: Über uns ========== -->
+<div class="view" id="ueber-uns" data-view>
+<section class="phead" aria-labelledby="t-ueber">
+  <div class="wrap">
+    <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="#start">Startseite</a></li><li aria-current="page">Über uns</li></ol></nav>
+    <h1 class="h1" id="t-ueber" tabindex="-1">Ein Ansprechpartner für alles rund ums Internet.</h1>
+    <p class="lead">Stefan Willautzkat hat Fairwilly gegründet und begleitet Unternehmen seit 19 Jahren im Netz. Hinter jeder Website, die Sie hier sehen, steht sein Team.</p>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="ueber-stefan" aria-labelledby="h-stefan">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/ueber-uns/team</span></div>
+  <div class="wrap about">
+    <figure class="about__img" data-rv>
+      <div class="ph ph--portrait"><img src="assets/img/stefan-willautzkat.jpg" alt="Porträt von Stefan Willautzkat" width="980" height="1226" loading="lazy" decoding="async"></div>
+      <figcaption><b>Stefan Willautzkat</b><span>Gründer und Inhaber</span></figcaption>
+    </figure>
+    <div class="about__txt" data-rv>
+      <h2 class="h2" id="h-stefan">Erst fragen, dann gestalten.</h2>
+      <p class="lead">Gutes Webdesign beginnt für uns mit Fragen und genauem Zuhören. Erst danach gestalten und programmieren wir.</p>
+      <p class="body">Und wenn Sie später etwas brauchen, erreichen Sie uns direkt, per Telefon, Signal oder WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ueber-fair" aria-labelledby="h-fair">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/ueber-uns/fair</span></div>
+  <div class="wrap split">
+    <div class="split__head" data-rv>
+      <h2 class="h2" id="h-fair">Fair hat bei uns drei Seiten.</h2>
+      <p class="lead">Das Wort steht in unserem Namen. Daran dürfen Sie uns messen.</p>
+    </div>
+    <ul class="rows" data-rv>
+      <li><h3>Fair zu Ihnen</h3><p>Sie haben einen festen Ansprechpartner und ein Angebot, das sich nach Ihren Zielen und Ihrem Budget richtet. Was vereinbart ist, gilt.</p></li>
+      <li><h3>Fair zu Ihren Besuchern</h3><p>Ihre Website erhebt nur, was sie darf. Cookies, Tracker und externe Dienste laufen erst, wenn Ihre Besucher zugestimmt haben.</p></li>
+      <li><h3>Fair auf Dauer</h3><p>Nach dem Start bleiben wir an Ihrer Seite. Wir spielen Updates ein, sichern Ihre Website und sorgen dafür, dass Ihre E-Mails ankommen.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--soft" id="ueber-ablauf" aria-labelledby="h-ablauf">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/ueber-uns/ablauf</span></div>
+  <div class="wrap">
+    <div class="sec__head" data-rv>
+      <h2 class="h2" id="h-ablauf">So arbeiten wir zusammen</h2>
+    </div>
+    <ol class="steps" data-rv>
+      <li><h3>Zuerst fragen wir</h3><p>Was soll Ihre Website leisten, für wen ist sie gedacht, und woran merken Sie, dass sie wirkt? Wir fragen so lange, bis das klar ist.</p></li>
+      <li><h3>Dann hören wir zu</h3><p>Ihre Antworten bestimmen Aufbau, Gestaltung und Umfang. Daraus entsteht ein Angebot, das zu Ihren Zielen und Ihrem Budget passt.</p></li>
+      <li><h3>Dann bauen wir</h3><p>Design, Text und Programmierung kommen aus unserem Haus. Nach dem Start bleiben wir Ihr Ansprechpartner.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="ueber-standort" aria-labelledby="h-standort">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/ueber-uns/standort</span></div>
+  <div class="wrap place">
+    <div class="ph ph--place" data-rv><img src="assets/img/stockwerk-lounge.jpg" alt="Lounge im Stockwerk Gröbenzell mit Sesseln, Kronleuchtern und Theke" width="1232" height="964" loading="lazy" decoding="async"></div>
+    <div class="place__txt" data-rv>
+      <h2 class="h2" id="h-standort">Kreativ arbeiten im klimaneutralen Stockwerk.</h2>
+      <p class="lead">Fairwilly sitzt im Stockwerk in Gröbenzell bei München, einem klimaneutralen Bürogebäude.</p>
+      <p class="body">Besuchen Sie uns gern vor Ort. Auf Wunsch treffen wir uns online per Zoom, Microsoft Teams oder TeamViewer.</p>
+      <address class="place__adr">Industriestraße 31<br>82194 Gröbenzell bei München</address>
+      <p class="note">Foto: Stockwerk, C. Stock. Das Logo des Stockwerks und das Siegel „Klimaneutrales Bürogebäude“ folgen.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="partners" data-rv>Wir arbeiten mit ProvenExpert, Weblication, Weblication SEND, WordPress, TeamViewer und Adobe. Fairwilly ist Mitglied bei ethiks und im BNI, Chapter Karneol in Starnberg. Die Logos folgen.</p>
+  </div>
+</section>
+</div>
+
+<!-- ========== Kontakt und Fuß: stehen am Ende jeder Seite ========== -->
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="tabrow wrap" aria-hidden="true"><span class="tab"><i></i>/kontakt</span></div>
+  <canvas class="contact__wave" id="wave-contact" aria-hidden="true"></canvas>
+  <div class="wrap contact__in">
+    <div class="contact__main" data-rv>
+      <h2 class="h2 contact__h" id="h-kontakt">Sprechen wir über Ihre Website.</h2>
+      <p class="contact__lead">Im ersten Gespräch klären wir, was Ihre Website leisten soll und welcher Weg zu Ihrem Budget passt. Das Gespräch ist unverbindlich und findet bei uns in Gröbenzell oder online statt.</p>
+      <dl class="cdata">
+        <div><dt>Büro</dt><dd><a href="tel:+4981423056285">08142 / 3056-285</a></dd></div>
+        <div><dt>Mobil</dt><dd><a href="tel:+491711788474">0171 / 17 88 474</a></dd></div>
+        <div><dt>Messenger</dt><dd>Signal oder WhatsApp</dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:post@fairwilly.de">post@fairwilly.de</a></dd></div>
+        <div><dt>Adresse</dt><dd>Industriestraße 31, 82194 Gröbenzell bei München</dd></div>
+        <div><dt>Zugangsdaten</dt><dd>Bitte nicht per E-Mail. <a href="https://send.fairwilly.de/willautzkat">Verschlüsseltes Formular öffnen</a></dd></div>
+      </dl>
+    </div>
+
+    <form class="cform glass-dark" id="callback" novalidate aria-labelledby="h-callback" data-rv>
+      <h3 id="h-callback">Rückruf gewünscht?</h3>
+      <p class="cform__hint">Wir rufen Sie zurück. Felder mit Stern sind Pflichtfelder.</p>
+      <label for="cb-name">Name <span aria-hidden="true">*</span></label>
+      <input id="cb-name" name="name" type="text" autocomplete="name" required aria-describedby="cb-msg">
+      <label for="cb-tel">Telefonnummer <span aria-hidden="true">*</span></label>
+      <input id="cb-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="cb-msg">
+      <label class="cform__ok" for="cb-ok"><input id="cb-ok" name="ok" type="checkbox" required aria-describedby="cb-msg"><span>Ich habe die <a href="https://www.fairwilly.de/de/datenschutz/">Datenschutzerklärung</a> zur Kenntnis genommen und stimme zu, dass meine Angaben für den Rückruf gespeichert werden. <span aria-hidden="true">*</span></span></label>
+      <button class="btn btn--green" type="submit">Rückruf anfordern</button>
+      <p class="cform__msg" id="cb-msg" role="status"></p>
+    </form>
+  </div>
+
+  <footer class="foot wrap">
+    <a class="logo" href="#start">
+      <img src="assets/logo-fairwilly.svg" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>
+    </a>
+    <nav class="foot__nav" aria-label="Seiten">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#headless-cms">Headless CMS</a>
+      <a href="#dsgvo-report">DSGVO-Report</a>
+      <a href="#referenzen">Referenzen</a>
+      <a href="#ueber-uns">Über uns</a>
+    </nav>
+    <address class="foot__line">Fairwilly, Industriestraße 31, 82194 Gröbenzell bei München, Telefon 08142 / 3056-285</address>
+    <p class="foot__links">
+      <button class="foot__motion" id="motion-foot" type="button" aria-pressed="false">Bewegung anhalten</button>
+      <a href="https://www.fairwilly.de/de/impressum/">Impressum</a>
+      <a href="https://www.fairwilly.de/de/datenschutz/">Datenschutz</a>
+    </p>
+  </footer>
+</section>
+
+</main>
+
+<script src="js/main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
