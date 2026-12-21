@@ -3,7 +3,7 @@
   <canvas class="contact__wave" id="wave-contact" aria-hidden="true"></canvas>
   <div class="wrap contact__in">
     <div class="contact__main" data-rv>
-      <h2 class="h2 contact__h" id="h-kontakt">Sprechen wir über Ihre Website.</h2>
+      <h2 class="h2 contact__h" id="h-kontakt"><span class="contact__hl">Sprechen wir über</span><span class="rot rot--k"><span class="vh">Ihre Website</span><span class="acc rot__w" id="rot-kontakt" aria-hidden="true">Ihre Website</span><i class="rot__c" aria-hidden="true"></i></span>.</h2>
       <p class="contact__lead">Im ersten Gespräch klären wir, was Ihre Website leisten soll und welcher Weg zu Ihrem Budget passt. Das Gespräch ist unverbindlich und findet bei uns in Gröbenzell oder online statt.</p>
       <dl class="cdata">
         <div><dt>Büro</dt><dd><a href="tel:+4981423056285">08142 / 3056-285</a></dd></div>
@@ -29,21 +29,45 @@
   </div>
 
   <footer class="foot wrap">
-    <a class="logo" href="{{u:}}">
-      <img src="{{a:assets/logo-fairwilly.svg}}" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>
-    </a>
-    <nav class="foot__nav" aria-label="Seiten">
+    <div class="foot__brand">
+      <a class="logo" href="{{u:}}">
+        <img src="{{a:assets/logo-fairwilly.svg}}" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>
+      </a>
+      <address class="foot__adr">
+        Fairwilly<br>
+        Industriestraße 31<br>
+        82194 Gröbenzell bei München<br>
+        <a href="tel:+4981423056285">08142 / 3056-285</a><br>
+        <a href="mailto:post@fairwilly.de">post@fairwilly.de</a>
+      </address>
+      <a class="foot__route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Industriestra%C3%9Fe%2031%2C%2082194%20Gr%C3%B6benzell" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a5.2 5.2 0 0 0-5.2 5.2C2.8 9.1 8 16 8 16s5.2-6.9 5.2-10.8A5.2 5.2 0 0 0 8 0Zm0 7.3a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2Z"/></svg>
+        Route hierher in Google Maps
+      </a>
+    </div>
+    <nav class="foot__col" aria-label="Seiten">
+      <p class="foot__ct">Seiten</p>
       <a href="{{u:dienstleistung/}}">Leistungen</a>
       <a href="{{u:dienstleistung/headless-cms/}}">Headless CMS</a>
       <a href="{{u:dienstleistung/dsgvo-report/}}">DSGVO-Report</a>
       <a href="{{u:projektreferenzen/}}">Referenzen</a>
       <a href="{{u:ueber-uns/}}">Über uns</a>
+      <a href="{{u:kontakt/}}">Kontakt</a>
     </nav>
-    <address class="foot__line">Fairwilly, Industriestraße 31, 82194 Gröbenzell bei München, Telefon 08142 / 3056-285</address>
-    <p class="foot__links">
-      <button class="foot__motion" id="motion-foot" type="button" aria-pressed="false">Bewegung anhalten</button>
+    <div class="foot__col">
+      <p class="foot__ct">Rechtliches</p>
       <a href="https://www.fairwilly.de/de/impressum/">Impressum</a>
       <a href="https://www.fairwilly.de/de/datenschutz/">Datenschutz</a>
-    </p>
+    </div>
+    <div class="foot__bottom">
+      <button class="foot__motion" id="motion-foot" type="button" aria-pressed="false">
+        <svg class="mico" viewBox="0 0 16 16" aria-hidden="true">
+          <rect class="mico__p" x="3.5" y="2.5" width="3.5" height="11" rx="1.1"/>
+          <rect class="mico__p" x="9" y="2.5" width="3.5" height="11" rx="1.1"/>
+          <path class="mico__r" d="M4.5 2.6 13.2 8l-8.7 5.4Z"/>
+        </svg>
+        <span data-mt>Bewegung anhalten</span>
+      </button>
+    </div>
   </footer>
 </section>

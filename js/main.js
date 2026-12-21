@@ -8,7 +8,6 @@
   root.classList.add('js');
 
   var reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var finePointer = win.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var TAU = Math.PI * 2;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -42,9 +41,8 @@
     var s = this;
     s.cv = cv; s.ctx = cv.getContext('2d'); s.cfg = cfg;
     s.t = cfg.t0 || 0; s.d = cfg.d || 0; s.shift = 0;
-    s.px = 0; s.py = 0; s.tx = 0; s.ty = 0; s.ps = 0; s.pt = 0;
-    s.rip = []; s.vis = false; s.raf = 0; s.last = 0;
-    s.w = 0; s.h = 0; s.dpr = 1; s.k = 1; s.S = 72; s.set = null; s.noise = [];
+    s.vis = false; s.raf = 0; s.last = 0;
+    s.w = 0; s.h = 0; s.dpr = 1; s.k = 1; s.S = 34; s.set = null; s.noise = [];
     s.tick = function (now) {
       s.raf = 0;
       /* Bildschirme mit 120 oder 144 Hz: nicht öfter als rund 70-mal pro Sekunde zeichnen */
@@ -52,8 +50,6 @@
       var dt = s.last ? Math.min(.05, (now - s.last) / 1000) : .016;
       s.last = now;
       s.t += dt * (cfg.speed || 1);
-      s.px += (s.tx - s.px) * .16; s.py += (s.ty - s.py) * .16;
-      s.ps += (s.pt - s.ps) * .07;
       s.draw();
       s.run();
     };
@@ -67,9 +63,7 @@
     s.dpr = Math.min(win.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / (cw * ch)));
     s.w = Math.round(cw * s.dpr); s.h = Math.round(ch * s.dpr);
     s.cv.width = s.w; s.cv.height = s.h;
-    /* Stützpunkte je Linie: S für weiche Kurven im Normalfall, SH nur solange eine Klick-Welle läuft.
-       Wenige Punkte halten das Zeichnen billig, die Kurven bleiben rund. */
-    s.SH = cw < 700 ? 44 : 76;
+    /* Stützpunkte je Linie. Wenige Punkte halten das Zeichnen billig, die Kurven bleiben rund. */
     s.S = cw < 700 ? 20 : 34;
     s.k = clamp(parseFloat(win.getComputedStyle(root).fontSize) / 16, 1, 1.7);
     var set = (s.cfg.narrow && cw < 768) ? s.cfg.narrow : s.cfg.ribbons;
@@ -82,18 +76,15 @@
         return a;
       });
     }
-    s.ya = new Float32Array(s.SH + 1); s.yb = new Float32Array(s.SH + 1); s.xs = new Float32Array(s.SH + 1); s.xn = new Float32Array(s.SH + 1); s.yy = new Float32Array(s.SH + 1);
+    s.ya = new Float32Array(s.S + 1); s.yb = new Float32Array(s.S + 1); s.xs = new Float32Array(s.S + 1); s.xn = new Float32Array(s.S + 1); s.yy = new Float32Array(s.S + 1);
     s.draw();
   };
 
   Wave.prototype.draw = function () {
-    var s = this, ctx = s.ctx, W = s.w, H = s.h, S, cfg = s.cfg, xs = s.xs, yy = s.yy;
+    var s = this, ctx = s.ctx, W = s.w, H = s.h, S = s.S, cfg = s.cfg, xs = s.xs, yy = s.yy;
     if (!W) return;
-    var t = s.t + s.shift, d = s.d, r, i, j, x, y, u, nz, dx, dy, g, k, rp, age, front, R, al;
-    var sig = Math.min(W * .12, 170 * s.dpr), inv = 1 / (2 * sig * sig), fall = H * .2, push = H * .055 * s.ps, soft = 10 * s.dpr;
-    var GR = cfg.grey || GREY, dim = cfg.dim == null ? .3 : cfg.dim, now = s.t, pal = PAL[cfg.dark ? 'dark' : 'light'], grad, sh;
-    for (k = s.rip.length - 1; k >= 0; k--) if (now - s.rip[k].t > 3.2) s.rip.splice(k, 1);
-    S = s.rip.length ? s.SH : s.S;
+    var t = s.t + s.shift, d = s.d, r, i, j, x, y, u, nz, g, R, al;
+    var GR = cfg.grey || GREY, dim = cfg.dim == null ? .3 : cfg.dim, pal = PAL[cfg.dark ? 'dark' : 'light'], grad, sh;
     ctx.clearRect(0, 0, W, H);
     ctx.lineWidth = (cfg.lw || 1) * s.dpr * s.k;
     for (r = 0; r < s.set.length; r++) {
@@ -117,24 +108,11 @@
           x = xs[j];
           y = s.ya[j] + (s.yb[j] - s.ya[j]) * u;
           if (d > .001) y += d * H * (nz.amp * Math.sin(TAU * nz.k * s.xn[j] + nz.ph + t * nz.w) + nz.off);
-          if (s.ps > .002) {
-            dx = x - s.px; g = Math.exp(-dx * dx * inv);
-            if (g > .004) { dy = y - s.py; y += push * g * Math.exp(-Math.abs(dy) / fall) * (dy / (Math.abs(dy) + soft)); }
-          }
-          for (k = 0; k < s.rip.length; k++) {
-            rp = s.rip[k]; age = now - rp.t;
-            front = Math.abs(x - rp.x) - age * 620 * s.dpr;
-            y += 15 * s.dpr * Math.exp(-age * 1.35) * Math.exp(-(front * front) / (2 * 70 * 70 * s.dpr * s.dpr)) * Math.sin(front * .045 / s.dpr);
-          }
           yy[j] = y;
         }
         ctx.moveTo(xs[0], yy[0]);
-        if (S === s.S) {
-          for (j = 1; j < S; j++) ctx.quadraticCurveTo(xs[j], yy[j], (xs[j] + xs[j + 1]) * .5, (yy[j] + yy[j + 1]) * .5);
-          ctx.lineTo(xs[S], yy[S]);
-        } else {
-          for (j = 1; j <= S; j++) ctx.lineTo(xs[j], yy[j]);
-        }
+        for (j = 1; j < S; j++) ctx.quadraticCurveTo(xs[j], yy[j], (xs[j] + xs[j + 1]) * .5, (yy[j] + yy[j + 1]) * .5);
+        ctx.lineTo(xs[S], yy[S]);
         ctx.stroke();
       }
     }
@@ -154,21 +132,11 @@
   };
   Wave.prototype.stop = function () { var s = this; if (s.raf) { win.cancelAnimationFrame(s.raf); s.raf = 0; } };
   Wave.prototype.show = function (v) { var s = this; s.vis = v; if (v) { s.last = 0; s.run(); } else s.stop(); };
-  Wave.prototype.point = function (e) {
-    var s = this, b = s.cv.getBoundingClientRect();
-    s.tx = (e.clientX - b.left) * s.dpr; s.ty = (e.clientY - b.top) * s.dpr;
-    if (s.pt === 0 && s.ps < .02) { s.px = s.tx; s.py = s.ty; }
-    s.pt = 1;
-  };
-  Wave.prototype.ripple = function (e) {
-    var s = this, b = s.cv.getBoundingClientRect();
-    if (s.rip.length < 3) s.rip.push({ x: (e.clientX - b.left) * s.dpr, t: s.t });
-  };
 
   function E(b, a1, k1, w1, p1, a2, k2, w2, p2) { return { b: b, a1: a1, k1: k1, w1: w1, p1: p1, a2: a2, k2: k2, w2: w2, p2: p2 }; }
 
   var waves = [];
-  function makeWave(id, cfg, host) {
+  function makeWave(id, cfg) {
     var cv = $(id); if (!cv || !cv.getContext) return null;
     var w = new Wave(cv, cfg);
     waves.push(w);
@@ -177,11 +145,6 @@
     } else { w.show(true); }
     if ('ResizeObserver' in win) new ResizeObserver(function () { w.size(); }).observe(cv);
     else win.addEventListener('resize', function () { w.size(); });
-    if (host && finePointer) {
-      host.addEventListener('pointermove', function (e) { if (!paused) w.point(e); }, { passive: true });
-      host.addEventListener('pointerleave', function () { w.pt = 0; }, { passive: true });
-      host.addEventListener('pointerdown', function (e) { if (!paused && !e.target.closest('a,button,input,label,summary')) w.ripple(e); }, { passive: true });
-    }
     return w;
   }
 
@@ -202,7 +165,7 @@
         { n: 16, sh: .82, al: .46, a: E(.14, .035, .9, .22, .5, .012, 1.6, .3, 1.2), b: E(.21, .03, 1.0, .18, 1.6, .012, 1.3, .26, .2) },
         { n: 14, sh: 1.1, al: .6, a: E(.06, .03, .8, .16, 4.4, .01, 2.0, .28, .4), b: E(.115, .035, .65, .2, 5.2, .01, 1.4, .22, 3.0) }
       ]
-    }, heroEl);
+    });
 
     waveScan = makeWave('wave-scan', {
       seed: 23, speed: 1.1, lw: .9, d: 1, dark: true, grey: [196, 200, 192], dim: .15,
@@ -210,7 +173,7 @@
         { n: 26, sh: 1, al: .6, a: E(.36, .07, .8, .3, 1.2, .02, 1.8, .4, .3), b: E(.56, .07, .9, .26, 2.6, .02, 1.5, .36, 1.9) },
         { n: 20, sh: 1.08, al: .42, a: E(.5, .06, 1.0, .28, 3.9, .02, 2.0, .42, 2.2), b: E(.66, .06, .85, .32, 5.0, .02, 1.6, .34, .9) }
       ]
-    }, $('scan-panel'));
+    });
 
     makeWave('wave-contact', {
       seed: 5, speed: .8, lw: .9, dark: true, fadeLeft: .66, t0: 40,
@@ -218,7 +181,7 @@
         { n: 28, sh: 1, al: .42, a: E(.3, .2, .5, .16, 1.1, .05, 1.6, .25, .9), b: E(.62, .2, .6, .2, 2.2, .05, 1.3, .22, 2.4) },
         { n: 22, sh: 1.08, al: .3, a: E(.5, .18, .62, .19, 4.0, .05, 1.4, .3, 1.5), b: E(.78, .14, .7, .15, 5.1, .05, 1.1, .24, .1) }
       ]
-    }, $('kontakt'));
+    });
     curQ = -1; update();
   }
 
@@ -230,14 +193,17 @@
     motionBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', paused ? 'true' : 'false');
       var txt = paused ? 'Bewegung starten' : 'Bewegung anhalten';
-      if (b.id === 'motion') b.setAttribute('aria-label', txt); else b.textContent = txt;
+      var sp = b.querySelector('[data-mt]');
+      if (b.id === 'motion') b.setAttribute('aria-label', txt);
+      else if (sp) sp.textContent = txt;
+      else b.textContent = txt;
     });
   }
   function motionSet(still) {
     paused = still;
     root.classList.toggle('is-still', still);
     store('fw-still', still ? '1' : '0');
-    waves.forEach(function (w) { w.pt = 0; w.ps = 0; w.rip.length = 0; if (still) { w.stop(); w.draw(); } else { w.last = 0; w.run(); } });
+    waves.forEach(function (w) { if (still) { w.stop(); w.draw(); } else { w.last = 0; w.run(); } });
     if (still && heroIn) { heroIn.style.transform = ''; heroIn.style.opacity = ''; }
     if (still) rotRest(); else rotWake();
     motionUi();
@@ -386,26 +352,38 @@
      Screenreader lesen immer „fair“, bei angehaltener Bewegung steht das Wort still. */
   /* Jedes Wort muss im Satz „Websites, … gebaut.“ aufgehen. Deshalb kein „schnell“:
      Das liest sich als schnell hingebaut, nicht als schnell geladen. */
+  /* Wechselnde Woerter. Laeuft an mehreren Stellen: im Hero und in der Kontakt-Ueberschrift.
+     Jede Stelle ruht, solange ihr Abschnitt nicht im Bild ist. */
   var WORDS = ['fair', 'individuell', 'sorgfältig', 'sicher', 'DSGVO-konform'];
-  var rot = $('rot'), rotBox = rot && rot.parentNode, rotI = 0, rotMode = 0, rotTimer = 0, heroVis = true;
-  function rotNext(ms) { win.clearTimeout(rotTimer); rotTimer = win.setTimeout(rotStep, ms); }
-  function rotStep() {
-    if (!rot || paused || !heroVis || doc.hidden) return;
-    var cur = rot.textContent, word;
-    if (rotMode === 0) { rotMode = 1; rotBox.classList.add('is-typing'); }
-    if (rotMode === 1) {
-      if (cur.length) { rot.textContent = cur.slice(0, -1); return rotNext(34); }
-      rotI = (rotI + 1) % WORDS.length; rotMode = 2; return rotNext(260);
-    }
-    word = WORDS[rotI];
-    if (cur.length < word.length) { rot.textContent = word.slice(0, cur.length + 1); return rotNext(62 + (cur.length % 3) * 22); }
-    rotMode = 0; rotBox.classList.remove('is-typing'); rotNext(2600);
+  var KWORDS = ['Ihre Website', 'Ihren ersten Eindruck', 'Ihr Auftreten im Netz', 'Ihre Sichtbarkeit'];
+  var rots = [];
+  function makeRot(id, words, host, schwelle) {
+    var el = $(id); if (!el) return;
+    var r = { el: el, box: el.parentNode, words: words, i: 0, mode: 0, timer: 0, vis: true };
+    r.next = function (ms) { win.clearTimeout(r.timer); r.timer = win.setTimeout(r.step, ms); };
+    r.step = function () {
+      if (paused || !r.vis || doc.hidden) return;
+      var cur = r.el.textContent, word;
+      if (r.mode === 0) { r.mode = 1; r.box.classList.add('is-typing'); }
+      if (r.mode === 1) {
+        if (cur.length) { r.el.textContent = cur.slice(0, -1); return r.next(34); }
+        r.i = (r.i + 1) % r.words.length; r.mode = 2; return r.next(260);
+      }
+      word = r.words[r.i];
+      if (cur.length < word.length) { r.el.textContent = word.slice(0, cur.length + 1); return r.next(62 + (cur.length % 3) * 22); }
+      r.mode = 0; r.box.classList.remove('is-typing'); r.next(2600);
+    };
+    r.rest = function () { win.clearTimeout(r.timer); r.el.textContent = r.words[r.i]; r.mode = 0; r.box.classList.remove('is-typing'); };
+    r.wake = function () { if (!paused && r.vis) r.next(2200); };
+    rots.push(r);
+    if (host && 'IntersectionObserver' in win) {
+      new IntersectionObserver(function (en) { r.vis = en[0].isIntersecting; if (r.vis) r.wake(); else r.rest(); }, { threshold: schwelle || 0 }).observe(host);
+    } else r.wake();
   }
-  function rotRest() { win.clearTimeout(rotTimer); if (!rot) return; rot.textContent = WORDS[rotI]; rotMode = 0; rotBox.classList.remove('is-typing'); }
-  function rotWake() { if (rot && !paused && heroVis) rotNext(2200); }
-  if (rot && heroEl && 'IntersectionObserver' in win) {
-    new IntersectionObserver(function (en) { heroVis = en[0].isIntersecting; if (heroVis) rotWake(); else rotRest(); }, { threshold: .2 }).observe(heroEl);
-  } else rotWake();
+  function rotRest() { rots.forEach(function (r) { r.rest(); }); }
+  function rotWake() { rots.forEach(function (r) { r.wake(); }); }
+  makeRot('rot', WORDS, heroEl, .2);
+  makeRot('rot-kontakt', KWORDS, $('kontakt'), 0);
   doc.addEventListener('visibilitychange', function () { if (doc.hidden) rotRest(); else rotWake(); });
 
   /* ------------------------------------------------------------------------
