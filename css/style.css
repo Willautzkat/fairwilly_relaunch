@@ -440,11 +440,16 @@ button,input{font:inherit;color:inherit}
 .alle{margin-top:clamp(3rem,6vw,5rem)}
 .alle__h{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
 .alle__lead{margin-top:.375rem;color:var(--c-muted);font-size:var(--fs-small)}
-.alle__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.625rem;margin-top:1.5rem}
-.alle__grid li{position:relative;display:flex;align-items:flex-end;min-height:5.5rem;padding:.875rem .875rem .8125rem;overflow:hidden;border:1px solid var(--c-line-strong);border-radius:var(--r-sm);background:var(--c-bg)}
-.alle__i{position:absolute;top:-.625rem;right:.375rem;font:var(--fw-d) 3.75rem/1 var(--ff-display);letter-spacing:-.04em;color:var(--c-line-strong);transition:color var(--t-fast);pointer-events:none}
-.alle__grid li:hover .alle__i{color:var(--g-tb)}
-.alle__n{position:relative;font-size:.875rem;line-height:1.35;font-weight:500;hyphens:auto}
+/* Verzeichnis: ein Buchstabe je Gruppe statt einer je Name. Spalten statt Raster,
+   damit die Gruppen unzerschnitten bleiben und nichts in die Hoehe gezogen wird. */
+.alle__idx{columns:4;column-gap:2.25rem;margin-top:1.5rem}
+@media (max-width:64rem){.alle__idx{columns:3}}
+@media (max-width:48rem){.alle__idx{columns:2}}
+@media (max-width:30rem){.alle__idx{columns:1}}
+.grp{break-inside:avoid;margin-bottom:1.25rem}
+.grp__b{display:block;padding-bottom:.3125rem;border-bottom:1px solid var(--c-line-strong);font:500 .8125rem/1 var(--ff-mono);letter-spacing:.08em;color:var(--g-tb)}
+.grp ul{margin-top:.25rem}
+.grp li{padding:.3125rem 0;font-size:.875rem;line-height:1.4;font-weight:500;hyphens:auto}
 
 /* ---------- Über uns ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
