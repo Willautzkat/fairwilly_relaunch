@@ -1,4 +1,5 @@
 <section class="phead" aria-labelledby="t-dsgvo">
+  <canvas class="phead__wave" id="wave-kopf" aria-hidden="true"></canvas>
   <div class="wrap">
     <nav aria-label="Sie sind hier"><ol class="crumbs"><li><a href="{{u:}}">Startseite</a></li><li aria-current="page">DSGVO-Report</li></ol></nav>
     <h1 class="h1" id="t-dsgvo">DSGVO-Report: Wissen, wo Ihre Website steht.</h1>
@@ -34,36 +35,39 @@
       <p class="lead">Alle Preise netto. Die Umsetzung der Maßnahmen können Sie in jedem Paket dazubuchen, sie wird nach Aufwand berechnet.</p>
     </div>
     <ul class="packs" data-rv>
-      <li>
+      <li class="pack">
         <h3>Report Starter</h3>
-        <p class="packs__price">169&nbsp;€</p>
-        <p class="packs__unit">netto, einmalig</p>
-        <ul class="packs__list">
-          <li>1 Report als PDF per E-Mail</li>
-          <li>Persönliches Gespräch am Telefon, 30 Minuten</li>
-          <li>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</li>
+        <p class="pack__price"><span class="pack__num">169</span>&nbsp;€</p>
+        <p class="pack__unit">netto, einmalig</p>
+        <ul class="pack__list">
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>1 Report als PDF per E-Mail</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Persönliches Gespräch am Telefon, 30 Minuten</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</span></li>
         </ul>
+        <a class="btn btn--ghost btn--sm pack__cta" href="#kontakt">Starter anfragen</a>
       </li>
-      <li>
+      <li class="pack pack--stark">
         <h3>Report Profi</h3>
-        <p class="packs__price">269&nbsp;€</p>
-        <p class="packs__unit">netto, einmalig</p>
-        <ul class="packs__list">
-          <li>2 Reports als PDF per E-Mail, zu Beginn und zum Abschluss</li>
-          <li>Persönliches Gespräch per Videochat, 45 Minuten</li>
-          <li>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</li>
+        <p class="pack__price"><span class="pack__num">269</span>&nbsp;€</p>
+        <p class="pack__unit">netto, einmalig</p>
+        <ul class="pack__list">
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>2 Reports als PDF per E-Mail, zu Beginn und zum Abschluss</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Persönliches Gespräch per Videochat, 45 Minuten</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</span></li>
         </ul>
+        <a class="btn btn--green btn--sm pack__cta" href="#kontakt">Profi anfragen</a>
       </li>
-      <li>
+      <li class="pack">
         <h3>Report Expert</h3>
-        <p class="packs__price">69&nbsp;€</p>
-        <p class="packs__unit">netto, im Monat</p>
-        <ul class="packs__list">
-          <li>1 Report im Monat als PDF per E-Mail</li>
-          <li>Persönliches Gespräch per Videochat, 15 Minuten im Monat</li>
-          <li>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</li>
-          <li>Im Abo, Laufzeit 3 Monate, Abrechnung quartalsweise im Voraus</li>
+        <p class="pack__price"><span class="pack__num">69</span>&nbsp;€</p>
+        <p class="pack__unit">netto, im Monat</p>
+        <ul class="pack__list">
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>1 Report im Monat als PDF per E-Mail</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Persönliches Gespräch per Videochat, 15 Minuten im Monat</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Sofortige E-Mail, wenn sich Ihr Risiko-Score ändert</span></li>
+          <li><svg class="pack__ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-check"/></svg><span>Im Abo, Laufzeit 3 Monate, Abrechnung quartalsweise im Voraus</span></li>
         </ul>
+        <a class="btn btn--ghost btn--sm pack__cta" href="#kontakt">Expert anfragen</a>
       </li>
     </ul>
   </div>

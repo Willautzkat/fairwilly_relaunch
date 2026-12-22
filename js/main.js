@@ -151,7 +151,7 @@
   var heroEl = $('top'), heroIn = $('hero-in');
   /* Die Linien entstehen erst nach dem ersten Bild der Seite. So steht der Text sofort,
      und das Zeichnen hält den Aufbau nicht auf. */
-  var waveHero = null, waveScan = null;
+  var waveHero = null;
   function startWaves() {
     waveHero = makeWave('wave-hero', {
       seed: 11, speed: .85, lw: .9,
@@ -167,11 +167,17 @@
       ]
     });
 
-    waveScan = makeWave('wave-scan', {
-      seed: 23, speed: 1.1, lw: .9, d: 1, dark: true, grey: [196, 200, 192], dim: .15,
+
+    /* Seitenkopf der Unterseiten: dieselben Linien, langsamer und blasser */
+    makeWave('wave-kopf', {
+      seed: 17, speed: .55, lw: .9, fadeLeft: .58,
       ribbons: [
-        { n: 26, sh: 1, al: .6, a: E(.36, .07, .8, .3, 1.2, .02, 1.8, .4, .3), b: E(.56, .07, .9, .26, 2.6, .02, 1.5, .36, 1.9) },
-        { n: 20, sh: 1.08, al: .42, a: E(.5, .06, 1.0, .28, 3.9, .02, 2.0, .42, 2.2), b: E(.66, .06, .85, .32, 5.0, .02, 1.6, .34, .9) }
+        { n: 24, sh: 1, al: .5, a: E(.34, .16, .5, .13, 1.8, .04, 1.6, .2, .6), b: E(.62, .15, .58, .16, 3.1, .04, 1.3, .18, 2.2) },
+        { n: 18, sh: 1.08, al: .34, a: E(.56, .14, .6, .15, 4.2, .04, 1.4, .22, 1.4), b: E(.8, .12, .66, .13, 5.3, .04, 1.1, .19, .3) }
+      ],
+      narrow: [
+        { n: 14, sh: 1, al: .45, a: E(.3, .09, .72, .15, 1.8, .03, 1.7, .22, .6), b: E(.56, .08, .84, .18, 3.1, .03, 1.4, .2, 2.2) },
+        { n: 10, sh: 1.08, al: .3, a: E(.52, .08, .86, .17, 4.2, .03, 1.5, .24, 1.4), b: E(.74, .07, .72, .15, 5.3, .03, 1.2, .2, .3) }
       ]
     });
 
@@ -215,11 +221,10 @@
      Scrollen: Hero weicht leise zurück, Menü zeigt den Abschnitt,
      die DSGVO-Szene läuft genau mit, ohne Nachlauf.
      ------------------------------------------------------------------------ */
-  var track = $('scan-track'), panel = $('scan-panel'), beam = $('scan-beam'), scoreBox = doc.querySelector('.score'), scoreEl = $('score'), countEl = $('scan-n');
-  var scaleLis = all('#scale li'), checkLis = all('#checks li');
-  var pinMQ = win.matchMedia('(min-width: 64rem) and (min-height: 38rem)');
-  var LET = ['G', 'G', 'F', 'E', 'D', 'C', 'B', 'A'];
-  var M = { top: 0, h: 0, mid: 0, vh: 0, pin: false, pw: 0, heroH: 0 }, curN = -1, curQ = -1;
+  var track = $('scan-track'), panel = $('mock'), beam = $('scan-beam'), ergEl = $('scan-erg'), countEl = $('scan-n');
+  var markLis = all('#mock .mark'), checkLis = all('#checks li');
+  var pinMQ = win.matchMedia('(min-width: 64rem) and (min-height: 36rem)');
+  var M = { top: 0, h: 0, mid: 0, vh: 0, pin: false, pw: 0, ph: 0, heroH: 0 }, curN = -1, curQ = -1;
 
   var headEl = $('head'), darkEls = all('.scan, .contact'), darkR = [], headMid = 42, headH = 84, isDark = false;
 
@@ -264,7 +269,7 @@
     var y = win.pageYOffset, r, p;
     M.vh = win.innerHeight; M.pin = pinMQ.matches;
     if (track) { r = track.getBoundingClientRect(); M.top = r.top + y; M.h = r.height; }
-    if (panel) { p = panel.getBoundingClientRect(); M.pw = p.width; if (!M.pin) M.mid = p.top + y + p.height / 2; }
+    if (panel) { p = panel.getBoundingClientRect(); M.pw = p.width; M.ph = p.height; if (!M.pin) M.mid = p.top + y + p.height / 2; }
     if (heroEl) M.heroH = heroEl.offsetHeight;
     darkR = darkEls.map(function (s) { var b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; });
     if (headEl) { headH = headEl.offsetHeight; headMid = headH / 2; }
@@ -273,22 +278,34 @@
 
   function scanApply(y) {
     if (!track || !M.h) return;
-    var p = M.pin ? (y - M.top) / Math.max(1, M.h - M.vh) : (y + M.vh * .64 - M.mid) / (M.vh * .5);
-    var q = clamp((clamp(p, 0, 1) - .05) / .83, 0, 1);
+    /* Zwei Fälle. Hängt der Abschnitt fest (grosse Fenster), läuft alles über die feste
+       Strecke: kurze Ruhe, dann die sieben Stellen, dann steht das Ergebnis noch eine
+       Weile da. Hängt er nicht fest (Handy, Tablet, schmale Fenster), läuft es über den
+       Weg, den die Grafik durchs Bild wandert — und ist fertig, solange sie gut zu sehen ist. */
+    var p, q, oben, weg;
+    if (M.pin) {
+      p = (y - M.top) / Math.max(1, M.h - M.vh);
+      q = clamp((clamp(p, 0, 1) - .06) / .62, 0, 1);
+    } else {
+      oben = M.mid - M.ph / 2 - y;
+      weg = M.vh * .85;
+      q = clamp((M.vh * .95 - oben) / Math.max(1, weg), 0, 1);
+      p = q;
+    }
     if (q !== curQ) {
       curQ = q;
-      if (waveScan) { waveScan.d = 1 - q * q * (3 - 2 * q); if (paused) waveScan.draw(); }
-      if (beam) beam.style.transform = 'translate3d(' + (q * M.pw).toFixed(1) + 'px,0,0)';
-      if (panel) panel.classList.toggle('is-scanning', q > .01 && q < .995);
+      if (beam) {
+        beam.style.transform = 'translate3d(0,' + (-120 + q * 740).toFixed(1) + '%,0)';
+        beam.style.opacity = q > .995 ? 0 : 1;
+      }
+      if (ergEl) ergEl.classList.toggle('is-on', q > .995);
     }
-    var n = Math.floor(q * 7 + 1e-4), i;
+    var n = Math.min(7, Math.floor(q * 7.35)), i;
     if (n === curN) return;
     curN = n;
     for (i = 0; i < checkLis.length; i++) checkLis[i].classList.toggle('is-on', i < n);
-    scoreEl.textContent = LET[n];
+    for (i = 0; i < markLis.length; i++) markLis[i].classList.toggle('is-on', i < n);
     if (countEl) countEl.textContent = n;
-    scoreBox.classList.toggle('is-a', n === 7);
-    for (i = 0; i < scaleLis.length; i++) scaleLis[i].classList.toggle('is-on', scaleLis[i].textContent === LET[n]);
   }
 
   function navApply(y) {

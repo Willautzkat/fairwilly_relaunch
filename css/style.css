@@ -95,6 +95,7 @@
   --sh-press:inset .125rem .1875rem .375rem rgba(17,20,17,.28);
   --sh-inset:inset .0625rem .125rem .25rem rgba(17,20,17,.1);
   --sh-ik:.1875rem .3125rem .625rem -.3125rem rgba(17,20,17,.45);
+  --sh-card:.375rem .625rem 1.75rem -.875rem rgba(17,20,17,.32);
 
   /* Bewegung */
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -245,7 +246,10 @@ button,input{font:inherit;color:inherit}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
-.phead{padding:calc(var(--head-h) + clamp(3.5rem,8vw,6.5rem)) 0 calc(var(--tab-h) + clamp(2.75rem,5vw,4.5rem));background:var(--c-bg)}
+.phead{position:relative;overflow:hidden;padding:calc(var(--head-h) + clamp(3.5rem,8vw,6.5rem)) 0 calc(var(--tab-h) + clamp(2.75rem,5vw,4.5rem));background:var(--c-bg)}
+/* Dieselben Linien wie im Hero, blasser und langsamer. Links ausgeblendet, damit der Text frei bleibt. */
+.phead__wave{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.phead .wrap{position:relative;z-index:1}
 .phead .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:1.125rem}
 .h1{font:var(--fw-d) clamp(2.125rem,1.5rem + 3vw,3.875rem)/1.06 var(--ff-display);letter-spacing:var(--ls-d);text-wrap:balance;max-width:17em}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;font-size:var(--fs-small);color:var(--c-muted)}
@@ -325,13 +329,22 @@ button,input{font:inherit;color:inherit}
 /* DSGVO-Report: Prüfpunkte und Pakete */
 .listing{columns:2;column-gap:var(--gap);border-bottom:1px solid var(--c-line-strong)}
 .listing li{display:flex;align-items:center;break-inside:avoid;padding:.75rem 0;border-top:1px solid var(--c-line-strong);font-weight:500}
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.packs>li{display:flex;flex-direction:column;gap:.375rem;padding-top:1.5rem;border-top:1px solid var(--c-line-strong)}
-.packs h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em;margin-bottom:.75rem}
-.packs__price{font:var(--fw-d) clamp(2.25rem,4vw,3.25rem)/1 var(--ff-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.packs__unit{font-size:var(--fs-small);color:var(--c-muted);margin-bottom:.75rem}
-.packs__list{max-width:26em;color:var(--c-muted);font-size:.9375rem;line-height:1.5}
-.packs__list li{padding:.625rem 0;border-top:1px solid var(--c-line)}
+/* Pakete: erhabene Karten, Licht von links oben. Die mittlere steht dunkel hervor. */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.pack{display:flex;flex-direction:column;padding:clamp(1.5rem,2.4vw,2.125rem);border:1px solid var(--c-line-strong);border-radius:var(--r-lg);background:var(--c-bg);box-shadow:var(--sh-card)}
+.pack h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
+.pack__price{display:flex;align-items:baseline;gap:.1875rem;margin-top:1rem;font:var(--fw-d) 1.5rem/1 var(--ff-display);font-variant-numeric:tabular-nums}
+.pack__num{font-size:clamp(2.5rem,4.4vw,3.5rem);letter-spacing:-.04em}
+.pack__unit{margin-top:.375rem;font-size:var(--fs-small);color:var(--c-muted)}
+.pack__list{margin:1.25rem 0 1.5rem;font-size:.9375rem;line-height:1.5;color:var(--c-muted)}
+.pack__list li{display:flex;gap:.625rem;padding:.6875rem 0;border-top:1px solid var(--c-line)}
+.pack__ck{flex:none;width:1.0625rem;height:1.0625rem;margin-top:.125rem;color:var(--g-tb)}
+.pack__cta{margin-top:auto;align-self:flex-start}
+.pack--stark{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-white)}
+.pack--stark .pack__unit,.pack--stark .pack__list{color:var(--c-muted-dark)}
+.pack--stark .pack__list li{border-top-color:var(--c-line-dark)}
+.pack--stark .pack__ck{color:var(--g-db)}
+@media (prefers-reduced-motion:no-preference){.pack{transition:box-shadow var(--t-fast)}}
 
 /* Leistungen: sechs Felder, nur von Linien getrennt */
 .cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap)}
@@ -391,31 +404,44 @@ button,input{font:inherit;color:inherit}
 .scan__price{font-size:var(--fs-small);line-height:1.5;color:var(--c-muted-dark)}
 .scan__price a{display:inline-flex;align-items:center;min-height:1.5rem;color:var(--c-white);text-decoration:underline;text-decoration-color:var(--g-db);text-underline-offset:.35em;transition:text-decoration-color var(--t-fast)}
 .scan__price a:hover{text-decoration-color:var(--c-white)}
-.scan__panel{position:relative;aspect-ratio:1/1;max-height:32rem;width:100%;border-radius:var(--r-lg);border:1px solid var(--c-line-dark);overflow:hidden;
-  background:linear-gradient(var(--c-grid-dark) 1px,transparent 1px) 0 -1px/100% 12.5%,linear-gradient(90deg,var(--c-grid-dark) 1px,transparent 1px) -1px 0/12.5% 100%,var(--c-ink-2)}
-.scan__wave{position:absolute;inset:0;width:100%;height:100%}
-.scan__beam{position:absolute;top:0;bottom:0;left:0;width:.09375rem;margin-left:-.046875rem;background:linear-gradient(180deg,transparent,var(--g-da) 18%,var(--g-db) 82%,transparent);box-shadow:0 0 1.75rem .375rem var(--g-glow);opacity:0;transition:opacity .35s}
-.scan__panel.is-scanning .scan__beam{opacity:.9}
-.scan__cap,.scan__count{position:absolute;left:1.125rem;font:400 var(--fs-mini)/1.3 var(--ff-mono);color:var(--c-muted-dark)}
-.scan__cap{top:1rem}
-.scan__count{bottom:1.125rem;font-variant-numeric:tabular-nums}
-.scan__count span{color:var(--g-da)}
-.score{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;width:min(42%,11.5rem);aspect-ratio:1/1;border-radius:var(--r-lg)}
-.score__letter{font:500 clamp(3.5rem,8vw,6rem)/1 var(--ff-mono);letter-spacing:-.04em;color:var(--c-white);transition:color .3s}
-.score.is-a .score__letter{color:var(--g-da)}
-.score__sub{font:400 var(--fs-mini)/1.3 var(--ff-mono);color:var(--c-muted-dark)}
-.scale{position:absolute;right:1.125rem;bottom:.875rem;display:flex;gap:.1875rem}
-.scale li{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.3125rem;font:500 .6875rem/1 var(--ff-mono);color:var(--c-muted-dark);background:var(--c-ink-3);transition:background-color .2s,color .2s}
-.scale li.is-on{background:var(--c-white);color:var(--c-ink)}
-.scale li:first-child.is-on{background:var(--g-fill)}
+/* Die geprüfte Beispielseite: Browserfenster, Prüfstrahl, sieben Fundstellen */
+.mock{position:relative;width:100%;aspect-ratio:4/3.1;overflow:hidden;border-radius:var(--r-lg);background:var(--c-ink-2);box-shadow:var(--sh-ik)}
+.mock__bar{position:absolute;left:0;right:0;top:0;height:11%;display:flex;align-items:center;gap:.5rem;padding:0 .875rem;background:var(--c-ink-3)}
+.mock__dot{flex:none;width:.4375rem;height:.4375rem;border-radius:50%;background:var(--c-line-dark-strong)}
+.mock__url{flex:1;height:48%;margin-left:.375rem;border-radius:var(--r-pill);background:var(--c-ink-2)}
+.mock__page{position:absolute;left:0;right:0;top:11%;bottom:0}
+.mock__b{position:absolute;border-radius:.25rem;background:var(--c-ink-3)}
+.mock__beam{position:absolute;left:0;right:0;top:11%;height:16%;background:linear-gradient(180deg,transparent,rgba(185,213,52,.14) 72%,rgba(185,213,52,.55));transform:translate3d(0,-120%,0);transition:opacity .4s}
+.mark{position:absolute;display:grid;place-items:center;width:clamp(1.75rem,4.2%,2.25rem);aspect-ratio:1/1;border-radius:50%;border:1px solid var(--c-line-dark-strong);background:var(--c-ink-2);color:var(--c-muted-dark);opacity:.55;transform:translate(-50%,-50%) scale(.82);transition:opacity .3s,transform .4s var(--ease),background-color .3s,border-color .3s,color .3s}
+.mark svg{width:58%;height:58%}
+.mark.is-on{opacity:1;transform:translate(-50%,-50%);background:var(--g-fill);border-color:transparent;color:var(--c-white)}
+.erg{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;width:min(44%,12rem);aspect-ratio:1/1;border-radius:var(--r-lg);opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .45s var(--ease),transform .5s var(--ease)}
+.erg.is-on{opacity:1;transform:translate(-50%,-50%)}
+.erg__l{font:500 clamp(3rem,7vw,5rem)/1 var(--ff-mono);letter-spacing:-.04em;color:var(--c-white)}
+.erg__s{font-size:.8125rem;color:var(--c-muted-dark)}
+.mock__cap{position:absolute;left:.875rem;bottom:.75rem;font:500 .6875rem/1 var(--ff-mono);color:var(--c-muted-dark)}
+.mock__n{position:absolute;right:.875rem;bottom:.75rem;font:500 .6875rem/1 var(--ff-mono);color:var(--c-muted-dark)}
+.mock__n b{font-weight:500;color:var(--g-da)}
+.is-still .mark,.is-still .erg{transition:none}
 
 /* ---------- Referenzen ---------- */
 .refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.ref{display:flex;flex-direction:column;gap:.125rem}
-.ref .ph{margin-bottom:1rem}
+.ref{display:flex;flex-direction:column;gap:.125rem;padding:.75rem .75rem 1.25rem;border:1px solid var(--c-line-strong);border-radius:var(--r-lg);background:var(--c-bg);box-shadow:var(--sh-card)}
+.ref .ph{margin-bottom:1rem;border-radius:calc(var(--r-lg) - .375rem)}
+.ref h3,.ref p,.ref .link{margin-inline:.5rem}
 .ref h3{font:var(--fw-d) 1rem/1.3 var(--ff-display);letter-spacing:-.015em}
 .ref p{font-size:var(--fs-small);color:var(--c-muted)}
 .ref .link{align-self:flex-start;margin-top:.5rem}
+
+/* Alle Projekte: ein Feld je Projekt, grosser blasser Anfangsbuchstabe als Marke */
+.alle{margin-top:clamp(3rem,6vw,5rem)}
+.alle__h{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
+.alle__lead{margin-top:.375rem;color:var(--c-muted);font-size:var(--fs-small)}
+.alle__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:.625rem;margin-top:1.5rem}
+.alle__grid li{position:relative;display:flex;align-items:flex-end;min-height:5.5rem;padding:.875rem .875rem .8125rem;overflow:hidden;border:1px solid var(--c-line-strong);border-radius:var(--r-sm);background:var(--c-bg)}
+.alle__i{position:absolute;top:-.625rem;right:.375rem;font:var(--fw-d) 3.75rem/1 var(--ff-display);letter-spacing:-.04em;color:var(--c-line-strong);transition:color var(--t-fast);pointer-events:none}
+.alle__grid li:hover .alle__i{color:var(--g-tb)}
+.alle__n{position:relative;font-size:.875rem;line-height:1.35;font-weight:500;hyphens:auto}
 .clients{margin-top:clamp(4rem,8vw,7rem);padding-top:1.5rem;border-top:1px solid var(--c-line-strong);display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);gap:1rem var(--gap)}
 .clients h3{font:var(--fw-d) 1rem/1.4 var(--ff-display);letter-spacing:-.015em}
 .clients ul{columns:3;column-gap:var(--gap);font-size:.9375rem;line-height:1.5;color:var(--c-muted)}
@@ -538,20 +564,20 @@ button,input{font:inherit;color:inherit}
 /* Desktop mit genug Höhe: die DSGVO-Szene bleibt stehen, solange geprüft wird */
 @media (min-width:64rem){
   .scan__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2.5rem,7vw,7rem)}
-  .scan__panel{justify-self:end;max-width:32rem}
+  .mock{justify-self:end;max-width:32rem}
   .head.is-dark .nav a{color:var(--c-white)}
   .head.is-dark .nav a:hover{background:none}
   .head.is-dark .nav a::after{background:var(--g-text-dark)}
   .head.is-dark .nav a:active,.head.is-dark .nav a[aria-current]{background:var(--c-ink);box-shadow:inset .0625rem .125rem .25rem rgba(0,0,0,.5)}
 }
-@media (min-width:64rem) and (min-height:38rem){
-  .scan__track{height:calc(100svh + 105vh)}
+@media (min-width:64rem) and (min-height:36rem){
+  .scan__track{height:calc(100svh + 150vh)}
   .scan__pin{position:sticky;top:0;display:flex;align-items:center;height:100svh;padding-block:var(--head-h) calc(var(--tab-h) + .5svh)}
   .scan__txt{gap:min(1.125rem,1.9svh)}
   .scan__h{font-size:min(var(--fs-h2),6svh)}
   .scan__lead{font-size:min(var(--fs-body),2.5svh)}
   .checks li{min-height:min(2.5rem,5.2svh)}
-  .scan__panel{max-height:min(32rem,68svh);width:auto;height:min(32rem,68svh);max-width:100%}
+  .mock{max-height:min(32rem,68svh);width:auto;height:min(32rem,68svh);max-width:100%}
 }
 /* Niedrige Desktop-Fenster: Hero und Szene rücken zusammen */
 @media (min-width:64rem) and (max-height:43rem){
@@ -593,7 +619,7 @@ button,input{font:inherit;color:inherit}
   .contact__in{grid-template-columns:minmax(0,1fr)}
   .scan__grid{gap:1.125rem}
   .scan__txt{display:contents}
-  .scan__panel{order:1;max-width:24rem;justify-self:start;margin-block:.75rem}
+  .mock{order:1;max-width:24rem;justify-self:start;margin-block:.75rem}
   .checks{order:2}
   .scan__cta{order:3}
 }

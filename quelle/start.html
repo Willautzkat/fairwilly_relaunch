@@ -100,7 +100,7 @@
       <div class="wrap scan__grid">
         <div class="scan__txt">
           <h2 class="h2 scan__h" id="h-dsgvo">Wissen Sie, was Ihre Website im Hintergrund lädt?</h2>
-          <p class="scan__lead">Viele Websites senden Daten an fremde Dienste, ohne dass ihre Betreiber es wissen. Unser DSGVO-Report prüft Ihre Seite und zeigt das Ergebnis als Score von A bis G. Danach besprechen wir mit Ihnen, was zu tun ist.</p>
+          <p class="scan__lead">Viele Websites senden Daten an fremde Dienste, ohne dass ihre Betreiber es wissen. Unser DSGVO-Report prüft sieben Punkte und sagt Ihnen, wo Ihre Seite heute steht — als Score von A bis G. Danach besprechen wir, was zu tun ist.</p>
           <ul class="checks" id="checks" aria-label="Das prüft der Report">
             <li>Cookies ohne Einwilligung</li>
             <li>Google Consent Mode V2</li>
@@ -116,18 +116,31 @@
           </div>
         </div>
 
-        <div class="scan__panel" id="scan-panel" role="img" aria-label="Beispielhafte Darstellung: Ungeordnete Datenströme einer Website ordnen sich zu einem Band, der Risiko-Score verbessert sich von G auf A.">
-          <canvas class="scan__wave" id="wave-scan"></canvas>
-          <span class="scan__beam" id="scan-beam"></span>
-          <p class="scan__cap">Beispiel: Datenverkehr einer Website</p>
-          <div class="score glass-dark">
-            <span class="score__letter" id="score">G</span>
-            <span class="score__sub">Risiko-Score</span>
+        <div class="mock" id="mock" role="img" aria-label="Beispielhafte Darstellung: Ein Prüfstrahl läuft über eine Website und markiert nacheinander die sieben Stellen, die der Report prüft. Am Ende erscheint ein Beispiel-Score.">
+          <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__url"></span></div>
+          <div class="mock__page">
+            <span class="mock__b" style="left:6%;top:5%;width:30%;height:6%"></span>
+            <span class="mock__b" style="left:62%;top:5%;width:32%;height:6%"></span>
+            <span class="mock__b" style="left:6%;top:16%;width:56%;height:13%"></span>
+            <span class="mock__b" style="left:6%;top:33%;width:88%;height:4%"></span>
+            <span class="mock__b" style="left:6%;top:40%;width:70%;height:4%"></span>
+            <span class="mock__b" style="left:6%;top:47%;width:40%;height:16%"></span>
+            <span class="mock__b" style="left:52%;top:47%;width:42%;height:16%"></span>
+            <span class="mock__b" style="left:6%;top:68%;width:88%;height:4%"></span>
+            <span class="mock__b" style="left:6%;top:75%;width:52%;height:4%"></span>
+            <span class="mock__b" style="left:6%;top:86%;width:88%;height:9%"></span>
+            <span class="mark" style="left:24%;top:16%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-cookie"/></svg></span>
+            <span class="mark" style="left:72%;top:27%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-consent"/></svg></span>
+            <span class="mark" style="left:36%;top:39%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-plug"/></svg></span>
+            <span class="mark" style="left:78%;top:51%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-doc"/></svg></span>
+            <span class="mark" style="left:28%;top:63%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chart"/></svg></span>
+            <span class="mark" style="left:66%;top:74%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-globe"/></svg></span>
+            <span class="mark" style="left:44%;top:86%"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-lock"/></svg></span>
           </div>
-          <p class="scan__count"><span id="scan-n">0</span>/7 geprüft</p>
-          <ol class="scale" id="scale">
-            <li>A</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li><li class="is-on">G</li>
-          </ol>
+          <span class="mock__beam" id="scan-beam"></span>
+          <div class="erg glass-dark" id="scan-erg"><span class="erg__l">C</span><span class="erg__s">Beispiel-Score</span></div>
+          <p class="mock__cap">Beispiel: eine geprüfte Website</p>
+          <p class="mock__n"><b id="scan-n">0</b>/7 gefunden</p>
         </div>
       </div>
     </div>
