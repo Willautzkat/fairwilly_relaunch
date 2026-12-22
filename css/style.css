@@ -177,7 +177,6 @@ button,input{font:inherit;color:inherit}
 .ph--ref img{object-position:50% 0}
 /* Platzhalter oben in einer Kachel: ruhige Flaeche, darin steht das gewuenschte Motiv */
 .ph--cell{aspect-ratio:16/10;align-items:center;justify-content:center;margin-bottom:.375rem}
-.ph__note{padding:.75rem;font:500 .6875rem/1.5 var(--ff-mono);letter-spacing:.01em;color:var(--c-muted);text-align:center}
 .ph--ref{aspect-ratio:16/11}
 .ph--portrait{aspect-ratio:4/5}
 .ph--place{aspect-ratio:1232/964}
