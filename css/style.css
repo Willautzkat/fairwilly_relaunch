@@ -325,6 +325,9 @@ button,input{font:inherit;color:inherit}
 .fair b{font-weight:var(--fw-d);letter-spacing:-.01em}
 .fair span{color:var(--c-muted);font-size:.9375rem}
 .about__txt .link{margin-top:.5rem}
+.ways{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.375rem}
+.ways li{display:inline-flex;align-items:center;gap:.4375rem;min-height:2.25rem;padding:0 .875rem;border:1px solid var(--c-line-strong);border-radius:var(--r-pill);font-size:var(--fs-small);font-weight:500}
+.ways svg{flex:none;width:.9375rem;height:.9375rem;color:var(--g-tb)}
 
 /* DSGVO-Report: Prüfpunkte und Pakete */
 .listing{columns:2;column-gap:var(--gap);border-bottom:1px solid var(--c-line-strong)}
@@ -449,13 +452,21 @@ button,input{font:inherit;color:inherit}
 
 /* ---------- Über uns ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
-.about__img{max-width:24rem}
-.about__img figcaption{display:flex;flex-direction:column;margin-top:.875rem;line-height:1.35}
+.about__img{max-width:24rem;padding:.75rem .75rem 1.125rem;border:1px solid var(--c-line-strong);border-radius:var(--r-lg);background:var(--c-bg);box-shadow:var(--sh-card)}
+.about__img .ph{border-radius:calc(var(--r-lg) - .375rem)}
+.about__img figcaption{display:flex;flex-direction:column;margin:.875rem .5rem 0;line-height:1.35}
 .about__img b{font:var(--fw-d) 1rem/1.3 var(--ff-display);letter-spacing:-.015em}
 .about__img span{font-size:var(--fs-small);color:var(--c-muted)}
 .about__txt{display:flex;flex-direction:column;gap:1.125rem}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.steps li{display:flex;flex-direction:column;gap:.625rem;padding-top:1.25rem;border-top:1px solid var(--c-line-strong)}
+.steps li{position:relative;display:flex;flex-direction:column;gap:.625rem;padding-top:1.25rem;border-top:1px solid var(--c-line-strong)}
+/* Der Strich über jedem Schritt füllt sich von links, einer nach dem anderen */
+.steps li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:.125rem;border-radius:.0625rem;background:var(--g-fill);transform:scaleX(0);transform-origin:left center}
+.js [data-rv].is-in.steps li:nth-child(1)::before{animation:fuellen .75s var(--ease) .1s forwards}
+.js [data-rv].is-in.steps li:nth-child(2)::before{animation:fuellen .75s var(--ease) .85s forwards}
+.js [data-rv].is-in.steps li:nth-child(3)::before{animation:fuellen .75s var(--ease) 1.6s forwards}
+@keyframes fuellen{to{transform:scaleX(1)}}
+.is-still .steps li::before{animation:none;transform:scaleX(1)}
 .steps :is(h3,h4){font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
 .steps p{color:var(--c-muted);font-size:.9375rem;line-height:1.6;max-width:27em}
 
