@@ -161,10 +161,15 @@ button,input{font:inherit;color:inherit}
 .ik-sprite{position:absolute;width:0;height:0;overflow:hidden}
 .ik{position:relative;display:block;flex:none;width:2.5rem;height:2.5rem;overflow:hidden;border-radius:var(--r-sm);background:var(--g-fill);box-shadow:var(--sh-ik);color:var(--c-white)}
 .ik svg{display:block;width:100%;height:100%}
-.ik__w{position:absolute;top:0;bottom:0;left:0;width:25%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.62) 50%,transparent);transform:translateX(0)}
-.js [data-rv].is-in .ik__w{animation:ikwisch 1.5s var(--ease) .15s forwards}
-@keyframes ikwisch{to{transform:translateX(300%)}}
-.is-still .ik__w{animation:none;opacity:0}
+.ik__w{position:absolute;top:0;bottom:0;left:0;width:25%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.62) 50%,transparent);transform:translateX(0);opacity:0}
+/* Der Streifen laeuft langsam immer weiter, jede Kachel versetzt. Er blendet an
+   beiden Raendern aus, sonst springt er bei jeder Wiederholung sichtbar zurueck. */
+.js [data-rv].is-in .ik__w{animation:ikwisch 7s linear infinite;animation-delay:calc(var(--i, 0) * .9s)}
+/* Ausserhalb des Bildes steht er still, damit nichts im Hintergrund rechnet */
+.js [data-rv]:not(.is-near) .ik__w{animation-play-state:paused}
+@keyframes ikwisch{0%{transform:translateX(0);opacity:0}10%{opacity:1}72%{opacity:1}100%{transform:translateX(300%);opacity:0}}
+/* Muss .js [data-rv].is-in schlagen, sonst laeuft der Streifen trotz Stopp weiter */
+.js.is-still [data-rv] .ik__w{animation:none;opacity:0}
 .ik--sm{width:1.875rem;height:1.875rem;margin:0 .75rem 0 0;border-radius:.375rem}
 /* Icon steht neben der Ueberschrift, nicht darueber */
 .ikh{display:flex;align-items:center;gap:.75rem}

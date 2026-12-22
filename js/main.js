@@ -358,6 +358,21 @@
     rv.forEach(function (el) { io.observe(el); });
   }
 
+  /* Lichtstreifen der Icons: läuft langsam weiter, aber nur im sichtbaren Abschnitt.
+     Der Versatz zählt je Block neu, sonst wartet das 25. Icon über 20 Sekunden. */
+  var ikBloecke = all('[data-rv]').filter(function (el) { return el.querySelector('.ik__w'); });
+  ikBloecke.forEach(function (el) {
+    all('.ik__w', el).forEach(function (w, i) { w.style.setProperty('--i', i); });
+  });
+  if (!('IntersectionObserver' in win)) {
+    ikBloecke.forEach(function (el) { el.classList.add('is-near'); });
+  } else {
+    var ikIo = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { e.target.classList.toggle('is-near', e.isIntersecting); });
+    }, { rootMargin: '10% 0px' });
+    ikBloecke.forEach(function (el) { ikIo.observe(el); });
+  }
+
   /* Der Punkt im Headless-Schaubild läuft nur, solange es im Bild ist */
   var flow = $('flow');
   if (flow && 'IntersectionObserver' in win) {
