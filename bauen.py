@@ -217,8 +217,8 @@ def baue(seite, modus):
 
     block = lies('kontakt-block.html')
     # Das Fuß-Menü kommt aus der Liste oben, damit es zu den Seiten passt
-    fuss = '<nav class="foot__nav" aria-label="Seiten">\n' + '\n'.join('      ' + punkt(k) for k in FUSSMENUE) + '\n    </nav>'
-    block = re.sub(r'<nav class="foot__nav" aria-label="Seiten">.*?</nav>', lambda m: fuss, block, flags=re.S)
+    fuss = '<nav class="foot__col foot__col--zwei" aria-label="Seiten">\n      <p class="foot__ct">Seiten</p>\n' + '\n'.join('      ' + punkt(k) for k in FUSSMENUE) + '\n    </nav>'
+    block = re.sub(r'<nav class="foot__col" aria-label="Seiten">.*?</nav>', lambda m: fuss, block, flags=re.S)
 
     ende = ['', '</main>', '', '<script src="{{a:js/main.js}}" defer></script>']
     if nacht:
