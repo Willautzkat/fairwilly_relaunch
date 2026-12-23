@@ -30,6 +30,7 @@
   --c-green-deep:#4F6200;
   --c-line:rgba(17,20,17,.1);
   --c-line-strong:rgba(17,20,17,.2);
+  --c-grid:#D3D5D0;
   --c-line-btn:rgba(17,20,17,.5);
   --c-line-dark:rgba(255,255,255,.12);
   --c-line-dark-strong:rgba(255,255,255,.28);
@@ -178,11 +179,8 @@ button,input{font:inherit;color:inherit}
 .ph{position:relative;display:flex;align-items:flex-end;border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(135deg,var(--c-soft) 0%,var(--c-soft-deep) 100%)}
 .sec--soft .ph{background:linear-gradient(135deg,var(--c-soft-deep) 0%,#DFE2DA 100%)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph--ref{border:1px solid var(--c-line)}
-.ph--ref img{object-position:50% 0}
 /* Platzhalter oben in einer Kachel: ruhige Flaeche, darin steht das gewuenschte Motiv */
 .ph--cell{aspect-ratio:16/10;align-items:center;justify-content:center;margin-bottom:.375rem}
-.ph--ref{aspect-ratio:16/11}
 .ph--portrait{aspect-ratio:4/5}
 .ph--place{aspect-ratio:1232/964}
 
@@ -428,23 +426,29 @@ button,input{font:inherit;color:inherit}
 .is-still .mark,.is-still .erg{transition:none}
 
 /* ---------- Referenzen ---------- */
-.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.ref{display:flex;flex-direction:column;gap:.125rem;padding:.75rem .75rem 1.25rem;border:1px solid var(--c-line-strong);border-radius:var(--r-lg);background:var(--c-bg);box-shadow:var(--sh-card)}
-.ref .ph{margin-bottom:1rem;border-radius:calc(var(--r-lg) - .375rem)}
-.ref h3,.ref p,.ref .link{margin-inline:.5rem}
-.ref h3{font:var(--fw-d) 1rem/1.3 var(--ff-display);letter-spacing:-.015em}
-.ref p{font-size:var(--fs-small);color:var(--c-muted)}
-.ref .link{align-self:flex-start;margin-top:.5rem}
-
-/* Alle Projekte: ein Feld je Projekt, grosser blasser Anfangsbuchstabe als Marke */
-/* Referenzseite: zwei grosse Karten, darunter drei */
-.ref .ref__t{margin-top:.625rem;color:var(--c-ink)}
-@media (min-width:64rem){
-  .refs--praxen{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .refs--praxen .ref{grid-column:span 2}
-  .refs--praxen .ref:nth-child(-n+2){grid-column:span 3}
-  .refs--praxen .link{margin-top:auto;padding-top:.75rem}
-}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid var(--c-line-strong);border-radius:var(--r-lg);background:var(--c-grid)}
+.logos li{background:var(--c-bg)}
+.logos__i,.logos__cta>div{display:flex;flex-direction:column;height:100%;min-height:17rem;padding:1.75rem}
+.logos__l{flex:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding-bottom:1rem}
+.logos__f{font-size:var(--fs-small);color:var(--c-muted);text-align:center}
+.logos__cta>div{justify-content:center;align-items:flex-start;background:var(--c-soft)}
+.logos__cta h3{font:var(--fw-d) var(--fs-h3)/1.3 var(--ff-display);letter-spacing:-.02em}
+.logos__cta p{margin:.5rem 0 1rem;color:var(--c-muted);font-size:.9375rem}
+/* Logos in Grau, die echte Farbe blendet beim Ueberfahren ein. Ohne Maus gleich farbig. */
+.lg{position:relative;display:block;width:var(--w);max-width:100%}
+.lg img{display:block;width:100%;height:auto;transition:opacity .35s var(--ease)}
+.lg__g{position:absolute;inset:0;filter:grayscale(1)}
+.lg--weissraum .lg__g{filter:grayscale(1) brightness(.5)}
+.lg--medizin-aesthetik .lg__g{filter:grayscale(1) brightness(.78)}
+.lg__f{opacity:0}
+.logos__i:hover .lg__f{opacity:1}
+.logos__i:hover .lg__g{opacity:0}
+@media (hover:none){.lg__f{opacity:1}.lg__g{display:none}}
+.lg--weissraum{--w:19rem}
+.lg--muenchenhand{--w:6rem}
+.lg--weissenhorn{--w:13.5rem}
+.lg--implantologie-schwabing{--w:10.5rem}
+.lg--medizin-aesthetik{--w:17rem}
 
 /* ---------- Über uns ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
@@ -614,9 +618,8 @@ button,input{font:inherit;color:inherit}
   .split__head,.flow{position:static}
   .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
   .headless{grid-template-columns:minmax(0,1fr)}
-  .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .refs:not(.refs--praxen) .ref:nth-child(3){display:none}
-  .refs--praxen .ref:first-child{grid-column:1/-1}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos li:last-child:nth-child(odd){grid-column:1/-1}
   .about{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:start}
   .place{grid-template-columns:minmax(0,1fr)}
   .voices{grid-template-columns:minmax(0,1fr)}
@@ -653,8 +656,9 @@ button,input{font:inherit;color:inherit}
   .cells{grid-template-columns:minmax(0,1fr)}
   .cells li{padding-bottom:1.75rem}
   .checks{grid-template-columns:minmax(0,1fr)}
-  .refs{grid-template-columns:minmax(0,1fr)}
-  .refs .ref:nth-child(3){display:flex}
+  .logos{grid-template-columns:minmax(0,1fr)}
+  .logos__i{min-height:12.5rem}
+  .logos__cta>div{min-height:0}
   .about{grid-template-columns:minmax(0,1fr)}
   .about__img{max-width:16rem}
   .qa>p{padding-right:0}
