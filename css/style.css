@@ -437,19 +437,14 @@ button,input{font:inherit;color:inherit}
 .ref .link{align-self:flex-start;margin-top:.5rem}
 
 /* Alle Projekte: ein Feld je Projekt, grosser blasser Anfangsbuchstabe als Marke */
-.alle{margin-top:clamp(3rem,6vw,5rem)}
-.alle__h{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
-.alle__lead{margin-top:.375rem;color:var(--c-muted);font-size:var(--fs-small)}
-/* Verzeichnis: ein Buchstabe je Gruppe statt einer je Name. Spalten statt Raster,
-   damit die Gruppen unzerschnitten bleiben und nichts in die Hoehe gezogen wird. */
-.alle__idx{columns:4;column-gap:2.25rem;margin-top:1.5rem}
-@media (max-width:64rem){.alle__idx{columns:3}}
-@media (max-width:48rem){.alle__idx{columns:2}}
-@media (max-width:30rem){.alle__idx{columns:1}}
-.grp{break-inside:avoid;margin-bottom:1.25rem}
-.grp__b{display:block;padding-bottom:.3125rem;border-bottom:1px solid var(--c-line-strong);font:500 .8125rem/1 var(--ff-mono);letter-spacing:.08em;color:var(--g-tb)}
-.grp ul{margin-top:.25rem}
-.grp li{padding:.3125rem 0;font-size:.875rem;line-height:1.4;font-weight:500;hyphens:auto}
+/* Referenzseite: zwei grosse Karten, darunter drei */
+.ref .ref__t{margin-top:.625rem;color:var(--c-ink)}
+@media (min-width:64rem){
+  .refs--praxen{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .refs--praxen .ref{grid-column:span 2}
+  .refs--praxen .ref:nth-child(-n+2){grid-column:span 3}
+  .refs--praxen .link{margin-top:auto;padding-top:.75rem}
+}
 
 /* ---------- Über uns ---------- */
 .about{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(2.5rem,8vw,8rem);align-items:center}
@@ -620,7 +615,8 @@ button,input{font:inherit;color:inherit}
   .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
   .headless{grid-template-columns:minmax(0,1fr)}
   .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .refs:not(.refs--all) .ref:nth-child(3){display:none}
+  .refs:not(.refs--praxen) .ref:nth-child(3){display:none}
+  .refs--praxen .ref:first-child{grid-column:1/-1}
   .about{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:start}
   .place{grid-template-columns:minmax(0,1fr)}
   .voices{grid-template-columns:minmax(0,1fr)}
