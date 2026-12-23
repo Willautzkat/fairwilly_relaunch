@@ -375,9 +375,9 @@
 
   /* Lichtstreifen der Icons: läuft langsam weiter, aber nur im sichtbaren Abschnitt.
      Der Versatz zählt je Block neu, sonst wartet das 25. Icon über 20 Sekunden. */
-  var ikBloecke = all('[data-rv]').filter(function (el) { return el.querySelector('.ik__w'); });
+  var ikBloecke = all('[data-rv]').filter(function (el) { return el.querySelector('.ik__z'); });
   ikBloecke.forEach(function (el) {
-    all('.ik__w', el).forEach(function (w, i) { w.style.setProperty('--i', i); });
+    all('.ik__z', el).forEach(function (w, i) { w.style.setProperty('--i', i); });
   });
   if (!('IntersectionObserver' in win)) {
     ikBloecke.forEach(function (el) { el.classList.add('is-near'); });
