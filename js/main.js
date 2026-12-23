@@ -401,8 +401,8 @@
      Das liest sich als schnell hingebaut, nicht als schnell geladen. */
   /* Wechselnde Woerter. Laeuft an mehreren Stellen: im Hero und in der Kontakt-Ueberschrift.
      Jede Stelle ruht, solange ihr Abschnitt nicht im Bild ist. */
-  var WORDS = ['fair', 'individuell', 'sorgfältig', 'sicher', 'DSGVO-konform'];
-  var KWORDS = ['Ihre Website', 'Ihren ersten Eindruck', 'Ihr Auftreten im Netz', 'Ihre Sichtbarkeit'];
+  var WORDS = ['fair', 'individuell', 'sorgfältig', 'sicher', 'durchdacht'];
+  var KWORDS = ['Ihre Website', 'Ihre KI-Idee', 'Ihr Auftreten im Netz', 'Ihre Sichtbarkeit'];
   var rots = [];
   function makeRot(id, words, host, schwelle) {
     var el = $(id); if (!el) return;
@@ -454,8 +454,8 @@
   var CMS = {
     wp: 'Das verbreitete System mit großer Auswahl an Erweiterungen. Texte und Bilder pflegen Sie selbst, die Updates übernehmen wir.',
     wl: 'Das deutsche Content-Management-System. Texte und Bilder pflegen Sie selbst, und über Weblication SEND tauschen wir Daten verschlüsselt aus.',
-    hl: 'Astro und Strapi für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit. Mehr dazu auf der Seite Headless CMS.'
-  }, CMS_KEYS = ['wp', 'wl', 'hl'];
+    hl: 'Astro und Strapi für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit. Unsere Empfehlung für neue Websites.'
+  }, CMS_KEYS = ['hl', 'wp', 'wl'];
   var seg = $('cms'), cmsLead = $('cms-lead'), cmsPanel = $('cms-panel');
   function cmsSet(key, focus) {
     if (!seg || !CMS[key]) return;

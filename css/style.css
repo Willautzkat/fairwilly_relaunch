@@ -358,8 +358,8 @@ button,input{font:inherit;color:inherit}
 .cells .link{align-self:flex-start}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);max-width:21rem;padding:.1875rem;margin:.25rem 0;border-radius:var(--r-pill);background:var(--c-soft);box-shadow:var(--sh-inset)}
 .seg__thumb{position:absolute;top:.1875rem;bottom:.1875rem;left:.1875rem;width:calc((100% - .375rem) / 3);border-radius:var(--r-pill);background:var(--c-ink);transition:transform .32s var(--ease)}
-.seg[data-on="wl"] .seg__thumb{transform:translateX(100%)}
-.seg[data-on="hl"] .seg__thumb{transform:translateX(200%)}
+.seg[data-on="wp"] .seg__thumb{transform:translateX(100%)}
+.seg[data-on="wl"] .seg__thumb{transform:translateX(200%)}
 .seg__b{position:relative;min-height:2.25rem;padding:0 .25rem;border:0;border-radius:var(--r-pill);background:none;font:500 var(--fs-small)/1 var(--ff-body);color:var(--c-muted);cursor:pointer;transition:color var(--t-fast)}
 .seg__b.is-on{color:var(--c-white)}
 .cms{min-height:6.25rem;border-radius:var(--r-sm)}
@@ -498,7 +498,9 @@ button,input{font:inherit;color:inherit}
 .voices__faq{display:flex;flex-direction:column}
 .voices__faq .body{margin-top:auto;padding-top:1.5rem}
 .voices__news{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.partners{margin-top:clamp(4rem,8vw,7rem);font-size:.9375rem;color:var(--c-muted);max-width:44em}
+.partners{margin-top:clamp(4rem,8vw,7rem)}
+.partners h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
+.partners p{margin-top:1.25rem;font-size:.9375rem;color:var(--c-muted);max-width:44em}
 
 /* ---------- Häufige Fragen ---------- */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2.5rem,8vw,8rem);align-items:start}
@@ -738,3 +740,63 @@ button,input{font:inherit;color:inherit}
 }
 
 .moment{--tab-bg:var(--c-ink);--tab-fg:var(--c-muted-dark)}
+
+/* ---------- KI: Block auf der Startseite mit Beispielgespräch ---------- */
+.kib{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,7vw,7rem);align-items:center}
+.kib__txt{display:flex;flex-direction:column;align-items:flex-start;gap:1.125rem}
+.kib__txt .body{color:var(--c-muted)}
+.kib__txt .btn{margin-top:.625rem}
+.demo{display:flex;flex-direction:column;gap:1rem;padding:clamp(1.125rem,2.4vw,2rem);border-radius:var(--r-lg);background:var(--c-soft)}
+.demo__chat{display:flex;flex-direction:column;align-items:flex-start;gap:.625rem}
+.demo__ok{display:flex;align-items:center;gap:.5rem;font-size:var(--fs-small);line-height:1.4;color:var(--c-muted)}
+.demo__ok svg,.demo__t svg{flex:none;width:1.25rem;height:1.25rem;color:var(--c-green-deep)}
+.demo__m{max-width:85%;padding:.6875rem 1rem;border-radius:1rem 1rem 1rem .25rem;background:var(--c-bg);font-size:.9375rem;line-height:1.5;text-wrap:pretty}
+.demo__m--du{align-self:flex-end;border-radius:1rem 1rem .25rem 1rem;background:var(--c-ink);color:var(--c-white)}
+.demo__mail{padding:1.125rem 1.25rem;border-radius:var(--r-md);background:var(--c-bg);box-shadow:var(--sh-card)}
+.demo__t{display:flex;align-items:center;gap:.5rem;font:var(--fw-d) 1rem/1.3 var(--ff-display);letter-spacing:-.015em}
+.demo dl{display:grid;gap:.5rem;margin-top:.875rem;font-size:.9375rem;line-height:1.45}
+.demo dl div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.75rem}
+.demo dt{color:var(--c-muted)}
+.demo dd{margin:0;font-weight:500}
+.demo figcaption{font-size:var(--fs-small);color:var(--c-muted)}
+/* Das Gespräch baut sich einmal auf, sobald es im Bild ist */
+.js .demo.is-in :is(.demo__ok,.demo__m,.demo__mail){animation:gespraech .6s var(--ease) both}
+.js .demo.is-in .demo__ok{animation-delay:.2s}
+.js .demo.is-in .demo__m:nth-child(2){animation-delay:.9s}
+.js .demo.is-in .demo__m:nth-child(3){animation-delay:1.9s}
+.js .demo.is-in .demo__m:nth-child(4){animation-delay:2.9s}
+.js .demo.is-in .demo__mail{animation-delay:3.9s}
+@keyframes gespraech{from{opacity:0;transform:translateY(.5rem)}}
+.js.is-still .demo.is-in :is(.demo__ok,.demo__m,.demo__mail){animation:none}
+.kir .flow li::before{background:var(--c-bg)}
+.kir .flow li:last-child::before{background:var(--g-fill)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.duo .link{margin-top:auto}
+.pers .pers__n{margin-top:.5rem;font-weight:500}
+.pers .pers__n+p{margin-top:.25rem;color:var(--c-muted)}
+.pers__c{margin-top:clamp(2.25rem,4.5vw,3.5rem)}
+@media (max-width:63.99rem){.kib{grid-template-columns:minmax(0,1fr)}.demo{width:100%;max-width:36rem}}
+@media (max-width:47.99rem){.duo{grid-template-columns:minmax(0,1fr)}}
+.nb{white-space:nowrap}
+
+/* ---------- Programme mit Logo: jedes externe Programm trägt sein Original-Logo ---------- */
+.lo{display:inline-block;flex:none;width:1.125rem;height:1.125rem;object-fit:contain}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
+:is(.rows,.cells,.pairs,.toolg) .tools li,.tools li{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;padding:.25rem .875rem .25rem .25rem;border:0;border-radius:var(--r-pill);background:var(--c-soft);font-size:var(--fs-small);font-weight:500;line-height:1.3}
+.sec--soft .tools li{background:var(--c-soft-deep)}
+.door .tools li{background:var(--c-soft)}
+.lo__k{display:grid;place-items:center;flex:none;width:1.875rem;height:1.875rem;border-radius:50%;background:var(--c-bg)}
+.trail li{gap:.5rem}
+.trail li+li::before{margin-right:.25rem}
+.flow b{display:flex;align-items:center;gap:.625rem}
+.flow b .lo{width:1.75rem;height:1.75rem}
+.qa h3 .lo{margin-right:.625rem;vertical-align:-.1875rem}
+.toolg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.25rem,4vw,3.5rem) var(--gap)}
+.toolg h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
+.toolg p{margin-top:.5rem;color:var(--c-muted);font-size:.9375rem;max-width:30em}
+.duo .tools{margin-bottom:.25rem}
+.kib__txt .tools{margin-top:.25rem}
+.cms__l{margin:.25rem 0 0}
+.seg[data-on="hl"]~.cms__l li:not([data-s="hl"]),.seg[data-on="wp"]~.cms__l li:not([data-s="wp"]),.seg[data-on="wl"]~.cms__l li:not([data-s="wl"]){display:none}
+@media (max-width:47.99rem){.toolg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:47.99rem){.trail{gap:.375rem .4375rem;font-size:.8125rem}.trail li{gap:.375rem}.trail li+li::before{width:.75rem;margin-right:.0625rem}}

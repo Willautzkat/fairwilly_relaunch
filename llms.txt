@@ -1,12 +1,12 @@
 # Fairwilly
 
-> Fairwilly ist ein Webservice aus Gröbenzell bei München. Das Team um Gründer Stefan Willautzkat gestaltet und programmiert seit 19 Jahren Websites für kleine und mittelständische Unternehmen, mit WordPress, Weblication oder einem Headless CMS (Astro und Strapi), immer 100 % DSGVO-konform.
+> Fairwilly ist ein Technik-Partner aus Gröbenzell bei München. Gründer Stefan Willautzkat verantwortet die Technik: Websites mit Headless CMS (Astro und Strapi), WordPress oder Weblication sowie KI-Assistenten und Automatisierung für kleine und mittelständische Unternehmen. Für Marke, Design und Marketing arbeitet Fairwilly mit festen Partnern zusammen.
 
 ## Leistungen
 
-- Webdesign nach Maß: eigens entworfene Websites, von der Web-Visitenkarte bis zur Firmenpräsenz mit Log-in-Bereich und Standortsuche
+- Headless CMS mit Astro und Strapi, Empfehlung für neue Websites
+- KI-Assistenten für Websites, Antworten aus eigenen Inhalten, automatische Abläufe zwischen Formular, E-Mail, Datenbank und PDF
 - Websites mit WordPress oder dem deutschen CMS Weblication, Betreuung auch für bestehende Websites mit WordPress, Weblication oder TYPO3
-- Headless CMS mit Astro und Strapi für Websites mit hohem Anspruch an Ladezeit, Gestaltung und Sicherheit
 - DSGVO-Report: Prüfung einer Website auf Datenschutz-Risiken, Ergebnis als Score von A bis G, Report Starter 169 € netto einmalig als PDF mit 30 Minuten Telefonat
 - Premium-Hosting, Backup auf externen Servern, Updates und Support
 - Hilfe bei E-Mail-Zustellung (SPF, DMARC), Online-Bewertungen, SEO und SEA, Beratung, Konzeption, Design und Text
@@ -15,8 +15,7 @@
 
 - Sitz: Industriestraße 31, 82194 Gröbenzell bei München, im klimaneutralen Bürogebäude Stockwerk
 - Einzugsgebiet: München, Fürstenfeldbruck, Dachau, Termine auch online per Zoom, Microsoft Teams oder TeamViewer
-- Kunden: mehr als 30 Unternehmen, darunter Arztpraxen, Bauunternehmen, Berater, Immobilienbüros und Musikschulen
-- Auszeichnung: DSGVO-Gütesiegel (Vertrauensregister 2025)
+- Referenzen: Facharztpraxen aus Zahnmedizin, Kieferorthopädie, Kieferchirurgie und Handchirurgie
 - Bewertungen: 21 Bewertungen auf ProvenExpert
 
 ## Kontakt
