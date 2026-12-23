@@ -213,6 +213,7 @@
     if (still && heroIn) { heroIn.style.transform = ''; heroIn.style.opacity = ''; }
     if (still) rotRest(); else rotWake();
     motionUi();
+    update();
   }
   motionBtns.forEach(function (b) { b.addEventListener('click', function () { motionSet(!paused); }); });
   motionUi();
@@ -265,12 +266,25 @@
     for (i = 0; i < tabEls.length; i++) tabEls[i].classList.toggle('is-on', i === cur);
   }
 
+  /* Grosses Foto: wandert langsamer als die Seite. Das Bild ist oben und unten 14 % hoeher
+     als sein Rahmen und bewegt sich um hoechstens 12 %, es entsteht also nie ein Rand. */
+  var momEl = doc.querySelector('.moment'), momImg = momEl && momEl.querySelector('img'), momOn = false;
+  function momApply(y) {
+    if (!momImg || !M.momH) return;
+    if (paused) { if (momOn) { momImg.style.transform = ''; momOn = false; } return; }
+    if (y + M.vh < M.momT || y > M.momT + M.momH) return;
+    var f = clamp((M.momT + M.momH / 2 - y - M.vh / 2) / ((M.vh + M.momH) / 2), -1, 1);
+    momImg.style.transform = 'translate3d(0,' + (-f * .12 * M.momH).toFixed(1) + 'px,0)';
+    momOn = true;
+  }
+
   function measure() {
     var y = win.pageYOffset, r, p;
     M.vh = win.innerHeight; M.pin = pinMQ.matches;
     if (track) { r = track.getBoundingClientRect(); M.top = r.top + y; M.h = r.height; }
     if (panel) { p = panel.getBoundingClientRect(); M.pw = p.width; M.ph = p.height; if (!M.pin) M.mid = p.top + y + p.height / 2; }
     if (heroEl) M.heroH = heroEl.offsetHeight;
+    if (momEl) { r = momEl.getBoundingClientRect(); M.momT = r.top + y; M.momH = r.height; }
     darkR = darkEls.map(function (s) { var b = s.getBoundingClientRect(); return [b.top + y, b.bottom + y]; });
     if (headEl) { headH = headEl.offsetHeight; headMid = headH / 2; }
     tabTops = tabSecs.map(function (s) { return s.getBoundingClientRect().top + y; });
@@ -327,6 +341,7 @@
       }
     }
     scanApply(y);
+    momApply(y);
     navApply(y);
     tabApply(y);
   }
