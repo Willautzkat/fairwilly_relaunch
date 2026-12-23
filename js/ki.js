@@ -11,82 +11,8 @@
     new IntersectionObserver(function (en) { fn(en[en.length - 1].isIntersecting); }, { threshold: schwelle }).observe(el);
   }
 
-  /* Bewegte Hintergründe. Eine kleine Zeichenfläche, die nur läuft, solange sie im Bild ist. */
-  function flaeche(id, male) {
-    var cv = $(id); if (!cv) return null;
-    var c = cv.getContext('2d'), s = { w: 0, h: 0, t: 0, sicht: false, raf: 0, alt: 0 };
-    function groesse() {
-      var w = cv.clientWidth, h = cv.clientHeight, d = Math.min(win.devicePixelRatio || 1, 1.75);
-      if (!w || !h) { s.w = 0; return; }
-      d = Math.min(d, Math.sqrt(1.8e6 / (w * h))); /* große Fenster: weniger Bildpunkte, bleibt flüssig */
-      s.w = w; s.h = h; cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0);
-    }
-    function bild(jetzt) {
-      s.raf = 0;
-      var dt = s.alt ? Math.min(.05, (jetzt - s.alt) / 1000) : 0; s.alt = jetzt; s.t += dt;
-      if (s.w) { c.clearRect(0, 0, s.w, s.h); male(c, s, dt); }
-      los();
-    }
-    function los() { if (!s.raf && s.sicht && s.w && !still() && !doc.hidden) s.raf = win.requestAnimationFrame(bild); }
-    function ruhig() { if (s.raf) win.cancelAnimationFrame(s.raf); s.raf = 0; s.alt = 0; if (s.w) { c.clearRect(0, 0, s.w, s.h); male(c, s, 0); } }
-    groesse(); ruhig();
-    beiSicht(cv, 0, function (v) { s.sicht = v; s.alt = 0; los(); });
-    doc.addEventListener('visibilitychange', function () { s.alt = 0; los(); });
-    new MutationObserver(function () { if (still()) ruhig(); else los(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
-    if ('ResizeObserver' in win) new ResizeObserver(function () { groesse(); ruhig(); los(); }).observe(cv);
-    return s;
-  }
-  function kurve(c, pt, n) {
-    var p = pt(0), q; c.moveTo(p[0], p[1]);
-    for (var k = 1; k <= n; k++) { q = pt(k / n); c.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); p = q; }
-    c.lineTo(p[0], p[1]);
-  }
-
-  /* Kopf: viele mögliche Wege aus einem Punkt. Mit jedem gewählten Wort leuchtet ein anderer auf. */
-  var WEGE = 38, hell = [], ziel = 22, lauf = 0;
-  for (var a = 0; a < WEGE; a++) hell.push(0);
-  hell[ziel] = 1;
-  function weg(i) { ziel = [22, 8, 18, 12, 25, 15][i % 6]; lauf = 0; }
-  flaeche('ki-wege', function (c, s, dt) {
-    var schmal = s.w < 768, x0 = s.w * (schmal ? -.05 : .1), y0 = s.h * (schmal ? .5 : .74), L = s.w * 1.04 - x0, t = s.t;
-    function pt(i) {
-      var v = i / (WEGE - 1), ende = s.h * (-.12 + v * 1.2);
-      return function (u) {
-        var e = u * u * (3 - 2 * u);
-        return [x0 + L * u, y0 + (ende - y0) * e + Math.sin(u * 4.2 + t * .38 + v * 5) * s.h * .045 * u + Math.sin(u * 8 - t * .27 + v * 9) * s.h * .014 * u];
-      };
-    }
-    var g = c.createLinearGradient(x0, 0, s.w, 0);
-    g.addColorStop(0, 'rgba(203,228,76,0)'); g.addColorStop(.35, 'rgba(203,228,76,.5)'); g.addColorStop(1, 'rgba(99,209,152,1)');
-    c.lineWidth = 1; c.strokeStyle = g; c.globalAlpha = schmal ? .16 : .3; c.beginPath();
-    for (var i = 0; i < WEGE; i++) kurve(c, pt(i), 14);
-    c.stroke();
-    lauf = Math.min(1, lauf + dt / 1.9);
-    for (i = 0; i < WEGE; i++) {
-      hell[i] += ((i === ziel ? 1 : 0) - hell[i]) * Math.min(1, dt * 2.6);
-      if (hell[i] < .02) continue;
-      c.globalAlpha = hell[i] * (schmal ? .5 : .9); c.lineWidth = 1.6; c.beginPath(); kurve(c, pt(i), 22); c.stroke();
-    }
-    if (dt && lauf < 1) {
-      var p = pt(ziel)(1 - Math.pow(1 - lauf, 2));
-      c.globalAlpha = Math.sin(lauf * Math.PI); c.fillStyle = '#CBE44C'; c.beginPath(); c.arc(p[0], p[1], 3.2, 0, 6.2832); c.fill();
-    }
-    c.globalAlpha = 1;
-  });
-
-  /* Regeln: unruhige Linien laufen nach rechts und werden gerade und gleichmäßig. */
-  flaeche('ki-ordnung', function (c, s) {
-    var n = 18, t = s.t, g = c.createLinearGradient(0, 0, s.w, 0);
-    g.addColorStop(0, 'rgba(203,228,76,0)'); g.addColorStop(.18, 'rgba(203,228,76,.55)'); g.addColorStop(.72, 'rgba(99,209,152,.8)'); g.addColorStop(1, 'rgba(99,209,152,0)');
-    c.strokeStyle = g; c.lineWidth = 1; c.globalAlpha = .5; c.beginPath();
-    for (var i = 0; i < n; i++) (function (v, i) {
-      kurve(c, function (u) {
-        var r = Math.pow(Math.max(0, 1 - u * 1.5), 1.6), y = s.h * (.12 + v * .76);
-        return [s.w * u, y + r * s.h * (.24 * Math.sin(u * 6 + i * 2.4 + t * .5) + .13 * Math.sin(u * 11 - t * .36 + i * 1.3))];
-      }, 24);
-    })(i / (n - 1), i);
-    c.stroke(); c.globalAlpha = 1;
-  });
+  /* Die bewegten Hintergründe zeichnet js/linien.js. Mit jedem Wort leuchtet dort ein anderer Weg auf. */
+  function weg(i) { if (win.fwWeg) win.fwWeg(i); }
 
   /* 1. Wort für Wort: Die Überschrift entsteht einmal, daneben stehen die Wörter zur Auswahl.
         Die Balken sind eine Veranschaulichung, keine gemessenen Werte. */
@@ -155,6 +81,7 @@
     var setze = function (w) { wirr = w; ord.classList.toggle('is-wirr', w); ord.classList.toggle('is-fertig', !w && gesehen); knopf.textContent = w ? 'Jetzt ordnen' : 'Noch einmal mischen'; };
     knopf.hidden = false;
     streuen();
+    beiSicht(ord, 0, function (s) { ord.classList.toggle('is-fern', !s); });
     if (!still()) {
       ord.classList.add('is-sofort'); setze(true); void ord.offsetWidth; ord.classList.remove('is-sofort');
       beiSicht(ord, .45, function (s) {

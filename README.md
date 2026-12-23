@@ -10,16 +10,19 @@ Vorschau: https://willautzkat.github.io/fairwilly_relaunch/
 |---|---|
 | `quelle/` | der Inhalt jeder Seite als eigene Datei, dazu `kontakt-block.html` (Kontakt und Fuß, steht auf jeder Seite) |
 | `bauen.py` | setzt die Seiten zusammen: Kopf, Menü, Inhalt, Kontakt. Hier stehen auch Titel, Beschreibung und Adresse jeder Seite. |
-| `css/style.css` | alle Stile, Design-Werte als Custom Properties in `:root` |
-| `js/main.js` | Linien im Hero, DSGVO-Szene, Menü, Formular |
-| `assets/` | Logo, Bilder (WebP in zwei Größen), Schriften (lokal, kein Abruf bei Google), Vorschaubild |
+| `css/style.css` | alle Stile, Design-Werte als Custom Properties in `:root`. `bauen.py` schreibt sie verkleinert direkt in jede Seite. |
+| `js/main.js` | DSGVO-Szene, Menü, Formular, Einblenden |
+| `js/linien.js` | zeichnet alle bewegten Linien, möglichst in einem eigenen Rechenstrang neben der Seite |
+| `js/ki.js` | die Vorführungen der KI-Seite |
+| `js/*.min.js` | verkleinerte Fassungen, entstehen durch `bauen.py`. Nicht von Hand bearbeiten. |
+| `assets/` | Logo, Bilder (WebP in mehreren Größen), Schriften (lokal, kein Abruf bei Google), Vorschaubild |
 | `index.html` und die Ordner `dienstleistung/`, `projektreferenzen/`, `ueber-uns/`, `kontakt/` | die fertigen Seiten. Sie entstehen durch `bauen.py` und werden nicht von Hand bearbeitet. |
 | `llms.txt` | Kurzprofil für KI-Suchen |
 
 ## Ändern
 
 1. Text oder Aufbau in `quelle/` ändern, Stile in `css/`, Verhalten in `js/`.
-2. `python3 bauen.py` ausführen. Das Skript braucht nur Python 3.
+2. `python3 bauen.py` ausführen, auch nach Änderungen an `css/` und `js/`. Das Skript braucht nur Python 3. Mit `pip install rjsmin` werden die Skripte zusätzlich verkleinert.
 3. Lokal ansehen: `python3 -m http.server 8000`, dann `http://localhost:8000` öffnen.
 
 In den Quelldateien stehen Links als `{{u:ordner/}}` und Dateien als `{{a:assets/…}}`. Das Skript macht daraus die passende Adresse für jede Seite.

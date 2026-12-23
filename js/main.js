@@ -8,12 +8,12 @@
   root.classList.add('js');
 
   var reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TAU = Math.PI * 2;
+  /* Neue Browser bewegen Hero und Foto beim Scrollen selbst (siehe style.css), ganz ohne Skript */
+  var selbstScroll = !!(win.CSS && win.CSS.supports && win.CSS.supports('animation-timeline', 'scroll()') && win.CSS.supports('view-timeline-name', '--foto'));
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function $(id) { return doc.getElementById(id); }
   function all(sel, el) { return [].slice.call((el || doc).querySelectorAll(sel)); }
-  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function store(key, val) {
     try { if (val === undefined) return win.localStorage.getItem(key); win.localStorage.setItem(key, val); } catch (e) { /* ohne Speicher gilt der Standard */ }
     return null;
@@ -23,175 +23,65 @@
   var paused = reduce || store('fw-still') === '1';
   if (paused) root.classList.add('is-still');
 
-  /* ------------------------------------------------------------------------
-     Linienbündel: jedes Band besteht aus n feinen Linien zwischen zwei Kanten.
-     Kreuzen sich die Kanten, dreht sich das Band wie ein Tuch.
-     d (0 bis 1) bringt die Linien durcheinander und färbt sie grau.
-     ------------------------------------------------------------------------ */
-  var GREY = [150, 151, 142];
-  /* Verlauf der Linien je Grün-Fassung: hell für weiße, dunkel für schwarze Abschnitte */
-  var PAL = { light: [[176, 205, 40], [52, 158, 100]], dark: [[203, 228, 76], [99, 209, 152]] };
-  function mix(c, g, t, sh) { return Math.round(clamp((c[0] + (g[0] - c[0]) * t) * sh, 0, 255)) + ',' + Math.round(clamp((c[1] + (g[1] - c[1]) * t) * sh, 0, 255)) + ',' + Math.round(clamp((c[2] + (g[2] - c[2]) * t) * sh, 0, 255)); }
-
-  function edge(e, xn, t) {
-    return e.b + e.a1 * Math.sin(TAU * e.k1 * xn + e.w1 * t + e.p1) + e.a2 * Math.sin(TAU * e.k2 * xn + e.w2 * t + e.p2);
-  }
-
-  function Wave(cv, cfg) {
-    var s = this;
-    s.cv = cv; s.ctx = cv.getContext('2d'); s.cfg = cfg;
-    s.t = cfg.t0 || 0; s.d = cfg.d || 0; s.shift = 0;
-    s.vis = false; s.raf = 0; s.last = 0;
-    s.w = 0; s.h = 0; s.dpr = 1; s.k = 1; s.S = 34; s.set = null; s.noise = [];
-    s.tick = function (now) {
-      s.raf = 0;
-      /* Bildschirme mit 120 oder 144 Hz: nicht öfter als rund 70-mal pro Sekunde zeichnen */
-      if (s.last && now - s.last < 12) { s.run(); return; }
-      var dt = s.last ? Math.min(.05, (now - s.last) / 1000) : .016;
-      s.last = now;
-      s.t += dt * (cfg.speed || 1);
-      s.draw();
-      s.run();
-    };
-    s.size();
-  }
-
-  Wave.prototype.size = function () {
-    var s = this, cw = s.cv.clientWidth, ch = s.cv.clientHeight;
-    if (!cw || !ch) return;
-    /* Zeichenfläche gedeckelt (rund 2,4 Mio. Bildpunkte), damit große Bildschirme flüssig bleiben */
-    s.dpr = Math.min(win.devicePixelRatio || 1, 1.5, Math.sqrt(2.4e6 / (cw * ch)));
-    s.w = Math.round(cw * s.dpr); s.h = Math.round(ch * s.dpr);
-    s.cv.width = s.w; s.cv.height = s.h;
-    /* Stützpunkte je Linie. Wenige Punkte halten das Zeichnen billig, die Kurven bleiben rund. */
-    s.S = cw < 700 ? 20 : 34;
-    s.k = clamp(parseFloat(win.getComputedStyle(root).fontSize) / 16, 1, 1.7);
-    var set = (s.cfg.narrow && cw < 768) ? s.cfg.narrow : s.cfg.ribbons;
-    if (set !== s.set) {
-      s.set = set;
-      var r = rng(s.cfg.seed || 7);
-      s.noise = set.map(function (rb) {
-        var a = [], i;
-        for (i = 0; i < rb.n; i++) a.push({ amp: .03 + r() * .1, k: .7 + r() * 2.2, ph: r() * TAU, w: .15 + r() * .5, off: (r() - .5) * .62 });
-        return a;
-      });
-    }
-    s.ya = new Float32Array(s.S + 1); s.yb = new Float32Array(s.S + 1); s.xs = new Float32Array(s.S + 1); s.xn = new Float32Array(s.S + 1); s.yy = new Float32Array(s.S + 1);
-    s.draw();
-  };
-
-  Wave.prototype.draw = function () {
-    var s = this, ctx = s.ctx, W = s.w, H = s.h, S = s.S, cfg = s.cfg, xs = s.xs, yy = s.yy;
-    if (!W) return;
-    var t = s.t + s.shift, d = s.d, r, i, j, x, y, u, nz, g, R, al;
-    var GR = cfg.grey || GREY, dim = cfg.dim == null ? .3 : cfg.dim, pal = PAL[cfg.dark ? 'dark' : 'light'], grad, sh;
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = (cfg.lw || 1) * s.dpr * s.k;
-    for (r = 0; r < s.set.length; r++) {
-      R = s.set[r];
-      for (j = 0; j <= S; j++) {
-        s.xn[j] = j / S * 1.1 - .05;
-        s.xs[j] = s.xn[j] * W;
-        s.ya[j] = H * edge(R.a, s.xn[j], t);
-        s.yb[j] = H * edge(R.b, s.xn[j], t);
-      }
-      g = Math.min(1, d * .9); sh = g > .5 ? 1 : (R.sh || 1);
-      al = (R.al * (1 - d * dim)).toFixed(3);
-      grad = ctx.createLinearGradient(W * .15, 0, W * .95, 0);
-      grad.addColorStop(0, 'rgba(' + mix(pal[0], GR, g, sh) + ',' + al + ')');
-      grad.addColorStop(1, 'rgba(' + mix(pal[1], GR, g, sh) + ',' + al + ')');
-      ctx.strokeStyle = grad;
-      for (i = 0; i < R.n; i++) {
-        u = R.n > 1 ? i / (R.n - 1) : 0; nz = s.noise[r][i];
-        ctx.beginPath();
-        for (j = 0; j <= S; j++) {
-          x = xs[j];
-          y = s.ya[j] + (s.yb[j] - s.ya[j]) * u;
-          if (d > .001) y += d * H * (nz.amp * Math.sin(TAU * nz.k * s.xn[j] + nz.ph + t * nz.w) + nz.off);
-          yy[j] = y;
-        }
-        ctx.moveTo(xs[0], yy[0]);
-        for (j = 1; j < S; j++) ctx.quadraticCurveTo(xs[j], yy[j], (xs[j] + xs[j + 1]) * .5, (yy[j] + yy[j + 1]) * .5);
-        ctx.lineTo(xs[S], yy[S]);
-        ctx.stroke();
-      }
-    }
-    if (cfg.fadeLeft) {
-      g = ctx.createLinearGradient(0, 0, W * cfg.fadeLeft, 0);
-      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.45, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W * cfg.fadeLeft, H);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-  };
-
-  Wave.prototype.run = function () {
-    var s = this;
-    if (s.raf || !s.vis || doc.hidden || paused) return;
-    s.raf = win.requestAnimationFrame(s.tick);
-  };
-  Wave.prototype.stop = function () { var s = this; if (s.raf) { win.cancelAnimationFrame(s.raf); s.raf = 0; } };
-  Wave.prototype.show = function (v) { var s = this; s.vis = v; if (v) { s.last = 0; s.run(); } else s.stop(); };
-
-  function E(b, a1, k1, w1, p1, a2, k2, w2, p2) { return { b: b, a1: a1, k1: k1, w1: w1, p1: p1, a2: a2, k2: k2, w2: w2, p2: p2 }; }
-
-  var waves = [];
-  function makeWave(id, cfg) {
-    var cv = $(id); if (!cv || !cv.getContext) return null;
-    var w = new Wave(cv, cfg);
-    waves.push(w);
-    if ('IntersectionObserver' in win) {
-      new IntersectionObserver(function (en) { w.show(en[0].isIntersecting); }, { rootMargin: '120px 0px' }).observe(cv);
-    } else { w.show(true); }
-    if ('ResizeObserver' in win) new ResizeObserver(function () { w.size(); }).observe(cv);
-    else win.addEventListener('resize', function () { w.size(); });
-    return w;
-  }
-
   var heroEl = $('top'), heroIn = $('hero-in');
-  /* Die Linien entstehen erst nach dem ersten Bild der Seite. So steht der Text sofort,
-     und das Zeichnen hält den Aufbau nicht auf. */
-  var waveHero = null;
-  function startWaves() {
-    waveHero = makeWave('wave-hero', {
-      seed: 11, speed: .85, lw: .9,
-      ribbons: [
-        { n: 40, sh: 1, al: .62, a: E(.52, .22, .46, .17, 2.5, .05, 1.7, .26, .7), b: E(.84, .17, .55, .21, 3.5, .05, 1.4, .22, 2.1) },
-        { n: 30, sh: .82, al: .46, a: E(.68, .18, .58, .2, .5, .05, 1.5, .3, 1.2), b: E(.92, .13, .64, .16, 1.6, .06, 1.2, .25, .2) },
-        { n: 26, sh: 1.1, al: .6, a: E(.22, .14, .5, .14, 4.4, .04, 1.9, .28, .4), b: E(.44, .19, .42, .19, 5.2, .04, 1.3, .21, 3.0) }
-      ],
-      narrow: [
-        { n: 22, sh: 1, al: .62, a: E(.105, .045, .7, .2, 2.5, .012, 1.9, .3, .7), b: E(.19, .04, .85, .23, 3.5, .012, 1.5, .25, 2.1) },
-        { n: 16, sh: .82, al: .46, a: E(.14, .035, .9, .22, .5, .012, 1.6, .3, 1.2), b: E(.21, .03, 1.0, .18, 1.6, .012, 1.3, .26, .2) },
-        { n: 14, sh: 1.1, al: .6, a: E(.06, .03, .8, .16, 4.4, .01, 2.0, .28, .4), b: E(.115, .035, .65, .2, 5.2, .01, 1.4, .22, 3.0) }
-      ]
+  /* ------------------------------------------------------------------------
+     Bewegte Linien: Gezeichnet wird in js/linien.js, in einem eigenen Rechenstrang neben der
+     Seite. Hier wird nur gemeldet, wie groß die Flächen sind und ob man sie sieht.
+     Sie entstehen erst nach dem ersten Bild der Seite, der Text steht also sofort.
+     ------------------------------------------------------------------------ */
+  var linien = null, linienWarten = [];
+  function anLinien(m, mit) { if (linien) linien(m, mit); else if (m.art === 'weg') linienWarten.push(m); }
+  win.fwWeg = function (i) { anLinien({ art: 'weg', wert: i }); };
+  function linienTakt() { anLinien({ art: 'takt', still: paused, zu: doc.hidden }); }
+  function linienStart(senden, geteilt) {
+    linien = senden;
+    linienTakt();
+    all('canvas[id]').forEach(function (cv) {
+      var br = 0, ho = 0, k = clamp(parseFloat(win.getComputedStyle(root).fontSize) / 16, 1, 1.7);
+      function mass(art) {
+        var w = cv.clientWidth, h = cv.clientHeight, m;
+        if (!art && w === br && h === ho) return;
+        br = w; ho = h;
+        m = { art: art || 'mass', id: cv.id, w: w, h: h, dpr: win.devicePixelRatio || 1, k: k };
+        if (art) { m.cv = geteilt ? cv.transferControlToOffscreen() : cv; linien(m, geteilt ? [m.cv] : []); } else linien(m);
+      }
+      mass('neu');
+      if ('ResizeObserver' in win) new ResizeObserver(function () { mass(); }).observe(cv);
+      else win.addEventListener('resize', function () { mass(); });
+      if ('IntersectionObserver' in win) new IntersectionObserver(function (en) { linien({ art: 'sicht', id: cv.id, an: en[en.length - 1].isIntersecting }); }).observe(cv);
+      else linien({ art: 'sicht', id: cv.id, an: true });
     });
-
-
-    /* Seitenkopf der Unterseiten: dieselben Linien, langsamer und blasser */
-    makeWave('wave-kopf', {
-      seed: 17, speed: .55, lw: .9, fadeLeft: .58,
-      ribbons: [
-        { n: 24, sh: 1, al: .5, a: E(.34, .16, .5, .13, 1.8, .04, 1.6, .2, .6), b: E(.62, .15, .58, .16, 3.1, .04, 1.3, .18, 2.2) },
-        { n: 18, sh: 1.08, al: .34, a: E(.56, .14, .6, .15, 4.2, .04, 1.4, .22, 1.4), b: E(.8, .12, .66, .13, 5.3, .04, 1.1, .19, .3) }
-      ],
-      narrow: [
-        { n: 14, sh: 1, al: .45, a: E(.3, .09, .72, .15, 1.8, .03, 1.7, .22, .6), b: E(.56, .08, .84, .18, 3.1, .03, 1.4, .2, 2.2) },
-        { n: 10, sh: 1.08, al: .3, a: E(.52, .08, .86, .17, 4.2, .03, 1.5, .24, 1.4), b: E(.74, .07, .72, .15, 5.3, .03, 1.2, .2, .3) }
-      ]
-    });
-
-    makeWave('wave-contact', {
-      seed: 5, speed: .8, lw: .9, dark: true, fadeLeft: .66, t0: 40,
-      ribbons: [
-        { n: 28, sh: 1, al: .42, a: E(.3, .2, .5, .16, 1.1, .05, 1.6, .25, .9), b: E(.62, .2, .6, .2, 2.2, .05, 1.3, .22, 2.4) },
-        { n: 22, sh: 1.08, al: .3, a: E(.5, .18, .62, .19, 4.0, .05, 1.4, .3, 1.5), b: E(.78, .14, .7, .15, 5.1, .05, 1.1, .24, .1) }
-      ]
-    });
-    curQ = -1; update();
+    if (leicht) linien({ art: 'leicht' });
+    linienWarten.forEach(function (m) { linien(m); });
+    linienWarten = [];
+    if (heroEl) update();
+  }
+  var ua = win.navigator.userAgent, safari = /AppleWebKit/.test(ua) && !/Chrom(e|ium)\//.test(ua);
+  function linienLaden() {
+    var ich = doc.querySelector('script[src*="js/main."]'), adresse, w, s;
+    if (!ich || !doc.querySelector('canvas[id]')) return;
+    adresse = ich.src.replace(/main(\.min)?\.js/, 'linien$1.js');
+    /* Ersatzweg ohne Worker: dieselbe Datei in der Seite */
+    function selbst() {
+      if (s || linien) return;
+      win.fwLinien = function (n) { linienStart(n, false); };
+      s = doc.createElement('script'); s.src = adresse; doc.body.appendChild(s);
+    }
+    /* Safari und alle Browser auf dem iPhone: Im Test stürzte die Safari-Technik beim Seitenwechsel ab,
+       wenn ein Worker zeichnet. Dort zeichnet deshalb die Seite selbst, das Scrollen läuft ohnehin getrennt. */
+    if (safari || !win.Worker || !win.HTMLCanvasElement.prototype.transferControlToOffscreen) { selbst(); return; }
+    try {
+      w = new win.Worker(adresse);
+      w.onerror = function () { if (!linien) { w.terminate(); selbst(); } };
+      w.onmessage = function (e) {
+        w.onmessage = null;
+        if (!e.data) { w.terminate(); selbst(); return; }
+        linienStart(function (m, mit) { w.postMessage(m, mit || []); }, true);
+      };
+    } catch (e) { selbst(); }
   }
 
-  doc.addEventListener('visibilitychange', function () { waves.forEach(function (w) { w.last = 0; w.run(); }); });
+  doc.addEventListener('visibilitychange', linienTakt);
 
   /* Knopf „Bewegung anhalten“ im Hero und im Fuß */
   var motionBtns = [$('motion'), $('motion-foot')].filter(Boolean);
@@ -209,7 +99,7 @@
     paused = still;
     root.classList.toggle('is-still', still);
     store('fw-still', still ? '1' : '0');
-    waves.forEach(function (w) { if (still) { w.stop(); w.draw(); } else { w.last = 0; w.run(); } });
+    linienTakt();
     if (still && heroIn) { heroIn.style.transform = ''; heroIn.style.opacity = ''; }
     if (still) rotRest(); else rotWake();
     motionUi();
@@ -270,7 +160,7 @@
      als sein Rahmen und bewegt sich um hoechstens 12 %, es entsteht also nie ein Rand. */
   var momEl = doc.querySelector('.moment'), momImg = momEl && momEl.querySelector('img'), momOn = false;
   function momApply(y) {
-    if (!momImg || !M.momH) return;
+    if (selbstScroll || !momImg || !M.momH) return;
     if (paused) { if (momOn) { momImg.style.transform = ''; momOn = false; } return; }
     if (y + M.vh < M.momT || y > M.momT + M.momH) return;
     var f = clamp((M.momT + M.momH / 2 - y - M.vh / 2) / ((M.vh + M.momH) / 2), -1, 1);
@@ -328,31 +218,58 @@
     if (dark !== isDark) { isDark = dark; headEl.classList.toggle('is-dark', dark); }
   }
 
-  var ticking = false;
+  /* Schwache Rechner: Bleibt das Scrollen über 60 Bilder hinweg zäh, fällt der Weichzeichner im
+     Menübalken weg (er wird dafür deckender) und die Linien zeichnen beim Scrollen seltener.
+     Alle anderen Geräte behalten die volle Fassung. Gemerkt wird es bis zum Schließen des Fensters. */
+  var leicht = false, zuletzt = 0, zahl = 0, dauer = 0;
+  function leichter() {
+    leicht = true;
+    root.classList.add('is-leicht');
+    anLinien({ art: 'leicht' });
+    try { win.sessionStorage.setItem('fw-leicht', '1'); } catch (e) { /* dann misst die nächste Seite neu */ }
+  }
+  function messen(jetzt) {
+    var d = jetzt - zuletzt;
+    zuletzt = jetzt;
+    if (leicht || safari || d > 250) return;
+    dauer += d; zahl++;
+    if (zahl < 60) return;
+    if (dauer / zahl > 22) leichter();
+    zahl = 0; dauer = 0;
+  }
+  try { if (win.sessionStorage.getItem('fw-leicht') === '1') leichter(); } catch (e) { /* ohne Speicher wird neu gemessen */ }
+
+  var ticking = false, gemeldet = 0;
   function update() {
     ticking = false;
     var y = win.pageYOffset;
     if (!paused && y < M.heroH) {
-      if (waveHero) waveHero.shift = y * .0016;
-      if (heroIn) {
+      anLinien({ art: 'shift', id: 'wave-hero', wert: y * .0016 });
+      if (heroIn && !selbstScroll) {
         var f = clamp(y / (M.heroH * .85), 0, 1);
         heroIn.style.transform = 'translate3d(0,' + (-f * 28).toFixed(1) + 'px,0)';
         heroIn.style.opacity = (1 - f * .75).toFixed(3);
       }
     }
+    if (win.performance.now() - gemeldet > 80) { gemeldet = win.performance.now(); anLinien({ art: 'rollt' }); }
     scanApply(y);
     momApply(y);
     navApply(y);
     tabApply(y);
   }
-  win.addEventListener('scroll', function () { if (!ticking) { ticking = true; win.requestAnimationFrame(update); } }, { passive: true });
-  function relayout() { measure(); curQ = -1; curTab = -2; update(); }
+  win.addEventListener('scroll', function () { if (!ticking) { ticking = true; win.requestAnimationFrame(function (t) { messen(t); update(); }); } }, { passive: true });
+  function relayout() { letzteHoehe = root.scrollHeight; measure(); curQ = -1; curTab = -2; update(); }
   win.addEventListener('resize', relayout);
-  win.addEventListener('load', relayout);
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(relayout);
+  /* Nach dem Laden und nach der Schrift nur neu messen, wenn sich die Seite wirklich verschoben hat */
+  var letzteHoehe = 0;
+  function nachmessen() { var h = root.scrollHeight; if (h !== letzteHoehe) relayout(); }
+  win.addEventListener('load', nachmessen);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(nachmessen);
   if (pinMQ.addEventListener) pinMQ.addEventListener('change', relayout);
   relayout();
-  win.requestAnimationFrame(function () { win.requestAnimationFrame(startWaves); });
+  win.requestAnimationFrame(function () {
+    win.requestAnimationFrame(function () { if (win.requestIdleCallback) win.requestIdleCallback(linienLaden, { timeout: 500 }); else linienLaden(); });
+  });
 
   /* ------------------------------------------------------------------------
      Einblenden beim Scrollen, Reiter der Abschnitte
@@ -373,19 +290,19 @@
     rv.forEach(function (el) { io.observe(el); });
   }
 
-  /* Lichtstreifen der Icons: läuft langsam weiter, aber nur im sichtbaren Abschnitt.
+  /* Icons: Die Zeichnung läuft langsam weiter, aber nur bei Icons, die gerade im Bild sind.
      Der Versatz zählt je Block neu, sonst wartet das 25. Icon über 20 Sekunden. */
-  var ikBloecke = all('[data-rv]').filter(function (el) { return el.querySelector('.ik__z'); });
-  ikBloecke.forEach(function (el) {
-    all('.ik__z', el).forEach(function (w, i) { w.style.setProperty('--i', i); });
+  var ikZ = [];
+  all('[data-rv]').forEach(function (el) {
+    all('.ik__z', el).forEach(function (w, i) { w.style.setProperty('--i', i); ikZ.push(w); });
   });
   if (!('IntersectionObserver' in win)) {
-    ikBloecke.forEach(function (el) { el.classList.add('is-near'); });
+    ikZ.forEach(function (w) { w.classList.add('is-near'); });
   } else {
     var ikIo = new IntersectionObserver(function (en) {
       en.forEach(function (e) { e.target.classList.toggle('is-near', e.isIntersecting); });
-    }, { rootMargin: '10% 0px' });
-    ikBloecke.forEach(function (el) { ikIo.observe(el); });
+    });
+    ikZ.forEach(function (w) { ikIo.observe(w); });
   }
 
   /* Der Punkt im Headless-Schaubild läuft nur, solange es im Bild ist */
@@ -424,7 +341,7 @@
     r.wake = function () { if (!paused && r.vis) r.next(2200); };
     rots.push(r);
     if (host && 'IntersectionObserver' in win) {
-      new IntersectionObserver(function (en) { r.vis = en[0].isIntersecting; if (r.vis) r.wake(); else r.rest(); }, { threshold: schwelle || 0 }).observe(host);
+      new IntersectionObserver(function (en) { r.vis = en[en.length - 1].isIntersecting; r.box.classList.toggle('is-fern', !r.vis); if (r.vis) r.wake(); else r.rest(); }, { threshold: schwelle || 0 }).observe(host);
     } else r.wake();
   }
   function rotRest() { rots.forEach(function (r) { r.rest(); }); }
