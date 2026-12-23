@@ -227,7 +227,7 @@
   var pinMQ = win.matchMedia('(min-width: 64rem) and (min-height: 36rem)');
   var M = { top: 0, h: 0, mid: 0, vh: 0, pin: false, pw: 0, ph: 0, heroH: 0 }, curN = -1, curQ = -1;
 
-  var headEl = $('head'), darkEls = all('.scan, .moment, .contact'), darkR = [], headMid = 42, headH = 84, isDark = false;
+  var headEl = $('head'), darkEls = all('.scan, .moment, .contact, .nacht'), darkR = [], headMid = 42, headH = 84, isDark = false;
 
   /* Abschnitts-Reiter: der Reiter des Abschnitts, in dem man gerade ist, bleibt oben im
      Menuebalken stehen. Er liegt im Kopf selbst, damit Menue und Reiter eine Flaeche

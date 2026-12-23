@@ -5,7 +5,7 @@
 ## Leistungen
 
 - Headless CMS mit Astro und Strapi, Empfehlung für neue Websites
-- KI-Assistenten für Websites, Antworten aus eigenen Inhalten, automatische Abläufe zwischen Formular, E-Mail, Datenbank und PDF
+- KI-Assistenten für Websites, Antworten aus eigenen Inhalten, automatische Abläufe
 - Websites mit WordPress oder dem deutschen CMS Weblication, Betreuung auch für bestehende Websites mit WordPress, Weblication oder TYPO3
 - DSGVO-Report: Prüfung einer Website auf Datenschutz-Risiken, Ergebnis als Score von A bis G, Report Starter 169 € netto einmalig als PDF mit 30 Minuten Telefonat
 - Premium-Hosting, Backup auf externen Servern, Updates und Support

@@ -109,7 +109,7 @@ def unternehmen(bild_url):
         'sameAs': ['https://www.provenexpert.com/fairwilly-webservice-and-more/'],
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Leistungen', 'itemListElement': [
             angebot('Headless CMS mit Astro und Strapi', 'Websites mit getrennter Inhaltsverwaltung (Strapi) und Oberfläche (Astro) für hohe Ansprüche an Ladezeit, Gestaltung und Sicherheit.'),
-            angebot('KI-Assistenten und Automatisierung', 'KI-Assistenten für Websites, Antworten aus eigenen Inhalten und automatische Abläufe zwischen Formular, E-Mail, Datenbank und PDF.'),
+            angebot('KI-Assistenten und Automatisierung', 'KI-Assistenten für Websites, Antworten aus eigenen Inhalten und automatische Abläufe.'),
             angebot('Websites mit WordPress oder Weblication', 'Umsetzung und Pflege von Websites mit WordPress oder dem deutschen CMS Weblication.'),
             angebot('DSGVO-Report', 'Prüfung einer Website auf Datenschutz-Risiken mit Ergebnis als Score von A bis G, als PDF mit persönlichem Gespräch.', '169'),
             angebot('Hosting, Backup und Support', 'Premium-Hosting, Sicherungen auf externen Servern, Updates und Hilfe bei E-Mail-Problemen.'),
@@ -194,7 +194,8 @@ def baue(seite, modus):
     ]
     for block in daten:
         kopf.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>')
-    kopf += ['</head>', '<body>', '']
+    nacht = seite['key'] == 'ki'  # die KI-Seite ist dunkel, auch der Kopf von Anfang an
+    kopf += ['</head>', '<body class="nachts">' if nacht else '<body>', '']
 
     def punkt(key):
         s = NACH_KEY[key]
@@ -205,7 +206,7 @@ def baue(seite, modus):
     leiste = '\n'.join([
         '<a class="skip" href="#inhalt">Zum Inhalt springen</a>', '',
         SPRITE, '',
-        '<header class="head" id="head">', '  <div class="head__bar">',
+        '<header class="head is-dark" id="head">' if nacht else '<header class="head" id="head">', '  <div class="head__bar">',
         f'    <a class="logo" href="{{{{u:}}}}">{logo}</a>',
         '    <nav class="nav" id="nav" aria-label="Hauptmenü">',
         *['      ' + punkt(k) for k in MENUE],
@@ -220,6 +221,8 @@ def baue(seite, modus):
     block = re.sub(r'<nav class="foot__nav" aria-label="Seiten">.*?</nav>', lambda m: fuss, block, flags=re.S)
 
     ende = ['', '</main>', '', '<script src="{{a:js/main.js}}" defer></script>']
+    if nacht:
+        ende.append('<script src="{{a:js/ki.js}}" defer></script>')
     if modus == 'artefakt':
         ende.append(CLAUDE_FELDER)
     ende += ['</body>', '</html>', '']
