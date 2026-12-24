@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 100" width="430" height="100"><title>Fairwilly</title><defs><linearGradient id="v" x1="0" y1="0" x2="1" y2=".55"><stop stop-color="#B9D534"/><stop offset="1" stop-color="#3FA56B"/></linearGradient></defs>
+<g id="Symbol"><rect id="Kachel" width="100" height="100" rx="27" fill="url(#v)"/><g id="fw" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="9"><path d="M41 24H38.5a10.5 10.5 0 0 0-10.5 10.5V76"/><path d="M17.5 46H44.5V64.5a9.75 9.75 0 0 0 19.5 0V46"/><path d="M64 64.5a9.75 9.75 0 0 0 19.5 0V46"/></g></g>
+<g id="Schriftzug" transform="translate(124 70) scale(0.94)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10.4">
+<g id="f1" transform="translate(5.2 0)" stroke="#CBE44C"><path d="M9 0V-53a14 14 0 0 1 14-14h5"/><path d="M0 -43H25"/></g>
+<g id="a2" transform="translate(45.2 0)" stroke="#A8DE65"><path d="M36 0V-27a16 16 0 0 0-16-16h-4a16 16 0 0 0-16 16V-16a16 16 0 0 0 16 16h4a16 16 0 0 0 16-16"/></g>
+<g id="i3" transform="translate(98.2 0)" stroke="#86D77F"><path d="M0 0V-43"/><circle stroke="none" cy="-65" r="5.2" fill="#86D77F"/></g>
+<g id="r4" transform="translate(116.2 0)" stroke="#63D198"><path d="M0 0V-29a14 14 0 0 1 14-14h7"/></g>
+<g id="w5" transform="translate(154.2 0)" stroke="#FFFFFF"><path d="M0 -43V-13a13 13 0 0 0 13 13h2a13 13 0 0 0 13-13V-43"/><path d="M28 -13a13 13 0 0 0 13 13h2a13 13 0 0 0 13-13V-43"/></g>
+<g id="i6" transform="translate(228.2 0)" stroke="#FFFFFF"><path d="M0 0V-43"/><circle stroke="none" cy="-65" r="5.2" fill="#FFFFFF"/></g>
+<g id="l7" transform="translate(246.2 0)" stroke="#FFFFFF"><path d="M0 0V-67"/></g>
+<g id="l8" transform="translate(264.2 0)" stroke="#FFFFFF"><path d="M0 0V-67"/></g>
+<g id="y9" transform="translate(282.2 0)" stroke="#FFFFFF"><path d="M0 -43V-16a16 16 0 0 0 16 16h4a16 16 0 0 0 16-16"/><path d="M36 -43V6a14 14 0 0 1-14 14H7"/></g>
+</g></svg>

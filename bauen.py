@@ -22,7 +22,7 @@ QUELLE = os.path.join(HIER, 'quelle')
 # Adressen. LIVE ist die Domain nach dem Livegang, VORSCHAU die Adresse bei GitHub Pages.
 LIVE = 'https://www.fairwilly.de'
 VORSCHAU = 'https://willautzkat.github.io/fairwilly_relaunch/'
-LOGO_LIVE = 'https://www.fairwilly.de/default-wAssets/img/layout/logo-fairwilly.svg'
+LOGO_LIVE = LIVE + '/assets/logo-fairwilly.svg'
 BILD = 'assets/og-fairwilly.jpg'  # Vorschaubild für geteilte Links, 1200 x 630
 
 # Jede Seite: Ordner in der Vorschau (pfad), geplante Adresse nach dem Livegang (live), Titel, Beschreibung.
@@ -62,16 +62,10 @@ MENUE = ['leistungen', 'headless', 'ki', 'dsgvo', 'referenzen', 'ueber', 'kontak
 FUSSMENUE = ['leistungen', 'headless', 'ki', 'dsgvo', 'referenzen', 'ueber', 'kontakt']
 
 def symbol():
-    """Das @-Zeichen aus der Logo-Datei als Browser-Symbol."""
+    """Die grüne fw-Kachel als Browser-Symbol, direkt in der Seite."""
     from urllib.parse import quote
-    with open(os.path.join(HIER, 'assets', 'logo-fairwilly.svg'), encoding='utf-8') as f:
-        svg = f.read()
-    wege = re.findall(r'<path class="(cls-\d)" d="([^"]+)"', svg)
-    flaeche = next(d for c, d in wege if c == 'cls-1' and d.startswith('M0,42.54'))
-    zeichen = next(d for c, d in wege if c == 'cls-5')
-    bild = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 2.63 223.62 223.61'><path fill='#a8c115' d='" + flaeche
-            + "'/><path fill='#fff' fill-rule='evenodd' d='" + zeichen + "'/></svg>")
-    return 'data:image/svg+xml,' + quote(bild, safe="/:=,' ")
+    with open(os.path.join(HIER, 'assets', 'symbol-fairwilly.svg'), encoding='utf-8') as f:
+        return 'data:image/svg+xml,' + quote(f.read().strip().replace('"', "'"), safe="/:=,' ")
 
 
 SYMBOL = symbol()
@@ -235,7 +229,8 @@ def baue(seite, modus):
         kopf.append('<link rel="preload" href="{{a:assets/fonts/ibm-plex-mono-latin-500-normal.woff2}}" as="font" type="font/woff2" crossorigin>')
     kopf += [
         '<style>' + STILE + '</style>',
-        "<script>document.documentElement.className='js'</script>",
+        # is-auftritt: Das Logo ploppt auf, wenn jemand die Website öffnet oder neu lädt, nicht beim Wechsel zwischen den Seiten
+        "<script>(function(d){d.className='js';try{var n=performance.getEntriesByType('navigation')[0];if(document.referrer.indexOf(location.origin+'/')!==0&&(!n||n.type!=='back_forward')&&localStorage.getItem('fw-still')!=='1')d.className='js is-auftritt'}catch(e){}})(document.documentElement)</script>",
         # Seitenwechsel: Der Browser bereitet die nächste Seite vor, sobald die Maus kurz auf einem Link ruht.
         '<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"a[href]:not([href^=\\"http\\"]):not([href^=\\"#\\"]):not([href^=\\"mailto\\"]):not([href^=\\"tel\\"])"},"eagerness":"moderate"}]}</script>',
     ]
@@ -251,7 +246,8 @@ def baue(seite, modus):
         hier = ' aria-current="page"' if s is seite else ''
         return f'<a href="{{{{u:{s["pfad"]}}}}}"{hier}>{e(s["name"])}</a>'
 
-    logo = '<img src="{{a:assets/logo-fairwilly.svg}}" alt="Fairwilly, webservices and more" width="1247" height="226"><span class="vh">, zur Startseite</span>'
+    # Das Logo steht als Zeichnung in der Seite, damit es sich bewegen und auf Dunkel die Farbe wechseln kann
+    logo = lies('logo.svg').strip() + '<span class="vh">Fairwilly, zur Startseite</span>'
     leiste = '\n'.join([
         '<a class="skip" href="#inhalt">Zum Inhalt springen</a>', '',
         SPRITE, '',

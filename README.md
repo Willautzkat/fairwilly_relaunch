@@ -16,6 +16,7 @@ Vorschau: https://willautzkat.github.io/fairwilly_relaunch/
 | `js/ki.js` | die Vorführungen der KI-Seite |
 | `pixel.py` | zeichnet alle bewegten Pixel-Icons (`assets/pixel-*.svg`) |
 | `js/*.min.js` | verkleinerte Fassungen, entstehen durch `bauen.py`. Nicht von Hand bearbeiten. |
+| `quelle/logo.svg` | das Logo im Menü, mit den Teilen für die Animation. Einzeln liegt es als `assets/logo-fairwilly.svg`, `…-dunkel.svg` und `symbol-fairwilly.svg`. |
 | `assets/` | Logo, Bilder (WebP in mehreren Größen), Schriften (lokal, kein Abruf bei Google), Vorschaubild |
 | `index.html` und die Ordner `dienstleistung/`, `projektreferenzen/`, `ueber-uns/`, `kontakt/` | die fertigen Seiten. Sie entstehen durch `bauen.py` und werden nicht von Hand bearbeitet. |
 | `llms.txt` | Kurzprofil für KI-Suchen |

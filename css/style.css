@@ -244,9 +244,28 @@ button,input{font:inherit;color:inherit}
   .is-leicht .head.is-dark{background:rgba(20,24,20,.97)}
 }
 .head__bar{position:relative;display:flex;align-items:center;gap:1.5rem;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--bar-h);margin-inline:auto;padding-inline:var(--pad)}
-/* Logo: die Originaldatei von fairwilly.de, unverändert. Grün, Grau und Weiß tragen auf hellem und dunklem Grund. */
+/* Logo (neu seit 24.12.2026): im Menü als Zeichnung aus quelle/logo.svg, im Fuß als assets/logo-fairwilly-dunkel.svg */
 .logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
-.logo img{display:block;height:2.125rem;width:auto}
+.logo :is(img,svg){display:block;height:2.375rem;width:auto;overflow:visible}
+.logo__b{color:var(--c-tinte);transition:color .35s}
+.logo__f{color:var(--h)}
+.logo__p{fill:currentColor;stroke:none}
+.head.is-dark .logo__b{color:var(--c-white)}
+.head.is-dark .logo__f{color:var(--d)}
+/* Auftritt „Plopp“: Die Kachel ploppt auf, rutscht nach links und schiebt den Namen heraus. Beim Öffnen der Website, nicht beim Seitenwechsel (Klasse is-auftritt aus dem Kopf der Seite). */
+.logo__k{transform-origin:50px 50px}
+.logo :is(.logo__b,.logo__p){transform-box:fill-box;transform-origin:50% 50%}
+.logo__z{transform-origin:50px 76px}
+.is-auftritt .logo__k{animation:logo-k 1.32s .15s both}
+.is-auftritt .logo__z{animation:logo-z .5s cubic-bezier(.34,1.56,.64,1) .35s both}
+.is-auftritt .logo__z2{animation-delay:.43s}
+.is-auftritt .logo__b{animation:logo-b .52s var(--ease) calc(.95s + (8 - var(--i)) * 22ms) both}
+.is-auftritt .logo__p{animation:logo-p .42s cubic-bezier(.34,1.56,.64,1) calc(1.35s + var(--i) * 45ms) both}
+.is-still .logo *{animation:none}
+@keyframes logo-k{0%{transform:translateX(158px) scale(0);opacity:0;animation-timing-function:cubic-bezier(.3,.6,.4,1)}4%{opacity:1}22%{transform:translateX(158px) scale(1.16);animation-timing-function:ease-in-out}32%{transform:translateX(158px) scale(.95)}40%{transform:translateX(158px) scale(1)}56%{transform:translateX(158px) scale(1);animation-timing-function:cubic-bezier(.6,0,.2,1)}84%{transform:translateX(-7px) scale(1.04,.97);animation-timing-function:ease-out}100%{transform:none;opacity:1}}
+@keyframes logo-z{from{transform:scaleY(0)}to{transform:none}}
+@keyframes logo-b{from{transform:translateX(var(--w)) scale(.5);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes logo-p{from{transform:translateY(-16px) scale(0);opacity:0}to{transform:none;opacity:1}}
 .nav{display:flex;gap:.125rem;margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .75rem;white-space:nowrap;border-radius:var(--r-pill);font-size:var(--fs-small);text-decoration:none;color:var(--c-ink);transition:color .35s,background-color var(--t-fast),box-shadow var(--t-fast)}
 .nav a{position:relative}
@@ -671,7 +690,7 @@ button,input{font:inherit;color:inherit}
 /* Handy */
 @media (max-width:47.99rem){
   :root{--bar-h:4rem;--tab-h:1.875rem}
-  .logo img{height:1.875rem}
+  .logo :is(img,svg){height:2.125rem}
   .head__cta{display:none}
   .burger{margin-left:auto}
   .hero__in{padding-top:20svh;gap:min(1.25rem,2.4svh)}

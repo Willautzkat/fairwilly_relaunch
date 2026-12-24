@@ -290,6 +290,9 @@
     rv.forEach(function (el) { io.observe(el); });
   }
 
+  /* Nach dem Auftritt des Logos die Klasse wegnehmen, sonst liefe er nach „Bewegung starten“ noch einmal */
+  if (root.classList.contains('is-auftritt')) win.setTimeout(function () { root.classList.remove('is-auftritt'); }, 2600);
+
   /* Icons: Die Zeichnung läuft langsam weiter, aber nur bei Icons, die gerade im Bild sind.
      Der Versatz zählt je Block neu, sonst wartet das 25. Icon über 20 Sekunden. */
   var ikZ = [];
