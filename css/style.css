@@ -55,7 +55,7 @@
   --g-da:#CBE44C;
   --g-db:#63D198;
   --g-fill:linear-gradient(115deg,var(--g-a) 0%,var(--g-b) 100%);
-  --g-btn:linear-gradient(115deg,var(--g-a) 0%,var(--g-a) 35%,var(--g-b) 140%);
+  --g-btn:linear-gradient(100deg,#3F7A1C 0%,#0C6E4B 100%); /* dunkel genug für weiße Schrift (mindestens 5,2 : 1) */
   --g-text:linear-gradient(100deg,var(--g-ta) 0%,var(--g-tb) 100%);
   --g-text-dark:linear-gradient(100deg,var(--g-da) 0%,var(--g-db) 100%);
   --g-glow:rgba(120,190,60,.32);
@@ -153,8 +153,8 @@ button,input{font:inherit;color:inherit}
 @media (forced-colors:active){.acc{background:none;color:inherit;-webkit-text-fill-color:currentColor}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:0 1.375rem;border:1px solid transparent;border-radius:var(--r-pill);font:500 .9375rem/1.1 var(--ff-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:filter var(--t-fast),border-color var(--t-fast),box-shadow var(--t-press),transform var(--t-press)}
-.btn--green{background:var(--g-btn);color:var(--c-ink);font-weight:600}
-.btn--green:hover{filter:brightness(1.05)}
+.btn--green{background:var(--g-btn) border-box;color:var(--c-white);font-weight:600}
+.btn--green:hover{filter:brightness(1.1)}
 .btn--ghost{background:var(--c-bg);border-color:var(--c-line-btn);color:var(--c-ink)}
 .btn--ghost:hover{border-color:var(--c-ink)}
 .btn--sm{min-height:2.5rem;padding:0 1.125rem;font-size:var(--fs-small)}
@@ -868,7 +868,6 @@ button,input{font:inherit;color:inherit}
 .nachts{background:var(--c-tinte)}
 .nacht{color-scheme:dark;--c-bg:#111411;--c-soft:#181C18;--c-soft-deep:#252B25;--c-ink:#FFFFFF;--c-muted:#A9B0A6;--c-line:rgba(255,255,255,.12);--c-line-strong:rgba(255,255,255,.2);--c-line-btn:rgba(255,255,255,.45);--c-green-deep:#CBE44C;--g-text:var(--g-text-dark);--sh-card:none;color:var(--c-ink);background:var(--c-bg)}
 .nacht.sec--soft{background:var(--c-soft)}
-.nacht .btn--green{color:var(--c-tinte)}
 .nacht .btn--ghost{background:transparent}
 .nacht .lo__k{background:var(--c-white)}
 .nacht .tools li{background:var(--c-soft-deep)}
