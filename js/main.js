@@ -296,6 +296,7 @@
   all('[data-rv]').forEach(function (el) {
     all('.ik__z', el).forEach(function (w, i) { w.style.setProperty('--i', i); ikZ.push(w); });
   });
+  ikZ = ikZ.concat(all('.pix img'));
   if (!('IntersectionObserver' in win)) {
     ikZ.forEach(function (w) { w.classList.add('is-near'); });
   } else {

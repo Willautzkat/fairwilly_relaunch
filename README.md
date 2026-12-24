@@ -14,6 +14,7 @@ Vorschau: https://willautzkat.github.io/fairwilly_relaunch/
 | `js/main.js` | DSGVO-Szene, Menü, Formular, Einblenden |
 | `js/linien.js` | zeichnet alle bewegten Linien, möglichst in einem eigenen Rechenstrang neben der Seite |
 | `js/ki.js` | die Vorführungen der KI-Seite |
+| `pixel.py` | zeichnet die drei Pixel-Icons auf der Startseite (`assets/pixel-*.svg`) |
 | `js/*.min.js` | verkleinerte Fassungen, entstehen durch `bauen.py`. Nicht von Hand bearbeiten. |
 | `assets/` | Logo, Bilder (WebP in mehreren Größen), Schriften (lokal, kein Abruf bei Google), Vorschaubild |
 | `index.html` und die Ordner `dienstleistung/`, `projektreferenzen/`, `ueber-uns/`, `kontakt/` | die fertigen Seiten. Sie entstehen durch `bauen.py` und werden nicht von Hand bearbeitet. |
