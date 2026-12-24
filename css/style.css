@@ -843,7 +843,7 @@ button,input{font:inherit;color:inherit}
 
 /* ==========================================================================
    KI-Seite: dunkel, mit drei Stücken, die zeigen, wie KI arbeitet:
-   Wort für Wort schreiben (.nw), Anliegen ordnen (.ord), im Wissen nachschlagen (.wis).
+   Pixel-Szenen im Kopf und zu jeder Aufgabe (.szene, .faelle), Programme nach Gebiet (.werk).
    .nacht dreht nur die Tokens um, die Bausteine bleiben dieselben. Skript: js/ki.js
    ========================================================================== */
 .nachts{background:var(--c-tinte)}
@@ -855,10 +855,10 @@ button,input{font:inherit;color:inherit}
 .nacht .tools li{background:var(--c-soft-deep)}
 
 .kih{position:relative;overflow:hidden;padding:calc(var(--head-h) + clamp(2rem,6svh,4.5rem)) 0 calc(var(--tab-h) + clamp(1.75rem,3.4vw,3rem))}
-.kih .wrap,#ki-regeln .wrap{position:relative;z-index:1}
+.kih .wrap,#ki-warum .wrap{position:relative;z-index:1}
 .kih__bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .reg__bg{position:absolute;left:0;bottom:0;width:48%;height:54%;pointer-events:none}
-#ki-regeln .split__head{position:static}
+#ki-warum .split__head{position:static}
 .kih__h{margin-top:1.25rem;font:var(--fw-d) clamp(2.75rem,1.2rem + 5.4vw,6.25rem)/1.02 var(--ff-display);letter-spacing:-.045em;max-width:11.5em}
 .nw__w{display:inline-block;transition:opacity .5s var(--ease)}
 .js .kih.is-lauf .nw__w{opacity:.2}
@@ -867,79 +867,51 @@ button,input{font:inherit;color:inherit}
 .js .nw__w{cursor:default}
 .kih__u{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:2rem var(--col);align-items:start;margin-top:clamp(1.75rem,5svh,3.25rem)}
 .kih__u .btn{margin-top:1.5rem}
-.nw__t,.nw__n{font-size:var(--fs-small);line-height:1.5;color:var(--c-muted)}
-.nw__l{display:grid;gap:.5rem;margin:.75rem 0 .875rem;font:400 1.0625rem/1.3 var(--ff-mono)}
-.nw__l li{position:relative;display:flex;align-items:center;height:2.5rem;padding:0 .875rem;border-radius:var(--r-sm);background:var(--c-soft);overflow:hidden;color:var(--c-muted)}
-.nw__l span{position:relative;z-index:1}
-.nw__l i{position:absolute;inset:0;background:var(--c-soft-deep);transform:scaleX(.2);transform-origin:left center;transition:transform .5s var(--ease)}
-.nw__l li:first-child{color:var(--c-white)}
-.nw__l li:first-child i{background:var(--g-fill);opacity:.32}
-.is-still .nw__w,.is-still .nw__l i{transition:none}
+.is-still .nw__w{transition:none}
+.kih__b{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.kih__u .kih__b .btn{margin-top:0}
 
-.ord__top{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
-.ord__b{margin-top:.5rem}
-.ord__b[hidden]{display:none}
-.ord{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:var(--abs)}
-.ord__g h3{width:fit-content;padding-bottom:.1em;font:var(--fw-d) clamp(1.25rem,1.8vw,1.625rem)/1.2 var(--ff-display);letter-spacing:-.025em;background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .8s var(--ease) .7s}
-.ord__g ul{display:grid;gap:.625rem;margin-top:1rem}
-.ord__i{display:flex;align-items:center;min-height:3.5rem;padding:.625rem 1rem;border-radius:1rem 1rem 1rem .25rem;background:var(--c-soft-deep);font-size:.9375rem;line-height:1.35;transition:transform 1.3s cubic-bezier(.3,.1,.2,1),opacity .8s;transition-delay:calc(var(--n,0) * 45ms)}
-.ord.is-wirr .ord__i{transform:var(--t,none);opacity:.62}
-.ord.is-wirr h3{opacity:0;transition-delay:0s}
-.ord.is-sofort *{transition:none!important}
-.is-still .ord *{transition:none}
+/* Pixel-Szenen: gezeichnet von js/ki.js, im selben Stil wie die Pixel-Icons */
+.szene{display:block;width:100%;height:auto}
+.szene--kopf{aspect-ratio:44/20}
+/* Aufgaben: links zum Aufklappen, rechts die Szene dazu. Auf schmalen Fenstern wandert sie in die offene Aufgabe. */
+.faelle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--col);align-items:start}
+.faelle__b{position:sticky;top:calc(var(--head-h) + 1.5rem);padding:clamp(1.25rem,2.6vw,2.25rem);border-radius:var(--r-lg);background:var(--c-bg)}
+.faelle__b .szene{aspect-ratio:32/20}
+.fall{border-top:1px solid var(--c-line-strong)}
+.fall:last-child{border-bottom:1px solid var(--c-line-strong)}
+.fall summary{display:flex;align-items:center;min-height:3.75rem;padding:.75rem 0;cursor:pointer;list-style:none}
+.fall summary::-webkit-details-marker{display:none}
+.fall h3{padding-bottom:.08em;font:var(--fw-d) clamp(1.25rem,1.9vw,1.625rem)/1.2 var(--ff-display);letter-spacing:-.025em;color:var(--c-muted);transition:color var(--t-fast)}
+.fall summary:hover h3{color:var(--c-ink)}
+.fall[open] h3{background:var(--g-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fall__i{padding-bottom:1.5rem}
+.fall[open] .fall__i{animation:qa .4s var(--ease)}
+.fall__i>p{max-width:34em;text-wrap:pretty}
+.fall__v{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem var(--gap);margin-top:1.125rem;font-size:.9375rem;line-height:1.5}
+.fall__v dt{font-size:var(--fs-small);color:var(--c-muted)}
+.fall__v div+div dt{color:var(--c-green-deep)}
+.fall__v dd{margin-top:.25rem;text-wrap:pretty}
+.fall__v div:first-child dd{color:var(--c-muted)}
 
-.wis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r-lg);background:var(--c-soft);overflow:hidden}
-.wis>div{padding:clamp(1.25rem,2.4vw,2.125rem)}
-.wis h3{font:500 var(--fs-small)/1.3 var(--ff-display);color:var(--c-muted)}
-.wis__f ul{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.875rem}
-.wis__q{min-height:2.75rem;padding:.5rem 1.125rem;border:1px solid var(--c-line-strong);border-radius:var(--r-pill);background:transparent;font:500 .9375rem/1.3 var(--ff-body);text-align:left;cursor:pointer;transition:border-color var(--t-fast),background-color var(--t-fast)}
-.wis__q:hover{border-color:var(--c-ink)}
-.wis__q[aria-pressed="true"]{background:var(--c-white);border-color:var(--c-white);color:var(--c-tinte)}
-.wis__a{min-height:5.2em;margin-top:clamp(1.5rem,3vw,2.25rem);font:var(--fw-d) clamp(1.25rem,1.9vw,1.75rem)/1.3 var(--ff-display);letter-spacing:-.02em;text-wrap:pretty}
-.wis__a span{animation:wort .45s var(--ease) both;animation-delay:calc(var(--n) * 70ms + .5s)}
-@keyframes wort{from{opacity:0}}
-.is-still .wis__a span{animation:none}
-.wis__d{background:var(--c-soft-deep)}
-.wis__d p{margin-top:.875rem;font-size:clamp(1rem,1.3vw,1.125rem);line-height:1.85;color:var(--c-muted)}
-.wis__s{position:relative;padding:.125em .2em;margin-inline:-.2em;border-radius:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .4s,background-color .4s}
-.wis__s.is-on{background:var(--g-a);color:var(--c-tinte)}
-.wis__h{margin-top:1rem;font-size:var(--fs-small);color:var(--c-muted)}
+.werk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem var(--gap)}
+.werk h3{font:var(--fw-d) var(--fs-h3)/1.25 var(--ff-display);letter-spacing:-.02em}
+.werk p{margin:.5rem 0 1rem;color:var(--c-muted);font-size:.9375rem;text-wrap:pretty}
+.cells--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 @media (max-width:63.99rem){
-  .kih__u,.wis{grid-template-columns:minmax(0,1fr)}
-  .ord{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1rem}
+  .kih__u,.faelle{grid-template-columns:minmax(0,1fr)}
+  .faelle__b{position:static}
+  .fall__i .faelle__b{margin-top:1.25rem}
+  .cells--4,.werk{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:47.99rem){
-  .ord__i{padding:.5rem .75rem;font-size:.875rem}
-  .ord__i:nth-child(4){display:none}
+  .cells--4,.werk,.fall__v{grid-template-columns:minmax(0,1fr)}
 }
 
-/* Kleine Bewegungen der KI-Seite, jede mit einem Grund. Nur transform, translate und opacity. */
-/* Ungeordnete Nachrichten schweben, geordnete liegen still */
-.ord.is-wirr .ord__i{animation:schweben calc(4s + var(--n,0) * .22s) ease-in-out calc(var(--n,0) * -.7s) infinite alternate}
-/* Ausserhalb des Bildes ruht das Schweben */
-.ord.is-fern.is-wirr .ord__i{animation-play-state:paused}
-@keyframes schweben{from{translate:0 -.3125rem}to{translate:.25rem .3125rem}}
-/* Beim Ankommen leuchtet jede Nachricht einmal kurz auf */
-.ord__i{position:relative;isolation:isolate}
-.ord__i::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--g-fill);opacity:0;z-index:-1;pointer-events:none}
-.ord.is-fertig .ord__i::after{animation:ankommen 1.1s ease-out calc(var(--n,0) * 45ms + 1s) both}
-@keyframes ankommen{0%{opacity:0}30%{opacity:.5}100%{opacity:0}}
-/* Nachschlagen: weicher Schein von oben nach unten, drei Punkte, dann die Antwort */
-.wis__d{position:relative;overflow:hidden}
-.wis__d::after{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(180deg,transparent,rgba(203,228,76,.16),transparent);opacity:0;pointer-events:none}
-.wis__d.is-sucht::after{animation:suchen .9s ease-in-out both}
-@keyframes suchen{0%{transform:translateY(-100%);opacity:0}25%,70%{opacity:1}100%{transform:translateY(225%);opacity:0}}
-.wis__s.is-on{transition-delay:.4s}
-.wis__a{position:relative}
-.wis__a.is-sucht::before{content:"";position:absolute;left:0;top:.5em;width:2.25rem;height:.5rem;background:radial-gradient(circle at .25rem 50%,var(--g-da) .1875rem,transparent .25rem),radial-gradient(circle at 1.125rem 50%,var(--g-da) .1875rem,transparent .25rem),radial-gradient(circle at 2rem 50%,var(--g-da) .1875rem,transparent .25rem);animation:denken .75s ease-in-out both;pointer-events:none}
-@keyframes denken{0%{opacity:0}25%{opacity:1}50%{opacity:.4}75%{opacity:1}100%{opacity:0}}
-.wis__a span{animation-delay:calc(var(--n) * 70ms + .75s)}
 /* Angebote: Die obere Linie füllt sich beim Überfahren, wie bei den Schritten */
 .cells--ki li{position:relative}
 .cells--ki li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:.125rem;border-radius:.0625rem;background:var(--g-fill);transform:scaleX(0);transform-origin:left center;transition:transform .6s var(--ease)}
 @media (hover:hover){.cells--ki li:hover::before{transform:scaleX(1)}}
-.is-still .ord .ord__i{animation:none}
-.is-still .ord__i::after,.is-still .wis__d::after,.is-still .wis__a::before{animation:none!important;opacity:0}
 .is-still .cells--ki li::before{transition:none}
 @media (max-width:63.99rem){.reg__bg{display:none}}
