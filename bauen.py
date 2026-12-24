@@ -54,6 +54,10 @@ SEITEN = [
          text='Kontakt zu Fairwilly: Telefon 08142 / 3056-285, E-Mail post@fairwilly.de, Industriestraße 31 in 82194 Gröbenzell bei München. Termine auch online.'),
 ]
 NACH_KEY = {s['key']: s for s in SEITEN}
+# Seite für falsche Links. Sie steht nicht im Menü und nicht in der Sitemap und ist immer für Suchmaschinen gesperrt.
+# Sie wird unter jeder beliebigen Adresse gezeigt, deshalb brauchen ihre Links den vollen Pfad ab der Domain.
+FEHLT = dict(key='404', pfad='', live='/404.html', datei='404.html', name='Nicht gefunden', eltern=None,
+             titel='Seite nicht gefunden | Fairwilly', text='Diese Seite haben wir nicht gefunden. Von hier aus geht es weiter.')
 MENUE = ['leistungen', 'headless', 'ki', 'dsgvo', 'referenzen', 'ueber', 'kontakt']
 FUSSMENUE = ['leistungen', 'headless', 'ki', 'dsgvo', 'referenzen', 'ueber', 'kontakt']
 
@@ -183,6 +187,8 @@ STAND = skripte_klein()
 def baue(seite, modus):
     tiefe = seite['pfad'].count('/')
     hoch = '../' * tiefe
+    if seite is FEHLT and modus != 'artefakt':
+        hoch = '/' if modus == 'live' else '/' + VORSCHAU.split('/', 3)[3]
 
     def adresse(pfad):
         ziel = hoch + pfad
@@ -210,7 +216,9 @@ def baue(seite, modus):
             f'<title>{e(seite["titel"])}</title>']
     if modus == 'artefakt':
         kopf.append(f'<meta name="claude:search" content="{e(CLAUDE_SUCHE)}">')
-    if modus != 'live':
+    if seite is FEHLT:
+        kopf.append('<meta name="robots" content="noindex">')
+    elif modus != 'live':
         kopf.append('<!-- Vorschau: für Suchmaschinen gesperrt. Die Fassung für den Livegang baut „python3 bauen.py --live ORDNER“ ohne diese Zeile. -->')
         kopf.append('<meta name="robots" content="noindex, nofollow, noarchive">')
     kopf += [
@@ -233,6 +241,8 @@ def baue(seite, modus):
     ]
     for block in daten:
         kopf.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>')
+    if seite is FEHLT:
+        kopf = [z for z in kopf if 'rel="canonical"' not in z and 'property="og:url"' not in z]
     nacht = seite['key'] == 'ki'  # die KI-Seite ist dunkel, auch der Kopf von Anfang an
     kopf += ['</head>', '<body class="nachts">' if nacht else '<body>', '']
 
@@ -286,6 +296,8 @@ def main():
         os.makedirs(ordner, exist_ok=True)
         with open(os.path.join(ordner, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(baue(seite, modus))
+    with open(os.path.join(ziel, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(baue(FEHLT, modus))
     if modus == 'live':
         with open(os.path.join(ziel, 'robots.txt'), 'w', encoding='utf-8') as f:
             f.write(f'User-agent: *\nAllow: /\n\nSitemap: {LIVE}/sitemap.xml\n')
