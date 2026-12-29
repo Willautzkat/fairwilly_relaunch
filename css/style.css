@@ -55,7 +55,7 @@
   --g-da:#CBE44C;
   --g-db:#63D198;
   --g-fill:linear-gradient(115deg,var(--g-a) 0%,var(--g-b) 100%);
-  --g-btn:linear-gradient(100deg,#3F7A1C 0%,#0C6E4B 100%); /* dunkel genug für weiße Schrift (mindestens 5,2 : 1) */
+  --g-btn:linear-gradient(115deg,var(--g-a) 0%,var(--g-a) 35%,var(--g-b) 140%);
   --g-text:linear-gradient(100deg,var(--g-ta) 0%,var(--g-tb) 100%);
   --g-text-dark:linear-gradient(100deg,var(--g-da) 0%,var(--g-db) 100%);
   --g-glow:rgba(120,190,60,.32);
@@ -153,8 +153,8 @@ button,input{font:inherit;color:inherit}
 @media (forced-colors:active){.acc{background:none;color:inherit;-webkit-text-fill-color:currentColor}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:0 1.375rem;border:1px solid transparent;border-radius:var(--r-pill);font:500 .9375rem/1.1 var(--ff-body);text-decoration:none;white-space:nowrap;cursor:pointer;transition:filter var(--t-fast),border-color var(--t-fast),box-shadow var(--t-press),transform var(--t-press)}
-.btn--green{background:var(--g-btn) border-box;color:var(--c-white);font-weight:600}
-.btn--green:hover{filter:brightness(1.1)}
+.btn--green{background:var(--g-btn);color:var(--c-ink);font-weight:600}
+.btn--green:hover{filter:brightness(1.05)}
 .btn--ghost{background:var(--c-bg);border-color:var(--c-line-btn);color:var(--c-ink)}
 .btn--ghost:hover{border-color:var(--c-ink)}
 .btn--sm{min-height:2.5rem;padding:0 1.125rem;font-size:var(--fs-small)}
@@ -244,28 +244,42 @@ button,input{font:inherit;color:inherit}
   .is-leicht .head.is-dark{background:rgba(20,24,20,.97)}
 }
 .head__bar{position:relative;display:flex;align-items:center;gap:1.5rem;width:100%;max-width:calc(var(--max) + 2 * var(--pad));height:var(--bar-h);margin-inline:auto;padding-inline:var(--pad)}
-/* Logo (neu seit 24.12.2026): im Menü als Zeichnung aus quelle/logo.svg, im Fuß als assets/logo-fairwilly-dunkel.svg */
-.logo{display:inline-flex;align-items:center;flex:none;text-decoration:none}
-.logo :is(img,svg){display:block;height:2.375rem;width:auto;overflow:visible}
-.logo__b{color:var(--c-tinte);transition:color .35s}
-.logo__f{color:var(--h)}
-.logo__p{fill:currentColor;stroke:none}
-.head.is-dark .logo__b{color:var(--c-white)}
-.head.is-dark .logo__f{color:var(--d)}
-/* Auftritt „Plopp“: Die Kachel ploppt auf, rutscht nach links und schiebt den Namen heraus. Beim Öffnen der Website, nicht beim Seitenwechsel (Klasse is-auftritt aus dem Kopf der Seite). */
-.logo__k{transform-origin:50px 50px}
-.logo :is(.logo__b,.logo__p){transform-box:fill-box;transform-origin:50% 50%}
-.logo__z{transform-origin:50px 76px}
-.is-auftritt .logo__k{animation:logo-k 1.32s .15s both}
-.is-auftritt .logo__z{animation:logo-z .5s cubic-bezier(.34,1.56,.64,1) .35s both}
-.is-auftritt .logo__z2{animation-delay:.43s}
-.is-auftritt .logo__b{animation:logo-b .52s var(--ease) calc(.95s + (8 - var(--i)) * 22ms) both}
-.is-auftritt .logo__p{animation:logo-p .42s cubic-bezier(.34,1.56,.64,1) calc(1.35s + var(--i) * 45ms) both}
+/* Logo „Nur das Wort“ (seit 29.12.2026): im Menü als Zeichnung aus quelle/logo.svg, im Fuß als assets/logo-fairwilly-dunkel.svg */
+.logo{--logo-g1:#7FA300;--logo-g2:#0F7A55;display:inline-flex;align-items:center;flex:none;text-decoration:none}
+.logo :is(img,svg){display:block;height:2.6875rem;width:auto;overflow:visible}
+.logo__b{color:var(--c-tinte);transform-origin:0 5.75px;transition:color .35s}
+.logo__p{fill:var(--logo-g1);stroke:none;transform-box:fill-box;transform-origin:50% 100%;transition:fill .35s}
+.logo__g1{color:var(--logo-g1)}
+.logo__g2{color:var(--logo-g2)}
+.head.is-dark .logo{--logo-g1:#CBE44C;--logo-g2:#63D198}
+.head.is-dark .logo__b:not(.logo__g1,.logo__g2){color:var(--c-white)}
+/* Auftritt „Hüpfer“: Ein grünes Kästchen hüpft durch das Wort. Wo es landet, wächst ein Buchstabe, am Ende sitzt es als i-Punkt. Beim Öffnen der Website, nicht beim Seitenwechsel (Klasse is-auftritt aus dem Kopf der Seite). */
+.logo{--feder:cubic-bezier(.34,1.56,.64,1);--hoch:cubic-bezier(.2,.6,.4,1);--runter:cubic-bezier(.6,0,.8,.4)}
+.is-auftritt .logo__b{animation:logo-b .42s var(--feder) calc(.15s + var(--s)) both}
+.logo__b0{--s:.2s}
+.logo__b1{--s:.46s}
+.logo__b2{--s:.6s}
+.logo__b3{--s:.98s}
+.logo__b4{--s:1.2s}
+.logo__b5{--s:1.36s}
+.logo__b6{--s:1.52s}
+.logo__b7{--s:1.6s}
+.logo__b8{--s:1.68s}
+.is-auftritt .logo__x1{animation:logo-x1 .56s linear .35s both}
+.is-auftritt .logo__y1{animation:logo-y1 .56s .35s both}
+.is-auftritt .logo__x2{animation:logo-x2 .74s linear .93s both}
+.is-auftritt .logo__y2{animation:logo-y2 .74s .93s both}
+.is-auftritt .logo__x1 .logo__p{animation:logo-da .22s var(--feder) .15s both,logo-st .24s ease-out .91s}
+.is-auftritt .logo__x2 .logo__p{animation:logo-si .01s linear .93s both,logo-st .24s ease-out 1.67s}
 .is-still .logo *{animation:none}
-@keyframes logo-k{0%{transform:translateX(158px) scale(0);opacity:0;animation-timing-function:cubic-bezier(.3,.6,.4,1)}4%{opacity:1}22%{transform:translateX(158px) scale(1.16);animation-timing-function:ease-in-out}32%{transform:translateX(158px) scale(.95)}40%{transform:translateX(158px) scale(1)}56%{transform:translateX(158px) scale(1);animation-timing-function:cubic-bezier(.6,0,.2,1)}84%{transform:translateX(-7px) scale(1.04,.97);animation-timing-function:ease-out}100%{transform:none;opacity:1}}
-@keyframes logo-z{from{transform:scaleY(0)}to{transform:none}}
-@keyframes logo-b{from{transform:translateX(var(--w)) scale(.5);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
-@keyframes logo-p{from{transform:translateY(-16px) scale(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes logo-b{from{transform:scaleY(0);opacity:0}1%{opacity:1}to{transform:none;opacity:1}}
+@keyframes logo-da{from{transform:scale(0)}to{transform:none}}
+@keyframes logo-si{from{opacity:0}to{opacity:1}}
+@keyframes logo-st{35%{transform:scale(1.18,.72)}70%{transform:scale(.95,1.07)}}
+@keyframes logo-x1{0%{transform:translateX(-84px)}46%{transform:translateX(-35px)}100%{transform:none}}
+@keyframes logo-y1{0%{transform:translateY(64px);animation-timing-function:var(--hoch)}23%{transform:translateY(-12px);animation-timing-function:var(--runter)}46%{transform:translateY(64px);animation-timing-function:var(--hoch)}78%{transform:translateY(-24px);animation-timing-function:var(--runter)}100%{transform:none}}
+@keyframes logo-x2{0%{transform:translateX(-130px)}30%{transform:translateX(-92px)}60%{transform:translateX(-46px)}100%{transform:none}}
+@keyframes logo-y2{0%{transform:none;animation-timing-function:var(--hoch)}11%{transform:translateY(-20px);animation-timing-function:var(--runter)}30%{transform:translateY(64px);animation-timing-function:var(--hoch)}45%{transform:translateY(-10px);animation-timing-function:var(--runter)}60%{transform:translateY(64px);animation-timing-function:var(--hoch)}83%{transform:translateY(-24px);animation-timing-function:var(--runter)}100%{transform:none}}
 .nav{display:flex;gap:.125rem;margin-left:auto}
 .nav a{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 .75rem;white-space:nowrap;border-radius:var(--r-pill);font-size:var(--fs-small);text-decoration:none;color:var(--c-ink);transition:color .35s,background-color var(--t-fast),box-shadow var(--t-fast)}
 .nav a{position:relative}
@@ -690,7 +704,7 @@ button,input{font:inherit;color:inherit}
 /* Handy */
 @media (max-width:47.99rem){
   :root{--bar-h:4rem;--tab-h:1.875rem}
-  .logo :is(img,svg){height:2.125rem}
+  .logo :is(img,svg){height:2.4375rem}
   .head__cta{display:none}
   .burger{margin-left:auto}
   .hero__in{padding-top:20svh;gap:min(1.25rem,2.4svh)}
@@ -868,6 +882,7 @@ button,input{font:inherit;color:inherit}
 .nachts{background:var(--c-tinte)}
 .nacht{color-scheme:dark;--c-bg:#111411;--c-soft:#181C18;--c-soft-deep:#252B25;--c-ink:#FFFFFF;--c-muted:#A9B0A6;--c-line:rgba(255,255,255,.12);--c-line-strong:rgba(255,255,255,.2);--c-line-btn:rgba(255,255,255,.45);--c-green-deep:#CBE44C;--g-text:var(--g-text-dark);--sh-card:none;color:var(--c-ink);background:var(--c-bg)}
 .nacht.sec--soft{background:var(--c-soft)}
+.nacht .btn--green{color:var(--c-tinte)}
 .nacht .btn--ghost{background:transparent}
 .nacht .lo__k{background:var(--c-white)}
 .nacht .tools li{background:var(--c-soft-deep)}
